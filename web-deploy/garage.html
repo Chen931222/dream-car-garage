@@ -548,7 +548,7 @@
       </div>
       <div class="p-foot">
         <div class="credit" id="credit"></div>
-        <nav aria-label="其他頁面"><a href="intro.html">功能導覽</a><a href="sources.html">來源與修改紀錄</a></nav>
+        <nav aria-label="其他頁面"><a href="wheels.html">輪圈圖鑑</a><a href="intro.html">功能導覽</a><a href="sources.html">來源與修改紀錄</a></nav>
       </div>
     </aside>
   </main>
@@ -682,11 +682,11 @@ const ACCENTS = ['#a8842a','#c2452e','#0b7f9e','#3f6ea6','#b02328','#5a6169','#1
 
 /* 車庫：每台車的檔案、顯示名稱、方向修正（兩台都是 Nieve5677 的模型，材質名 carpaint/interior、需 -90° 翻正）*/
 const CARS = [
-  { name:'1993 Mercedes-Benz W202 C220', short:'W202', file:'w202.glb', scale:0.01, code:'W202', mine:true, ride:{ max:40 }, realColor:{ name:'原車綠', hex:'#2f4a3e' }, pitch:-90, yaw:0, iv:{axis:'z',fwd:1,side:0.18,back:0.05}, body:'carpaint', interior:/^interior_leather$/, wheel:'material', disc:'brakedisk', chrome:['chrome'], smokeExtra:['clearglass','orangeglass'], plateMats:['Material__1','Material__2','Material__3','Material__4'],
+  { name:'1993 Mercedes-Benz W202 C220', short:'W202', file:'w202.glb', brakeX:{ mat:'black', d:0.040, b:0.158 }, scale:0.01, code:'W202', mine:true, ride:{ max:40 }, realColor:{ name:'原車綠', hex:'#2f4a3e' }, pitch:-90, yaw:0, iv:{axis:'z',fwd:1,side:0.18,back:0.05}, body:'carpaint', interior:/^interior_leather$/, wheel:'material', disc:'brakedisk', chrome:['chrome'], smokeExtra:['clearglass','orangeglass'], plateMats:['Material__1','Material__2','Material__3','Material__4'],
     credit:{ t:'Mercedes-Benz C-Class (W202) sedan by Nieve5677', u:'https://sketchfab.com/3d-models/mercedes-benz-c-class-w202-sedan-c0630f02413745ff80a83ceecdd3a79e', l:'CC BY 4.0', lu:'https://creativecommons.org/licenses/by/4.0/' } },
-  { name:'2015 Mazda MX-5（ND）',          short:'MX-5',   file:'mx5.glb', scale:0.01, code:'ND', ride:{ max:40 }, pitch:-90, yaw:0, iv:{axis:'z',fwd:1,side:0.20,back:0.10,h:0.78}, plateMats:['Material__1','Material__2','Material__3','Material__4'], body:'carpaint', interior:/^interior_leather$/, wheel:'material', disc:'brakedisk', chrome:['chrome'], smokeExtra:['clearglass','orangeglass'],
+  { name:'2015 Mazda MX-5（ND）',          short:'MX-5',   file:'mx5.glb', brakeX:{ mat:'black', d:0.021, b:0.185 }, scale:0.01, code:'ND', ride:{ max:40 }, pitch:-90, yaw:0, iv:{axis:'z',fwd:1,side:0.20,back:0.10,h:0.78}, plateMats:['Material__1','Material__2','Material__3','Material__4'], body:'carpaint', interior:/^interior_leather$/, wheel:'material', disc:'brakedisk', chrome:['chrome'], smokeExtra:['clearglass','orangeglass'],
     credit:{ t:'Mazda MX-5 (ND) 2014 by Nieve5677', u:'https://sketchfab.com/3d-models/mazda-mx-5-nd-2014-3ea94405f9c04abfa7bc32865831b3cc', l:'CC BY 4.0', lu:'https://creativecommons.org/licenses/by/4.0/' } },
-  { name:'2022 Porsche Macan',             short:'Macan',     file:'macan.glb', viewOff:-90, scale:0.26, code:'95B', ride:{ max:10 }, pitch:0, yaw:0, iv:{axis:'x',fwd:-1}, body:'Color1Mtl', interior:/intcolor2|interior|doorlr/i, caliper:'Intcolor1Mtl', wheel:'rim', wheelIdx:3, chrome:['trim_chrome'],
+  { name:'2022 Porsche Macan',             short:'Macan',     file:'macan.glb', brakeFixed:true, viewOff:-90, scale:0.26, code:'95B', ride:{ max:10 }, pitch:0, yaw:0, iv:{axis:'x',fwd:-1}, body:'Color1Mtl', interior:/intcolor2|interior|doorlr/i, caliper:'Intcolor1Mtl', wheel:'rim', wheelIdx:3, chrome:['trim_chrome'],
     credit:{ t:'2022 Porsche Macan by jwustina', u:'https://sketchfab.com/3d-models/2022-porsche-macan-f0270f8ae1db4d7b909417e07492043a', l:'CC BY 4.0', lu:'https://creativecommons.org/licenses/by/4.0/' } },
   { name:'2015 BMW X5（F15）',             short:'BMW X5',    file:'x5.glb', scale:100, code:'F15', ride:{ max:25 }, pitch:0, yaw:0, exSign:-1, noIv:true, body:'carpaint', interior:'inter', caliper:'car_bmw_x5_2015_Meshcalipers', disc:'car_bmw_x5_2015_Meshdisk', chrome:['chrome_1','chrome_r'], wheel:'car_bmw_x5_2015_Meshrim',
     credit:{ t:'2015 BMW X5 by Ddiaz Design', u:'https://sketchfab.com/3d-models/2015-bmw-x5-a2e7d663902e4be7bd170fdb9f333ad8', l:'CC BY-NC-SA 4.0', lu:'https://creativecommons.org/licenses/by-nc-sa/4.0/' } },
@@ -1050,10 +1050,11 @@ function syncStripeRow(){
    第一版用 Blender 程式產生三款，本人說「太假」，拿掉。現在的來源：九台車模本身的原廠輪圈（tools/extract_rim_v1.mjs 抽出來，
    座標統一成「原點＝輪圈外緣中心、+X 往外、公尺」）。
    載入：另開一個 2px 透明的 model-viewer 讀輪圈檔（跟主畫面同一套 three.js），把它的網格複製四份掛到主模型底下，
-   照這台車的輪位（WHEEL_FIT，tools/wheel_fit_v1.mjs 量的）放：半徑照原廠輪圈縮放；卡鉗那段半徑如果太深，往輪軸方向壓扁，卡鉗才不會穿出輪輻。
+   照這台車的輪位（WHEEL_FIT，tools/wheel_fit_v1.mjs 量的）放：半徑照原廠輪圈縮放；卡鉗會穿出輪輻的話，先把煞車（卡鉗、碟盤）往車內移，最多 10 cm；還不夠才把輪圈往輪軸方向壓一點。
+   2026-12-22 以前是直接壓扁，而且量的是每段半徑「最深的點」（筒身、輪轂深處都算），深唇輪圈幾乎都被壓到三成；現在量輪輻正面（RIM_LIB 的 f，tools/rim_face_v1.mjs）。
    原廠輪圈（stock_rim_N 節點）等新輪圈裝好才藏，中間不會有一瞬間沒輪圈。model-viewer 沒有開放場景 API，這裡用它內部的 three.js（版本鎖 3.5.0）。 */
 var WHEEL_FIT = {"w202.glb":{"k":100,"up":2,"ln":1,"lat":0,"w":[{"c":[-73.941607,-144.351627,32.302127],"s":-1,"o":-83.736979,"R":0.2114,"d":0.0345,"b":0.1231},{"c":[73.937074,-144.351627,32.283163],"s":1,"o":83.741776,"R":0.2114,"d":0.0344,"b":0.1234},{"c":[-73.932125,124.068143,32.036539],"s":-1,"o":-83.736979,"R":0.2115,"d":0.0344,"b":0.1233},{"c":[73.937074,124.068143,32.036539],"s":1,"o":83.741776,"R":0.2115,"d":0.0344,"b":0.1233}]},"mx5.glb":{"k":100,"up":2,"ln":1,"lat":0,"w":[{"c":[-73.957007,-121.359052,29.910857],"s":-1,"o":-83.599755,"R":0.2224,"d":0.0771,"b":0.1494},{"c":[74.064667,-121.359052,29.910857],"s":1,"o":83.715871,"R":0.2224,"d":0.0771,"b":0.1496},{"c":[-73.957007,111.081056,29.910787],"s":-1,"o":-83.599755,"R":0.2224,"d":0.0771,"b":0.1313},{"c":[74.064667,111.081056,29.910787],"s":1,"o":83.715871,"R":0.2224,"d":0.0776,"b":0.1313}]},"macan.glb":{"k":3.846153846153846,"up":1,"ln":0,"lat":2,"w":[{"c":[-14.593165,1.534766,-45.72541],"s":1,"o":-45.200758,"R":0.2927,"d":0.0974,"b":0.2275},{"c":[-3.860935,1.535877,-45.776527],"s":1,"o":-45.251876,"R":0.2927,"d":0.0974,"b":0.2276},{"c":[-14.593165,1.535877,-52.001643],"s":-1,"o":-52.5256,"R":0.2927,"d":0.0972,"b":0.2275},{"c":[-3.860935,1.534766,-51.993309],"s":-1,"o":-52.517822,"R":0.2927,"d":0.0975,"b":0.2276}]},"x5.glb":{"k":0.01,"up":1,"ln":2,"lat":0,"w":[{"c":[-0.008089,0.002514,0.014612],"s":-1,"o":-0.009529,"R":0.2665,"d":0.052,"b":0.2093},{"c":[0.008089,0.002514,-0.014681],"s":1,"o":0.009529,"R":0.2665,"d":0.052,"b":0.2015},{"c":[-0.008089,0.002514,-0.014681],"s":-1,"o":-0.009529,"R":0.2665,"d":0.052,"b":0.2015},{"c":[0.008089,0.002514,0.014612],"s":1,"o":0.009529,"R":0.2665,"d":0.052,"b":0.2093}]},"q50.glb":{"k":1,"up":1,"ln":2,"lat":0,"w":[{"c":[0.778835,0.329851,1.49996],"s":1,"o":0.906075,"R":0.2652,"d":0.0548,"b":0.1924},{"c":[-0.777712,0.329851,1.49996],"s":-1,"o":-0.904849,"R":0.2652,"d":0.0523,"b":0.1924},{"c":[-0.778332,0.329851,-1.35638],"s":-1,"o":-0.905469,"R":0.2652,"d":0.0595,"b":0.1858},{"c":[0.777905,0.329851,-1.35638],"s":1,"o":0.905041,"R":0.2652,"d":0.0592,"b":0.1867}]},"mazda3.glb":{"k":0.01,"up":1,"ln":2,"lat":0,"w":[{"c":[0.00778,0.00344,0.01237],"s":1,"o":0.008911,"R":0.2516,"d":0.0534,"b":0.1857},{"c":[-0.007776,0.00344,0.01237],"s":-1,"o":-0.008907,"R":0.2516,"d":0.0534,"b":0.1855},{"c":[0.00751,0.003442,-0.014999],"s":1,"o":0.008871,"R":0.2516,"d":0.0643,"b":0.1854},{"c":[-0.007514,0.00344,-0.015001],"s":-1,"o":-0.008875,"R":0.2516,"d":0.0644,"b":0.1856}]},"mustang.glb":{"k":0.01,"up":1,"ln":2,"lat":0,"w":[{"c":[0.007933,0.003452,0.01449],"s":1,"o":0.009345,"R":0.268,"d":0.0917,"b":0.2111},{"c":[-0.007933,0.003452,0.01449],"s":-1,"o":-0.009345,"R":0.268,"d":0.0918,"b":0.2111},{"c":[0.008165,0.003537,-0.01271],"s":1,"o":0.009665,"R":0.268,"d":0.1114,"b":0.1951},{"c":[-0.008165,0.003537,-0.01271],"s":-1,"o":-0.009665,"R":0.268,"d":0.1114,"b":0.1951}]},"gt43.glb":{"k":1,"up":1,"ln":2,"lat":0,"w":[{"c":[0.824956,0.330035,1.320003],"s":1,"o":0.964758,"R":0.2689,"d":null,"b":0},{"c":[-0.824956,0.330035,1.319997],"s":-1,"o":-0.964758,"R":0.2689,"d":null,"b":0},{"c":[-0.824956,0.330034,-1.420003],"s":-1,"o":-0.964758,"R":0.2689,"d":null,"b":0},{"c":[0.824956,0.330034,-1.419997],"s":1,"o":0.964758,"R":0.2689,"d":null,"b":0}]},"cx5.glb":{"k":1,"up":1,"ln":2,"lat":0,"w":[{"c":[0.801539,0.359769,1.313612],"s":1,"o":0.902122,"R":0.2573,"d":null,"b":0},{"c":[0.801539,0.359866,-1.353008],"s":1,"o":0.902122,"R":0.2574,"d":null,"b":0},{"c":[-0.801676,0.359866,-1.351843],"s":-1,"o":-0.902162,"R":0.2584,"d":null,"b":0},{"c":[-0.801676,0.359769,1.313612],"s":-1,"o":-0.902162,"R":0.2573,"d":null,"b":0}]}};
-var RIM_LIB = [{"key":"oem-w202","name":"W202 原廠","R":0.2127,"d":[0.001,0.001,0.003,0.026,0.027,0.027,0.027,0.002,0.002,0.003,0.004,0.013,0.023,0.024,0.024,0.025,0.028,0.036,0.188,0.196]},{"key":"oem-mx5","name":"MX-5 原廠","R":0.2224,"d":[0.021,0.021,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.025,0.025,0.026,0.026,0.031,0.031,0.037,0.054,0.18,0.185,0.193]},{"key":"oem-macan","name":"Macan 原廠","R":0.2928,"d":[0.055,0,0.092,0.092,0.092,0.094,0.147,0.147,0.18,0.053,0.18,0.18,0.18,0.18,0.18,0.042,0.048,0.037,0.273,0.273]},{"key":"oem-x5","name":"BMW X5 原廠","R":0.2666,"d":[0,0,0.028,0.05,0.087,0.05,0.05,0.047,0.042,0,0.019,0.035,0.037,0,0,0,0.05,0.288,0.274,0.288]},{"key":"oem-q50","name":"Q50 原廠","R":0.2656,"d":[0.031,0.032,0.071,0.065,0.065,0.077,0.071,0.054,0.036,0.028,0.025,0.023,0.023,0.023,0.023,0.025,0.22,0.036,0.223,0.254]},{"key":"oem-mazda3","name":"Mazda 3 原廠","R":0.2517,"d":[0.037,0.037,0.042,0.063,0.063,0.063,0.036,0.058,0.056,0.053,0.051,0.05,0,0.05,0.05,0.053,0.071,0.069,0.226,0.226]},{"key":"oem-mustang","name":"Mustang 原廠","R":0.2746,"d":[0.172,0.07,0.078,0.08,0.08,0.148,0.085,0.074,0.081,0.077,0.077,0.178,0.178,0.07,0.07,0.296,0.072,0.298,0.295,0.299]},{"key":"oem-gt43","name":"AMG GT 原廠","R":0.2689,"d":[0.168,0.058,0.099,0.168,0.168,0.125,0.112,0.092,0.07,0.05,0.05,0,0,0,0,0,0.118,0.28,0.254,0.28]},{"key":"oem-cx5","name":"CX-5 原廠","R":0.2577,"d":[0.164,0.023,0.067,0.067,0.067,0.067,0.017,0.05,0.049,0.048,0.046,0.047,0,0.047,0.046,0.043,0.05,0.199,0.201,0.164]}];
+var RIM_LIB = [{"key":"oem-w202","name":"W202 原廠","R":0.2127,"d":[0.001,0.001,0.003,0.026,0.027,0.027,0.027,0.002,0.002,0.003,0.004,0.013,0.023,0.024,0.024,0.025,0.028,0.036,0.188,0.196],"f":[-0.002,0.001,0.002,0,0,0.001,0.001,0.001,0.002,0.002,0.003,0.004,0.004,0.005,0.006,0.007,0.007,0.009,0.009,0.002]},{"key":"oem-mx5","name":"MX-5 原廠","R":0.2224,"d":[0.021,0.021,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.025,0.025,0.026,0.026,0.031,0.031,0.037,0.054,0.18,0.185,0.193],"f":[0.018,0.018,0.009,0.009,0.011,0.014,0.013,0.008,0.003,0.002,0.001,0.001,0,0.001,0.001,0.001,0.038,0.014,0.004,0]},{"key":"oem-macan","name":"Macan 原廠","R":0.2928,"d":[0.055,0,0.092,0.092,0.092,0.094,0.147,0.147,0.18,0.053,0.18,0.18,0.18,0.18,0.18,0.042,0.048,0.037,0.273,0.273],"f":[0.055,0.056,0.056,0.056,0.033,0.032,0.024,0.022,0.016,0.012,0.008,0.006,0.005,0.004,0.003,0.003,0.027,0.016,0.001,0]},{"key":"oem-x5","name":"BMW X5 原廠","R":0.2666,"d":[0,0,0.028,0.05,0.087,0.05,0.05,0.047,0.042,0,0.019,0.035,0.037,0,0,0,0.05,0.288,0.274,0.288],"f":[0.027,0.027,0.027,0.024,0.022,0.018,0.015,0.011,0.009,0.007,0.006,0.004,0.003,0.002,0.002,0.002,0.001,0.001,0.001,0]},{"key":"oem-q50","name":"Q50 原廠","R":0.2656,"d":[0.031,0.032,0.071,0.065,0.065,0.077,0.071,0.054,0.036,0.028,0.025,0.023,0.023,0.023,0.023,0.025,0.22,0.036,0.223,0.254],"f":[0.028,0.028,0.031,0.039,0.022,0.008,0.004,0.005,0.002,0.002,0.003,0.002,0,0.001,0.002,0.002,0.011,0.008,0.003,0.001]},{"key":"oem-mazda3","name":"Mazda 3 原廠","R":0.2517,"d":[0.037,0.037,0.042,0.063,0.063,0.063,0.036,0.058,0.056,0.053,0.051,0.05,0,0.05,0.05,0.053,0.071,0.069,0.226,0.226],"f":[0.035,0.034,0.035,0.035,0.029,0.023,0.02,0.014,0.012,0.005,0.001,0.002,0,0.001,0,0,0.017,0.01,0.002,0]},{"key":"oem-mustang","name":"Mustang 原廠","R":0.2746,"d":[0.172,0.07,0.078,0.08,0.08,0.148,0.085,0.074,0.081,0.077,0.077,0.178,0.178,0.07,0.07,0.296,0.072,0.298,0.295,0.299],"f":[0.068,0.068,0.068,0.062,0.06,0.058,0.052,0.045,0.04,0.032,0.029,0.031,0.038,0.025,0.024,0.034,0.027,0.018,0.014,0.008]},{"key":"oem-gt43","name":"AMG GT 原廠","R":0.2689,"d":[0.168,0.058,0.099,0.168,0.168,0.125,0.112,0.092,0.07,0.05,0.05,0,0,0,0,0,0.118,0.28,0.254,0.28],"f":[0.051,0.051,0.051,0.084,0.068,0.048,0.028,0.005,0,0.001,0.002,0.002,0.003,0.004,0.005,0.006,0.067,0.025,0.008,0]},{"key":"oem-cx5","name":"CX-5 原廠","R":0.2577,"d":[0.164,0.023,0.067,0.067,0.067,0.067,0.017,0.05,0.049,0.048,0.046,0.047,0,0.047,0.046,0.043,0.05,0.199,0.201,0.164],"f":[0.022,0.022,0.023,0.021,0.005,0.004,0.006,0.007,0.008,0.01,0.011,0.013,0.016,0.015,0.015,0.013,0.012,0.008,0.006,0.003]},{"key":"bbs-lm","name":"BBS LM","R":0.23,"d":[0.037,0,0.037,0.047,0.047,0.04,0.033,0.034,0.035,0.035,0.036,0.036,0.037,0.038,0.038,0.029,0.181,0.19,0.276,0.281],"f":[0.029,0.029,0.029,0.029,0.017,0.017,0.017,0.018,0.018,0.019,0.02,0.02,0.021,0.022,0.022,0.027,0.022,0.015,0.004,0]},{"key":"te37xt","name":"Volk TE37XT","R":0.23,"d":[0.075,0.076,0.076,0.11,0.111,0.111,0.108,0.108,0.108,0.109,0.109,0.11,0.111,0.119,0.205,0.207,0.208,0.201,0.194,0.178],"f":[0.059,0.059,0.059,0.059,0.072,0.076,0.1,0.091,0.093,0.098,0.098,0.097,0.083,0.072,-0.003,-0.005,-0.006,0.001,0.011,0.026]},{"key":"bbs-rs","name":"BBS RS","R":0.23,"d":[0,0.082,0.086,0.248,0.164,0.187,0.239,0.22,0.22,0.117,0.117,0,0.211,0.217,0.105,0.076,0.219,0.073,0.009,0.275],"f":[0.082,0.082,0.083,0.085,0.104,0.105,0.105,0.105,0.105,0.105,0.105,0.105,0.105,0.096,0.076,0.071,0.071,0.035,0.007,0]},{"key":"bbs-chr","name":"BBS CH-R","R":0.23,"d":[0.082,0.048,0.082,0.082,0.082,0.082,0.082,0.081,0.072,0.054,0.045,0.041,0,0.03,0,0.027,0.183,0.219,0.228,0.237],"f":[0.048,0.048,0.05,0.054,0.045,0.039,0.034,0.028,0.022,0.015,0.01,0.007,0.005,0.004,0.004,0.003,0.031,0.028,0.003,0]},{"key":"spoon-sw388","name":"Spoon SW388","R":0.23,"d":[0.051,0.033,0.051,0.058,0.059,0.059,0.048,0.042,0.036,0.034,0.033,0.033,0.034,0.036,0.037,0.038,0.029,0.029,0.006,0.28],"f":[0.03,0.031,0.032,0.035,0.031,0.029,0.015,0.015,0.015,0.015,0.016,0.016,0.017,0.019,0.021,0.025,0.027,0.009,0.003,0]},{"key":"mugen-m7","name":"Mugen M7","R":0.23,"d":[0.06,0.025,0.045,0.058,0.058,0.058,0.058,0.06,0.06,0,0.06,0.06,0.06,0.06,0.034,0.034,0.036,0.035,0.271,0.271],"f":[0.025,0.025,0.036,0.041,0.036,0.032,0.028,0.028,0.028,0.028,0.028,0.028,0.028,0.028,0.028,0.031,0.032,0.025,0.002,0]},{"key":"work-crkai","name":"Work Emotion CR-Kai","R":0.23,"d":[0.094,0,0.094,0.106,0.106,0.106,0.122,0.099,0.079,0.069,0.063,0.055,0.041,0.038,0.03,0.028,0.046,0.046,0.285,0.281],"f":[0.085,0.087,0.089,0.094,0.083,0.058,0.049,0.041,0.034,0.028,0.023,0.016,0.011,0.007,0.006,0.005,0.041,0.024,0.005,0]},{"key":"jag-pepperpot","name":"Jaguar Pepperpot","R":0.23,"d":[0,0,0,0.041,0.041,0.284,0.123,0.052,0.123,0.02,0.021,0.024,0.026,0.029,0.032,0.035,0.198,0.058,0,0.204],"f":[-0.023,-0.023,-0.024,-0.024,-0.02,-0.014,0.001,0.007,0.007,0.007,0.009,0.011,0.013,0.016,0.019,0.022,0.006,0.004,0.001,0]},{"key":"gkn-kent","name":"Jaguar GKN Kent","R":0.23,"d":[0,0,0,0,0,0.025,0.029,0.03,0.03,0.007,0.007,0,0,0,0.193,0.035,0.031,0.046,0.046,0.006],"f":[-0.055,-0.054,-0.054,-0.054,-0.054,-0.022,-0.016,-0.011,-0.007,-0.005,-0.004,-0.004,-0.005,-0.006,-0.006,0.003,0.015,0.029,0.028,0]},{"key":"ar39","name":"American Racing AR39","R":0.23,"d":[0,0,0.082,0.142,0.145,0.145,0.145,0.123,0.131,0.142,0.142,0.142,0.142,0.142,0.142,0.155,0.064,0.226,0.233,0.245],"f":[0.082,0.082,0.077,0.076,0.133,0.13,0.126,0.121,0.116,0.11,0.104,0.096,0.087,0.077,0.075,0.052,0.036,0.017,0.003,0]}];
 var RIM_VER = '1';
 function mvScene(el){ el = el || mv; var k = Object.getOwnPropertySymbols(el).find(function(x){ return x.description==='scene'; }); return k ? el[k] : null; }
 function carKey(){ return activeCar>=0 ? CARS[activeCar].file.replace(/\.glb$/,'') : ''; }
@@ -1091,19 +1092,53 @@ function loadRimLib(key){
 }
 function det3(a, b, c){ return a[0]*(b[1]*c[2]-b[2]*c[1]) - a[1]*(b[0]*c[2]-b[2]*c[0]) + a[2]*(b[0]*c[1]-b[1]*c[0]); }
 function clearLibRims(host){ var rm=[]; host.traverse(function(o){ if(o.userData && o.userData.libRim) rm.push(o); }); rm.forEach(function(o){ o.parent.remove(o); }); }
+/* 這顆輪圈裝在這個輪位，卡鉗要比現在再往內多少才不會穿出輪輻（公尺）。只看卡鉗掃到的那圈半徑（碟盤半徑的 45% 到外緣），
+   輪輻正面再加 25 mm 當輪輻厚度；卡鉗離外緣平面的距離留 4 mm。 */
+function rimOver(info, w){
+  if(w.d == null || !info.f) return { need:0, gap:0 };
+  var bx = CARS[activeCar].brakeX, d = bx ? Math.min(w.d, bx.d) : w.d, b = bx ? Math.max(w.b, bx.b) : w.b;   // brakeX：W202、MX-5 還有一塊黑色的輪轂／卡鉗零件（材質 black）沒算在 WHEEL_FIT 裡
+  var q = b / w.R, lo = Math.floor(0.45 * q * 20), hi = Math.min(19, Math.floor(q * 20)), fr = 0;
+  for(var i = lo; i <= hi; i++) fr = Math.max(fr, info.f[i] || 0);
+  var need = fr * (w.R / info.R) + 0.025;
+  return { need:need, gap:need - (d - 0.004) };
+}
+/* 煞車往車內移：卡鉗、碟盤在車模裡是四輪合成一塊的網格，所以不是平移，是沿橫向對車身中線縮一點（10 cm 大約縮一成，厚度看不出來）。
+   換回原廠輪圈時還原。車高是動 WHEELS 這層的上下位置，跟橫向縮放互不影響。 */
+var BRAKE_RE = /brake|disc|disk|calip|callip|rotor/i;
+function brakeMeshes(host){
+  var c = CARS[activeCar], all = [], inW = [];
+  host.traverse(function(o){
+    if(!o.isMesh || !o.material || (o.userData && o.userData.libRim)) return;
+    var n = o.material.name || ''; if(!(BRAKE_RE.test(n) || n === c.caliper || n === c.disc || (c.brakeX && n === c.brakeX.mat))) return;
+    all.push(o); for(var p = o.parent; p; p = p.parent) if(p.name === 'WHEELS'){ inW.push(o); break; }
+  });
+  return inW.length ? inW : all;   // Macan 的卡鉗材質內裝也在用，只動輪子那層的
+}
+function shiftBrakes(host, fit, shift){
+  brakeMeshes(host).forEach(function(o){
+    if(!o.userData.brk0) o.userData.brk0 = { m:o.matrix.clone(), au:o.matrixAutoUpdate };
+    o.matrix.copy(o.userData.brk0.m);
+    if(!(shift > 0)){ o.matrixAutoUpdate = o.userData.brk0.au; delete o.userData.brk0; o.matrixWorldNeedsUpdate = true; return; }
+    var mid = 0, half = 0; fit.w.forEach(function(w){ mid += w.o / fit.w.length; }); fit.w.forEach(function(w){ half = Math.max(half, Math.abs(w.o - mid) - (w.d || 0) * fit.k); });
+    var f = 1 - shift * fit.k / half, S = new o.matrix.constructor(), e = S.elements;
+    e[fit.lat * 5] = f; e[12 + fit.lat] = mid * (1 - f);   // 橫向對中線縮 f 倍（主模型座標）
+    host.updateMatrixWorld(true);
+    var Hw = host.matrixWorld, Pw = o.parent.matrixWorld;
+    o.matrix.copy(Pw).invert().multiply(Hw).multiply(S).multiply(Hw.clone().invert()).multiply(Pw).multiply(o.userData.brk0.m);
+    o.matrixAutoUpdate = false; o.matrixWorldNeedsUpdate = true;
+  });
+}
 function placeLibRims(lib, host, fit){
-  var info = rimInfo(lib.key);
+  var info = rimInfo(lib.key), shift = 0;
+  fit.w.forEach(function(w){ shift = Math.max(shift, rimOver(info, w).gap); });
+  shift = CARS[activeCar].brakeFixed ? 0 : Math.min(0.10, Math.max(0, shift));   // Macan 的碟盤跟輪胎是同一塊網格，移不了，只能壓輪圈
+  shiftBrakes(host, fit, shift);
   fit.w.forEach(function(w){
     var E = function(ax, sg){ var e=[0,0,0]; e[ax]=sg; return e; };
     var X = E(fit.lat, w.s), Y = E(fit.up, 1), Z = E(fit.ln, w.s);
     if(det3(X, Y, Z) < 0) Z = Z.map(function(v){ return -v; });
-    var sR = w.R / info.R, sX = sR;
-    if(w.d != null){   // 卡鉗那段半徑（到 brakeR 再多 5%）裡，輪圈最深的點不能超過卡鉗深度（留 4 mm）
-      var top = Math.min(19, Math.ceil((w.b / w.R + 0.05) * 20)), need = 0;
-      for(var i = 4; i <= top; i++) need = Math.max(need, info.d[i] || 0);
-      need *= sR; var budget = w.d - 0.004;
-      if(need > budget && need > 0) sX = Math.max(sR * 0.3, sR * budget / need);
-    }
+    var sR = w.R / info.R, sX = sR, over = rimOver(info, w);
+    if(over.need > 0 && over.gap - shift > 0) sX = Math.max(sR * 0.5, sR * (over.need - (over.gap - shift)) / over.need);
     var k = fit.k, t = w.c.slice(); t[fit.lat] = w.o;
     var o = lib.root.clone(true); o.userData.libRim = true; o.matrixAutoUpdate = false;
     o.matrix.fromArray([X[0]*k*sX, X[1]*k*sX, X[2]*k*sX, 0,  Y[0]*k*sR, Y[1]*k*sR, Y[2]*k*sR, 0,  Z[0]*k*sR, Z[1]*k*sR, Z[2]*k*sR, 0,  t[0], t[1], t[2], 1]);
@@ -1116,7 +1151,7 @@ function applyRim(){
   syncRimRow();
   var sc = mvScene(); if(!sc || !sc._model || !rimAvail()) return;
   var host = sc._model, key = state.rim || '', tok = ++_rimToken, model = mv.model, fit = WHEEL_FIT[CARS[activeCar].file];
-  if(!key || !rimInfo(key)){ clearLibRims(host); setStock(host, true); _curLib = null; rerender(); return; }
+  if(!key || !rimInfo(key)){ clearLibRims(host); shiftBrakes(host, fit, 0); setStock(host, true); _curLib = null; rerender(); return; }
   var tile = document.querySelector('#rim-row .rim-tile[data-key="' + key + '"]'); if(tile) tile.setAttribute('aria-busy', 'true');
   loadRimLib(key).then(function(lib){
     if(tile) tile.removeAttribute('aria-busy');
@@ -1133,7 +1168,8 @@ function applyLibColor(){
   // 顏色停在這台車的預設（原廠銀，或 Macan 的消光黑）＝換上的輪圈照它自己原本的樣子：有貼圖的照原樣，沒貼圖的套原廠銀（網站載入時原廠輪圈就是這樣上色的）
   var isDefault = state.wheelStyle===0 || (wc.wheelIdx!=null && wc.wheelIdx===state.wheelStyle);
   var w = isDefault ? WHEELS[0] : (WHEELS[state.wheelStyle] || WHEELS[0]);
-  if(o.tex && isDefault){ m.color.copy(o.c); m.metalness = o.mt; m.roughness = o.r; }
+  // 改裝輪圈（不是 oem- 開頭）沒選輪圈顏色時也照它自己原本的樣子，不套原廠銀
+  if((o.tex || !/^oem-/.test(lib.key)) && isDefault){ m.color.copy(o.c); m.metalness = o.mt; m.roughness = o.r; }
   else if(w.body){ var bm = state.bodyMats.length ? matAt(state.bodyMats[0]) : null; if(bm){ var f = bm.pbrMetallicRoughness.baseColorFactor; m.color.setRGB(f[0], f[1], f[2]); m.metalness = bm.pbrMetallicRoughness.metallicFactor; m.roughness = bm.pbrMetallicRoughness.roughnessFactor; } }
   else { var lin = hexToLinear(w.hex); m.color.setRGB(lin[0], lin[1], lin[2]); m.metalness = w.metal; m.roughness = w.rough; }
   rerender();

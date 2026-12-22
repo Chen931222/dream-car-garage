@@ -41,3 +41,6 @@ glb-backup-nodraco/
 # 由 1280 那份的同一批 2560 渲染縮出來（tt/ 有進版本庫），部署時照樣上傳
 /web-deploy/tt1920/
 /web-deploy/tt2560/
+
+# 給本人看的預覽截圖，不部署
+_preview/
