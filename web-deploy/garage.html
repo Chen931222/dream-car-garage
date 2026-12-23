@@ -1836,7 +1836,7 @@ function guess(mats, tiers, fallback){
   return mats.length ? fallback : -1;
 }
 // tools/iv_split_v1.mjs 切出來的零件叫「iv_seat_f|原材質名」「rear_badge|原材質名」：比對原廠材質時先去掉前綴
-function bareName(m){ return (m.name||'').replace(/^(iv_\w+|rear_badge|rear_ink|exhaust_tip|soft_top)\|/, ''); }
+function bareName(m){ return (m.name||'').replace(/^(iv_\w+|rear_badge|rear_ink|exhaust_tip|soft_top|soft_win)\|/, ''); }
 // 解析材質指定：正則 / 名稱陣列 / 名稱字串；都沒中就退回 guess。回傳「索引陣列」。
 function resolveMats(mats, spec, tiers, fb){
   var out=[];
@@ -2098,7 +2098,7 @@ window.addEventListener('drop', e=>{
 
 /* ---------- 選項連動鏡頭（2026-10-09，學 Porsche 配置器：點輪圈轉到側面、點尾燈轉到車尾） ----------
    只在使用者自己點選項時轉；車內視角、看展示時不動。轉之前先停自動旋轉、把轉盤歸零，不然角度會跟著跑 */
-var VIEWS = { side:[75,82], front:[-32,80], rear:[148,80], mirror:[-48,78], plate:[180,84], roof:[-35,50], rq:[128,78], rearwin:[180,62], proj:[-52,62] };
+var VIEWS = { side:[75,82], front:[-32,80], rear:[148,80], mirror:[-48,78], plate:[180,84], roof:[-35,50], rq:[128,78], rearwin:[180,62], open:[142,56], proj:[-52,62] };
 /* 2026-10-11 本人：「點內裝的時候幫我拉到車內」。點內裝色就坐進車裡（有車內視角的車才會），點車色或外觀選項就回到車外 */
 function canInside(){ var c = activeCar>=0 ? CARS[activeCar] : null; return !!c && !c.noInterior && !c.noIv; }
 function showInside(){ if(canInside() && !interiorView) enterInterior(); }
@@ -2251,6 +2251,6 @@ if (!customElements.get('model-viewer')) {
   setTimeout(()=>{ if(!customElements.get('model-viewer')) toast(LIC.warn+' 無法載入 3D 元件，請確認網路連線'); }, 4000);
 }
 </script>
-<script src="opts.js?v=16"></script>
+<script src="opts.js?v=17"></script>
 </body>
 </html>
