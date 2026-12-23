@@ -153,6 +153,8 @@
   .dims span{ margin-right:8px; color:var(--ink); }
   body.scene-dark .dims{ color:#9a958c; }
   body.scene-dark .dims span{ color:#d9d4ca; }
+  /* 車庫裡文字後面會經過燈管、招牌、車庫門，墊一塊跟控制列一樣的底 */
+  body.scene-room .dims{ top:12px; right:16px; padding:5px 10px; border-radius:6px; background:rgba(16,17,19,.88); color:#c9c4ba; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
   body.iv .dims, body.iv #floor .mast{ visibility:hidden; }
   @media (prefers-reduced-motion:reduce){ #floor .mast{ transition:none; } }
 
