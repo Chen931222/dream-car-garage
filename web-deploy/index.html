@@ -41,10 +41,11 @@ window.__dgFonts = function(){
   l.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@200;300;400;500&family=Noto+Serif+TC:wght@300;500&display=swap';
   document.head.appendChild(l);
 };
-(function(){ var seen = true; try{ seen = sessionStorage.getItem('dg_intro_seen')==='1'; }catch(e){} if(seen) window.__dgFonts(); })();
+(function(){ var seen = location.hash.length>1; try{ seen = seen || sessionStorage.getItem('dg_intro_seen')==='1'; }catch(e){} if(seen) window.__dgFonts(); })();
 </script>
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@200;300;400;500&family=Noto+Serif+TC:wght@300;500&display=swap" rel="stylesheet"></noscript>
 
+<link rel="stylesheet" href="site.css?v=1">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   :root{
@@ -54,6 +55,7 @@ window.__dgFonts = function(){
     --dim:#8d8a82;
   }
   html,body{ height:100%; overflow:hidden; overscroll-behavior:none; }
+  html{ background:var(--bg); color:var(--text); }
   body{
     background:var(--bg); color:var(--text);
     font-family:"Noto Sans TC",-apple-system,"Segoe UI",sans-serif; font-weight:300;
@@ -89,23 +91,22 @@ window.__dgFonts = function(){
     transition:transform .8s cubic-bezier(.22,1,.36,1);
   }
 
-  /* ===== 頂欄 ===== */
+  /* ===== 頂欄：跟其他頁同一個排法，左選單、中站名、右工具 ===== */
   #topbar{
-    position:fixed; top:0; left:0; right:0; z-index:30;
-    display:flex; justify-content:space-between; align-items:center;
-    padding:20px 30px; pointer-events:none;
+    position:fixed; top:0; left:0; right:0; z-index:30; height:64px;
+    display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+    padding:0 clamp(20px,4vw,56px); pointer-events:none; font-weight:400;
   }
-  #topbar .brand{ font-size:13px; letter-spacing:.04em; color:var(--text); display:flex; align-items:center; gap:8px; }
-  #topbar .brand b{ font-family:"Noto Serif TC",Georgia,serif; font-weight:500; font-size:16px; letter-spacing:.06em; }
-  #topbar .tools{ display:flex; gap:8px; }
+  #topbar a, #topbar button{ pointer-events:auto; }
+  #topbar .brand{ font-family:"Noto Serif TC",Georgia,serif; font-weight:500; font-size:17px; letter-spacing:.14em; line-height:1.4; color:var(--text); text-decoration:none; white-space:nowrap; }
+  #topbar .tools{ justify-self:end; display:flex; gap:22px; }
   #topbar .tools > *{
-    pointer-events:auto; font-family:inherit; font-size:14px; font-weight:400; letter-spacing:.02em; text-decoration:none;
-    color:var(--text); border:none; border-bottom:1px solid transparent; border-radius:0;
-    min-height:40px; padding:0 4px; background:none; display:inline-flex; align-items:center; gap:6px;
-    cursor:pointer; transition:border-color .2s, color .2s;
+    font-family:inherit; font-size:14px; font-weight:400; text-decoration:none; white-space:nowrap;
+    color:var(--text); border:none; min-height:44px; padding:0; background:none; display:inline-flex; align-items:center; gap:7px;
+    cursor:pointer; transition:color .2s;
   }
-  #topbar .tools{ gap:22px; }
-  #topbar .tools > *:hover{ border-bottom-color:var(--accent); }
+  #topbar .tools > *:hover{ color:#fff; text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:1px; }
+  #topbar :focus-visible, #hero-overlay :focus-visible, #panel :focus-visible, #outro-panel :focus-visible, #dots :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
   #btn-auto.on, #btn-snd.on{ color:var(--accent); }
   /* Lucide 內嵌 icon（取代 emoji） */
   svg.lic{ width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2;
@@ -134,110 +135,84 @@ window.__dgFonts = function(){
     background:rgba(10,11,13,.72); padding:2px 7px; border-radius:4px;
     opacity:0; transition:.2s; pointer-events:none;
   }
-  #dots button:hover .lb, #dots button.active .lb{ opacity:1; }
+  #dots button:hover .lb, #dots button:focus-visible .lb{ opacity:1; }
+  @media (max-height:640px) and (min-height:481px){ #dots{ gap:6px; } #dots button{ height:27px; } }
 
-  /* ===== 開場：主標題在上、車在下，不重疊 ===== */
+  /* ===== 開場：車占滿畫面，標題在左下、按鈕在右下（跟車款頁的開頭同一個排法） ===== */
   #hero-overlay{
-    position:fixed; top:6vh; left:0; right:0; z-index:20;
-    text-align:center; pointer-events:none;
-    transition:opacity .7s ease, transform .7s ease;
+    position:fixed; left:0; right:0; bottom:0; z-index:20;
+    display:flex; align-items:flex-end; justify-content:space-between; gap:32px;
+    padding:0 clamp(20px,4vw,60px) clamp(32px,5vh,52px);
+    pointer-events:none; transition:opacity .7s ease, transform .7s ease, visibility 0s .7s;
   }
-  #hero-overlay.gone{ opacity:0; transform:translateY(-30px); }
-  #hero-overlay .kick{ font-size:12px; letter-spacing:.24em; text-indent:.24em; color:var(--accent); margin-bottom:14px; }
+  #hero-overlay.gone{ opacity:0; transform:translateY(24px); visibility:hidden; }
   #hero-overlay h1{
     font-family:"Noto Serif TC",Georgia,serif; font-weight:300;
-    font-size:clamp(34px, 5.6vw, 72px); letter-spacing:.03em; line-height:1.15;
+    font-size:clamp(42px, 6.4vw, 96px); letter-spacing:.02em; line-height:1.12;
   }
-  #hero-overlay .sub{ font-size:clamp(15px, 1.5vw, 18px); color:#c2beb5; margin-top:14px; letter-spacing:.04em; }
-  #hint{
-    position:fixed; bottom:30px; left:50%; transform:translateX(-50%); z-index:20;
-    color:var(--dim); font-size:13px; letter-spacing:.06em;
-    text-align:center; transition:opacity .5s;
-  }
-  #hint .arrow{
-    display:block; margin:10px auto 0; width:1px; height:30px;
-    background:var(--accent); opacity:.6;
-  }
+  #hero-overlay .sub{ font-size:clamp(16px, 1.4vw, 19px); font-weight:400; color:#c9c5bc; margin-top:12px; }
+  #hero-overlay .acts{ display:flex; gap:10px; pointer-events:auto; }
+  .hb{ display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:0 28px; border:none; border-radius:6px;
+    font:500 15px/1 "Noto Sans TC",sans-serif; text-decoration:none; white-space:nowrap; cursor:pointer; background:#f5f5f3; color:#16181b; transition:background .2s; }
+  .hb:hover{ background:#fff; }
+  .hb.alt{ background:#2a2b2f; color:#f5f5f3; } .hb.alt:hover{ background:#3a3c41; }
 
-  /* ===== 文字卡：桌面在側邊、手機在底部 ===== */
+  /* ===== 車款文字：沉在畫面底部，不蓋到車（左：車名；中：介紹→故事→規格輪著出現；右：兩顆按鈕） ===== */
   #panel{
-    position:fixed; z-index:10; top:50%; transform:translateY(-50%);
-    left:6vw; width:min(420px, 38vw);
-    padding:28px 30px 24px;
-    border-radius:2px;
-    background:rgba(12,12,13,.9);
-    opacity:0; pointer-events:none;
-    transition:opacity .5s ease;
-    cursor:pointer;
+    position:fixed; z-index:10; left:0; right:0; bottom:0;
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,480px) auto; grid-template-rows:1fr auto; grid-template-areas:"head text acts" "head nav acts"; column-gap:clamp(28px,4vw,72px); align-items:end;
+    padding:56px clamp(20px,4vw,60px) clamp(32px,5vh,52px);
+    background:linear-gradient(180deg, rgba(10,11,13,0), rgba(10,11,13,.86) 46%);
+    opacity:0; visibility:hidden; pointer-events:none; transition:opacity .5s ease, visibility 0s .5s; cursor:pointer;
   }
-  #panel.show{ opacity:1; pointer-events:auto; }
-  #panel.side-right{ left:auto; right:max(6vw, 88px); text-align:right; }  /* 至少讓出右側縮圖欄 */
-  #panel .kicker{
-    font-size:13px; letter-spacing:.04em; color:var(--accent); margin-bottom:14px;
-  }
-  #panel h2{
-    font-family:"Noto Serif TC",Georgia,serif;
-    font-size:clamp(24px, 3.6vw, 40px); font-weight:300; line-height:1.3; margin-bottom:10px;
-  }
-  #panel h2 em{ font-style:normal; font-weight:500; }
-  #panel p{ font-size:clamp(15px, 1.2vw, 16px); line-height:1.9; color:#a29d93; text-wrap:pretty; }   /* pretty：最後一行不要只剩一個字 */
-  #panel .divider{ width:40px; height:1px; margin:16px 0; background:var(--accent); }
-  #panel.side-right .divider{ margin-left:auto; }
-  #panel .inner{ transition:opacity .35s ease; }
+  #panel.show{ opacity:1; visibility:visible; pointer-events:auto; transition:opacity .5s ease; }
+  .phead{ grid-area:head; } .nb{ white-space:nowrap; }
+  #panel h2{ font-family:"Noto Serif TC",Georgia,serif; font-size:clamp(28px,3.2vw,56px); font-weight:300; line-height:1.18; letter-spacing:.005em; text-wrap:balance; }
+  #panel .phead p{ font-family:"Noto Serif TC",Georgia,serif; font-weight:500; font-size:clamp(17px,1.35vw,20px); line-height:1.5; color:var(--accent); margin-top:10px; }
+  #panel .inner{ grid-area:text; transition:opacity .35s ease; }
   #panel .inner.fading{ opacity:0; }
+  #panel .inner p{ font-size:16px; font-weight:400; line-height:1.85; color:#cbc7be; max-width:36em; text-wrap:pretty; }   /* pretty：最後一行不要只剩一個字 */
+  #panel .inner p + p{ margin-top:6px; }
+  .specs{ display:grid; grid-template-columns:repeat(3,auto); justify-content:start; gap:12px clamp(24px,2.8vw,44px); }
+  .specs dt{ font-size:13px; font-weight:400; color:#a9a59c; }
+  .specs dd{ font-family:"Noto Serif TC",Georgia,serif; font-weight:500; font-size:19px; line-height:1.4; color:var(--text); white-space:nowrap; }
+  .pnav{ grid-area:nav; display:flex; align-items:center; gap:16px; margin-top:14px; }
+  .pacts{ grid-area:acts; display:flex; gap:10px; }
 
-  .chips{ display:flex; flex-wrap:wrap; gap:7px; margin:12px 0 4px; }
-  #panel.side-right .chips{ justify-content:flex-end; }
-  /* 規格：車誌的資料框 */
-  .specs{ border-top:1px solid rgba(236,233,226,.16); margin:4px 0 6px; text-align:left; }
-  .specs div{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:8px 0; border-bottom:1px solid rgba(236,233,226,.16); }
-  .specs dt{ font-size:14px; color:#a29d93; }
-  .specs dd{ font-family:"Noto Serif TC",Georgia,serif; font-weight:500; font-size:17px; color:var(--text); }
-
-  .cta{
-    display:inline-block; margin-top:16px; text-decoration:none;
-    font-size:15px; letter-spacing:.02em; color:#121008; font-weight:500;
-    background:var(--accent); border-radius:2px; padding:13px 22px; transition:filter .2s;
-  }
-  .cta:hover{ filter:brightness(1.08); }
-  .cta.ghost{
-    color:var(--text); background:none; border-radius:0; padding:13px 2px 4px;
-    border-bottom:1px solid rgba(255,255,255,.28); margin-left:22px;
-  }
-  .cta.ghost:hover{ border-bottom-color:var(--accent); filter:none; }
-
-  /* 卡片輪播指示（3 條小槓）＋提示 */
-  #card-dots{ display:flex; gap:6px; margin-top:18px; }
-  #panel.side-right #card-dots{ justify-content:flex-end; }
-  #card-dots i{
-    width:22px; height:2px; background:rgba(255,255,255,.18); border-radius:2px; overflow:hidden; position:relative;
-  }
+  /* 三段的進度（3 條小槓）＋下一段 */
+  #card-dots{ display:flex; gap:6px; }
+  #card-dots i{ width:28px; height:2px; background:rgba(255,255,255,.22); overflow:hidden; position:relative; }
   #card-dots i.done{ background:var(--accent); }
   #card-dots i.now::after{
     content:''; position:absolute; left:0; top:0; bottom:0; width:100%;
     background:var(--accent); transform-origin:left; transform:scaleX(var(--p,0));
   }
-  #panel .tap-hint{ font:inherit; font-size:13px; color:#8d8a82; margin-top:6px; padding:4px 0; min-height:24px;
-    background:none; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:4px; }
-  #panel .tap-hint:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+  #panel .tap-hint{ font:inherit; font-weight:400; font-size:13px; color:#a9a59c; padding:4px 0; min-height:28px;
+    background:none; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:5px; }
+  #panel .tap-hint:hover{ color:var(--text); }
 
   /* ===== 結尾卡 ===== */
   #outro-panel{
     position:fixed; z-index:10; top:50%; left:50%; transform:translate(-50%,-50%);
     width:min(560px, 90vw); text-align:center;
-    padding:38px 36px 30px;
-    border-radius:2px;
-    background:rgba(12,12,13,.9);
-    opacity:0; pointer-events:none; transition:opacity .5s ease;
+    padding:38px 36px 26px;
+    background:rgba(12,12,13,.92);
+    opacity:0; visibility:hidden; pointer-events:none; transition:opacity .5s ease, visibility 0s .5s;
   }
-  #outro-panel.show{ opacity:1; pointer-events:auto; }
-  #outro-panel .kicker{ font-size:13px; letter-spacing:.04em; color:var(--accent); margin-bottom:14px; }
-  #outro-panel h2{ font-family:"Noto Serif TC",Georgia,serif; font-size:clamp(26px,4vw,40px); font-weight:300; margin-bottom:10px; }
-  #outro-panel h2 em{ font-style:normal; font-weight:500; }
-  #outro-panel p{ font-size:15px; line-height:1.9; color:#a29d93; }
-  #outro-panel .credits{ margin-top:22px; font-size:12px; line-height:2; color:#9a968d; letter-spacing:.02em; }
-  #outro-panel .credits a{ color:#bdb8ad; }
-  #outro-panel .src-link{ display:block; margin-top:14px; font-size:13px; color:#c9c5bc; letter-spacing:.04em; text-decoration:underline; text-underline-offset:3px; }
+  #outro-panel.show{ opacity:1; visibility:visible; pointer-events:auto; transition:opacity .5s ease; }
+  #outro-panel h2{ font-family:"Noto Serif TC",Georgia,serif; font-size:clamp(30px,4vw,48px); font-weight:300; margin-bottom:10px; }
+  #outro-panel p{ font-size:16px; font-weight:400; line-height:1.85; color:#cbc7be; }
+  #outro-panel > .hb{ margin:24px 0 22px; }
+  #outro-panel .src-link{ display:flex; align-items:center; justify-content:center; min-height:44px; font-size:15px; font-weight:400; color:var(--text); text-decoration:none; border-top:1px solid rgba(236,233,226,.14); }
+  #outro-panel .src-link:first-of-type{ border-top:none; }
+  #outro-panel .src-link:hover{ text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px; }
+  #outro-panel .credits{ border-top:1px solid rgba(236,233,226,.14); font-size:13px; line-height:1.9; color:#a9a59c; }
+  #outro-panel .credits summary{ display:flex; align-items:center; justify-content:center; min-height:44px; font-size:15px; font-weight:400; color:var(--text); cursor:pointer; list-style:none; }
+  #outro-panel .credits summary::-webkit-details-marker{ display:none; }
+  #outro-panel .credits summary::after{ content:"＋"; margin-left:8px; color:#a9a59c; }
+  #outro-panel .credits[open] summary::after{ content:"－"; }
+  #outro-panel .credits > div{ max-height:26vh; overflow-y:auto; text-align:left; padding-right:8px; scrollbar-width:thin; scrollbar-color:#4a4b50 transparent; }
+  #outro-panel .credits a{ color:#d8d3c8; }
 
   /* ===== 載入畫面 ===== */
   #loader{
@@ -324,33 +299,51 @@ window.__dgFonts = function(){
   }
   #fallback-msg b{ color:var(--accent); font-weight:400; }
 
-  @media (max-width:680px){
-    #topbar{ padding:12px 14px; }
-    #topbar .brand b{ font-size:15px; }
-    #topbar .tools{ gap:6px; }
-    #topbar .tools > *{ min-width:40px; min-height:40px; justify-content:center; padding:0; }
-    #topbar .tools .bt{ display:none; }   /* 手機按鈕只留圖示，三顆才擠得下 */
-    #dots{ right:8px; gap:11px; }
-    #dots button{
-      width:8px; height:8px; border-radius:50%; border:none; opacity:1;
-      background:rgba(255,255,255,.22); box-shadow:none; position:relative;
-    }
-    #dots button::after{ content:''; position:absolute; inset:-8px; }
+  /* 直的畫面（手機、直放的平板）：圖框照寬度排，不然車會被裁掉左右 */
+  @media (max-width:680px), (orientation:portrait){
+    .car-viewer canvas{ inset:auto; top:13vh; left:50%; width:118vw; height:auto; aspect-ratio:16/9; transform:translateX(-50%); object-fit:fill; }   /* 手機直式：圖框跟影格一樣大，邊緣遮罩才會淡掉 */
+  }
+  /* 平板：車名一列、會換的那段一列，按鈕在最下面靠右 */
+  @media (min-width:681px) and (max-width:1100px){
+    #panel{ grid-template-columns:minmax(0,1fr) auto; grid-template-rows:none; grid-template-areas:"head head" "text text" "nav acts"; row-gap:16px; } .phead, #panel .inner{ margin-right:40px; }
+    #panel h2{ font-size:clamp(28px,3.6vw,40px); } #panel .inner{ min-height:64px; } .specs{ grid-template-columns:repeat(6,auto); } #panel .inner p{ max-width:44em; } .pnav{ margin-top:0; }
+  }
+  @media (min-width:681px) and (max-height:480px){   /* 橫放的手機：矮，縮小間距 */
+    #panel{ padding-top:24px; padding-bottom:14px; row-gap:6px; } #panel .inner{ min-height:0; } #panel .inner p{ font-size:14px; line-height:1.6; }
+    #panel h2{ font-size:26px; } #panel .phead p{ margin-top:2px; font-size:15px; } .pacts .hb{ min-height:44px; }
+    #hero-overlay{ padding-bottom:18px; } #hero-overlay h1{ font-size:44px; }
+    #outro-panel{ top:58px; transform:translateX(-50%); width:min(720px,88vw); display:grid; grid-template-columns:1fr 1fr; column-gap:28px; align-items:center; padding:18px 28px; }
+    #outro-panel h2{ font-size:28px; margin:0; } #outro-panel p, #outro-panel .credits{ display:none; } #outro-panel > .hb{ margin:0 0 14px; }
+  }
+  /* 手機直放、橫放：右邊的縮圖換成小圓點 */
+  @media (max-width:680px), (max-height:480px){
+    #dots{ right:0; gap:0; }
+    #dots button{ width:24px; height:24px; border:none; border-radius:0; opacity:1; background:none; }   /* 按的範圍 24px，看到的圓點 8px */
+    #dots button::after{ content:''; position:absolute; inset:8px; border-radius:50%; background:rgba(255,255,255,.3); }
     #dots button img, #dots button .ic{ display:none; }
-    #dots button.active{ background:var(--accent); transform:scale(1.25); }
+    #dots button.active::after{ background:var(--accent); inset:7px; }
     #dots button .lb{ display:none; }
-    #hero-overlay{ top:9vh; }
-    .car-viewer canvas{ inset:auto; top:20vh; left:50%; width:118vw; height:auto; aspect-ratio:16/9; transform:translateX(-50%); object-fit:fill; }   /* 手機直式：圖框跟影格一樣大，邊緣遮罩才會淡掉 */
-    #panel{
-      top:auto; bottom:3.5vh; left:4vw; right:4vw; width:auto; transform:none;
-      padding:18px 20px; max-height:44vh; overflow-y:auto;
-    }
-    #panel.side-right{ left:4vw; right:4vw; text-align:left; }
-    #panel.side-right .divider{ margin-left:0; }
-    #panel.side-right .chips, #panel.side-right #card-dots{ justify-content:flex-start; }
-    .cta{ padding:12px 18px; font-size:14px; }
-    .cta.ghost{ margin-left:16px; padding:12px 2px 4px; }
-    #hint{ bottom:calc(3.5vh + 2px); display:none; }
+  }
+  @media (max-width:680px){
+    #topbar{ height:56px; }
+    #topbar .brand{ font-size:15px; letter-spacing:.08em; }
+    #topbar .tools{ gap:0; margin-right:-10px; }
+    #topbar .tools > *{ min-width:44px; justify-content:center; }
+    #topbar .tools .bt{ display:none; }   /* 手機按鈕只留圖示 */
+    #dots{ top:62px; left:50%; right:auto; transform:translateX(-50%); flex-direction:row; }   /* 手機：排成一列放在頁首下面，才不會壓到車 */
+    #hero-overlay{ flex-direction:column; align-items:stretch; gap:26px; padding-bottom:max(28px, env(safe-area-inset-bottom)); }
+    #hero-overlay .acts .hb{ flex:1; padding:0 12px; }
+    /* 手機：車名、按鈕固定不動，會換的那段放最下面並留好高度，換段的時候版面不跳 */
+    #panel{ grid-template-columns:minmax(0,1fr); grid-template-rows:none; grid-template-areas:"head" "acts" "nav" "text"; padding:40px 24px max(20px, env(safe-area-inset-bottom)) 20px; align-items:start;
+      background:linear-gradient(180deg, rgba(10,11,13,0), rgba(10,11,13,.9) 18%); }
+    #panel h2{ font-size:28px; }
+    #panel .phead p{ margin-top:4px; }
+    .pacts{ margin-top:16px; } .pacts .hb{ flex:1; padding:0 12px; min-height:48px; }
+    .pnav{ margin-top:12px; justify-content:space-between; }
+    #panel .inner{ min-height:152px; margin-top:4px; }
+    #panel .inner p{ font-size:15px; line-height:1.7; }
+    .specs{ grid-template-columns:1fr 1fr; gap:8px 20px; } .specs dd{ font-size:17px; white-space:normal; }
+    #outro-panel{ width:calc(100vw - 32px); padding:28px 20px 14px; }
   }
 </style>
 </head>
@@ -422,7 +415,7 @@ window.__dgFonts = function(){
     progress.style.transform='scaleX('+ratio+')';
   });
   window.addEventListener('keydown',function(e){ if(e.key==='Escape') leaveIntro(); });
-  var seen=false; try{ seen = sessionStorage.getItem('dg_intro_seen')==='1'; }catch(e){}
+  var seen = location.hash.length>1; try{ seen = seen || sessionStorage.getItem('dg_intro_seen')==='1'; }catch(e){}
   if(seen){ finished=true; intro.remove(); introQuiet(); return; }
 
   /* 手機或慢網路給 720p（1.5 MB），其餘給 1080p（3.7 MB）。
@@ -517,12 +510,11 @@ window.__dgFonts = function(){
 <div id="progress-bar"></div>
 
 <div id="topbar">
-  <div class="brand"><svg class="lic" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /><line x1="4" x2="4" y1="22" y2="15" /></svg> <b>我的夢想車庫</b></div>
+  <div><button type="button" class="sm-btn" data-menu><i></i>選單</button></div>
+  <a class="brand" href="./" aria-label="我的夢想車庫，回到開頭">我的夢想車庫</a>
   <div class="tools">
-    <a href="intro.html" title="3 分鐘看完網站能做什麼" aria-label="功能導覽"><svg class="lic" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg><span class="bt"> 導覽</span></a>
     <button id="btn-snd" title="切換車輛時播放引擎聲"><svg class="lic" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><line x1="22" x2="16" y1="9" y2="15" /><line x1="16" x2="22" y1="9" y2="15" /></svg><span class="bt"> 引擎聲</span></button>
     <button id="btn-auto" title="自動輪播所有車輛"><svg class="lic" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" /></svg><span class="bt"> 自動導覽</span></button>
-    <a href="garage.html" aria-label="360° 配置器" title="360° 配置器"><svg class="lic" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg><span class="bt"> 360° 配置器</span></a>
   </div>
 </div>
 
@@ -531,26 +523,31 @@ window.__dgFonts = function(){
 <!-- 3 個轉盤格子由 JS 建立 -->
 <div id="viewers"></div>
 
-<!-- 開場標題：固定在畫面上方，車在下方，不重疊 -->
+<!-- 開場：標題左下、按鈕右下。滾輪、滑動、方向鍵也能開始 -->
 <div id="hero-overlay">
-  <h1>我的夢想車庫</h1>
-  <div class="sub">一台真的，八台夢的。</div>
+  <div><h1>我的夢想車庫</h1>
+  <p class="sub">一台真的，八台夢的。<span class="nb">滾動或滑動，一台一台看。</span></p></div>
+  <div class="acts"><button type="button" class="hb" id="btn-begin">開始看車</button><a class="hb alt" href="garage.html">進配置器</a></div>
 </div>
-<div id="hint">滾動 / 滑動 切換車輛<span class="arrow"></span></div>
 
 <!-- 文字卡（一張，內容自動輪播：介紹 → 故事 → 規格） -->
-<div id="panel"><div class="inner" id="panel-inner"></div><div id="card-dots"><i></i><i></i><i></i></div><button type="button" class="tap-hint" id="tap-hint">點卡片看下一段 <svg class="lic" viewBox="0 0 24 24" style="width:11px;height:11px" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button></div>
+<div id="panel">
+  <div class="phead"><h2 id="p-name"></h2><p id="p-title"></p></div>
+  <div class="inner" id="panel-inner"></div>
+  <div class="pnav"><div id="card-dots"><i></i><i></i><i></i></div><button type="button" class="tap-hint" id="tap-hint">下一段 <svg class="lic" viewBox="0 0 24 24" style="width:11px;height:11px" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button></div>
+  <div class="pacts"><a class="hb" id="p-cfg" href="garage.html">開始配置</a><a class="hb alt" id="p-more" href="cars/">車款介紹</a></div>
+</div>
 
 <!-- 結尾卡 -->
 <div id="outro-panel">
-  <div class="kicker">開始</div>
   <h2>換你配一台。</h2>
   <p>九台車，自由配色、換輪圈、聽引擎聲，九台都能坐進車內。</p>
-  <a class="cta" href="garage.html">進入 360° 配置器</a>
-  <a class="src-link" href="wheels.html">十九顆輪圈，一顆一顆轉著看 →</a>
-  <a class="src-link" href="sources.html">九台車從哪來、我動了什麼 →</a>
-  <a class="cta ghost" href="#" id="btn-restart">重看一次</a>
-  <div class="credits" id="credits"></div>
+  <a class="hb" href="garage.html">進入 360° 配置器</a>
+  <a class="src-link" href="cars/">九台車，挑三台放在一起比</a>
+  <a class="src-link" href="wheels.html">十九顆輪圈，一顆一顆轉著看</a>
+  <a class="src-link" href="sources.html">九台車從哪來、我動了什麼</a>
+  <a class="src-link" href="#" id="btn-restart">重看一次</a>
+  <details class="credits"><summary>3D 模型作者與授權</summary><div id="credits"></div></details>
 </div>
 
 <script>
@@ -694,7 +691,7 @@ var dots = dotsBox.children;
    前後一台只載 0、1 層（夠它順順地進場），輪到它才補 2、3 層。第 4 層（約 60 張：1280 那份 1.3–1.8 MB，2560 那份 2.6–3.5 MB）等使用者真的動手拖了才載，
    沒拖過的人不用多付這些流量。畫的時候挑離目標角度最近、已經載好的那張。 */
 var SLOT_N = 3, FR = 144, ARC = 24;            // ARC：進場掃過的格數（24 × 2.5° = 60°）
-var TT_VER = '144g';                           // 影格重渲染時改這個，讓瀏覽器重抓
+var TT_VER = '145a';                           // 影格重渲染時改這個，讓瀏覽器重抓
 var viewerBox = document.getElementById('viewers');
 var slots = [];
 var _conn = navigator.connection || {};
@@ -825,7 +822,7 @@ function showFrame(s, i){
 /* 拖曳旋轉（滑鼠或觸控水平拖）：放開後車停在新的角度，自動環繞從那裡接著轉 */
 var userRot = 0, _dragX = null, _dragRot = 0;
 window.addEventListener('pointerdown', function(e){
-  if(e.target.closest && e.target.closest('#panel, #topbar, #dots, #outro-panel, #cinematic-intro, a, button')) return;
+  if(e.target.closest && e.target.closest('#panel, #topbar, #dots, #outro-panel, #cinematic-intro, a, button, summary')) return;
   if(step>=N || heroActive) return;
   _dragX = e.clientX; _dragRot = userRot; document.body.classList.add('dragging');
   if(!dragged){ dragged = true; } loadFine(step);
@@ -869,7 +866,7 @@ var lastNav = 0;
 
 function clamp(v,a,b){ return v<a?a : v>b?b : v; }
 function easeOut(t){ t=clamp(t,0,1); return 1-Math.pow(1-t,3); }
-function isMobile(){ return window.innerWidth<=680; }
+function isMobile(){ return window.innerWidth<=680 || window.innerWidth<window.innerHeight; }   // 直的畫面都照手機那樣放車
 
 /* ---------- 每站的運鏡：飛入 → 慢速環繞 ---------- */
 function camFor(i, t){
@@ -892,13 +889,17 @@ function camFor(i, t){
 
 /* ---------- 文字卡內容 ---------- */
 function cardHTML(i, c){
-  var st=STORIES[i], sp=SPECS[i], car=CARS[i];
-  if(c===0) return '<div class="kicker">'+st.kick+'</div><h2>'+st.title+'</h2><div class="divider"></div><p>'+st.hook+'</p>';
-  if(c===1) return '<div class="kicker">故事</div><p>'+st.story+'</p><p style="margin-top:8px">'+st.story2+'</p>';
-  var rows = sp.map(function(kv){ return '<div><dt>'+kv[0]+'</dt><dd>'+kv[1]+'</dd></div>'; }).join('');
-  return '<div class="kicker">規格</div><dl class="specs">'+rows+'</dl><a class="cta" href="garage.html?car='+(car.id||car.file.replace(/\.glb$/i,''))+'">配這一台 →</a>';
+  var st=STORIES[i];
+  if(c===0) return '<p>'+st.hook+'</p>';
+  if(c===1) return '<p>'+st.story+'</p><p>'+st.story2+'</p>';
+  return '<dl class="specs">'+SPECS[i].map(function(kv){ return '<div><dt>'+kv[0]+'</dt><dd>'+kv[1]+'</dd></div>'; }).join('')+'</dl>';
 }
+/* 車名：故事那份的 kick 去掉年份和後面的代號（1993 Mercedes-Benz C220 · 我的車 → Mercedes-Benz C220） */
+function carTitle(i){ return STORIES[i].kick.split(' · ')[0].replace(/^\d{4} /,'').replace(' 4-Door Coupé',''); }
 var panel = document.getElementById('panel');
+function carId(i){ return CARS[i].id || CARS[i].file.replace(/\.glb$/i,''); }
+function setPanelLinks(i){ document.getElementById('p-name').innerHTML = carTitle(i).replace(/\S+-\S+/g,'<span class="nb">$&</span>'); document.getElementById('p-title').textContent = STORIES[i].title;
+  document.getElementById('p-cfg').href = 'garage.html?car='+carId(i); document.getElementById('p-more').href = 'cars/'+carId(i)+'.html'; }
 var panelInner = document.getElementById('panel-inner');
 function showCard(i, c, instant){
   cardIdx = c; cardT = 0;
@@ -964,8 +965,10 @@ sndBtn.onclick = function(){
 function dismissHero(){
   heroActive = false;
   document.getElementById('hero-overlay').classList.add('gone');
-  document.getElementById('hint').style.opacity = 0;
 }
+
+function beginTour(){ dismissHero(); lastNav = performance.now(); transT = FLY_SEC+0.01; playEngine(step); }   // 已經在看第一台了，直接開卡
+document.getElementById('btn-begin').onclick = function(e){ beginTour(); if(e.detail===0) setTimeout(function(){ document.getElementById('p-cfg').focus({ preventScroll:true }); }, 120); };   // 用鍵盤按的：按鈕跟著標題收掉了，焦點交給車卡的「開始配置」
 
 /* ---------- 站點切換 ---------- */
 function applyTheme(i){
@@ -998,8 +1001,7 @@ function goTo(n){
     stopEngine();
   } else {
     outro.classList.remove('show');
-    panel.classList.toggle('side-right', step%2===1);
-    showCard(step, 0, true);
+    showCard(step, 0, true); setPanelLinks(step);
     assignSlot(step); assignSlot(step+1); assignSlot(step-1); loadFull(step);
     playEngine(step);           // 引擎聲跟著鏡頭飛入一起來
   }
@@ -1014,7 +1016,8 @@ function tick(now){
   var showCar = (step===OUTRO) ? N-1 : step;   // 結尾卡背後留最後一台車
 
   /* 文字卡自動輪播 + 自動導覽 */
-  if(step<N && !heroActive && transT>FLY_SEC){
+  var menuOpen = document.documentElement.classList.contains('sm-open');
+  if(step<N && !heroActive && !menuOpen && transT>FLY_SEC){
     cardT += dt;
     if(cardT >= CARD_SEC){
       if(cardIdx<2) showCard(step, cardIdx+1);
@@ -1024,7 +1027,7 @@ function tick(now){
     if(!panel.classList.contains('show')) panel.classList.add('show');
     updateCardDots();
   }
-  if(step===OUTRO && autoPlay && stepT>10) goTo(0);   // 自動導覽看完結尾回到第一台
+  if(step===OUTRO && autoPlay && !menuOpen && stepT>10) goTo(0);   // 自動導覽看完結尾回到第一台
 
   /* 每個格子的透明度與鏡頭 */
   for(var s=0;s<SLOT_N;s++){
@@ -1038,9 +1041,10 @@ function tick(now){
       var r = clamp(transT/ROT_SEC, 0, 1);
       var sweep = Math.round((1-r)*(1-r)*ARC);                          // 到站：掃 60° 進定位。等減速，收尾只剩兩三格慢的
       frame = baseFrame(slot.car) - sweep*sweepDir(slot.car) + Math.round(userRot);
-      sc = (isMobile() ? 0.9 + 0.1*e : 0.74 + 0.08*e) + Math.min(stepT, 30)*0.001;   // 推近，停留時再極慢推近；桌面縮小讓出文字卡
+      sc = (isMobile() ? 0.9 + 0.1*e : 0.78 + 0.08*e) + Math.min(stepT, 30)*0.001;   // 推近，停留時再極慢推近；桌面縮小讓出底部的文字
       op = (transT<FLY_SEC) ? e : 1;
       op = Math.min(op, (now-slot.readyAt)/400);                        // 圖比換車晚到：淡入，不要突然跳出來
+      if(heroActive) sc = isMobile() ? 1.06 : 0.9 + 0.06*e + Math.min(stepT, 30)*0.001;   // 開場沒有文字卡要讓，車可以大一點
       if(step===OUTRO){ op = 0.3; sc = isMobile() ? 0.92 : 0.7; }       // 結尾：拉遠變背景
     } else if(slot.car===prevStep && prevStep<N && transT<FLY_SEC*0.7){
       var eo = transT/(FLY_SEC*0.7);
@@ -1049,10 +1053,9 @@ function tick(now){
       op = 1-easeOut(eo);
     }
     if(frame!==null){
-      var xs = (isMobile()||heroActive) ? 0 : (slot.car%2===0 ? 7 : -7);   // 桌面：車閃開文字卡；手機/開場置中
-      var ys = heroActive ? 6 : (isMobile() ? 2 : 0);                       // 開場車往下讓標題；手機車放在頂欄與底卡之間
+      var ys = isMobile() ? (heroActive ? 17 : 0) : -7;     // 桌面：車往上，底部留給文字；手機：開場的文字短，車可以低一點
       slot.el.style.opacity = op.toFixed(3);
-      slot.el.style.transform = 'translate('+xs+'vw,'+ys+'vh) scale('+sc.toFixed(4)+')';
+      slot.el.style.transform = 'translate(0,'+ys+'vh) scale('+sc.toFixed(4)+')';
       showFrame(slot, frame);
     } else {
       slot.el.style.opacity = 0;
@@ -1122,8 +1125,10 @@ document.getElementById('btn-restart').onclick = function(e){ e.preventDefault()
 
 /* ---------- 初始化 ---------- */
 applyTheme(0);
-showCard(0, 0, true);   // 預先放好第一台的介紹卡（開場收掉後立刻能用）
+setPanelLinks(0); showCard(0, 0, true);   // 預先放好第一台的介紹卡（開場收掉後立刻能用）
 assignSlot(0); assignSlot(1); loadFull(0);
+function fromHash(){ for(var i=0;i<N;i++) if('#'+carId(i)===location.hash){ if(i===step){ if(heroActive) beginTour(); } else goTo(i); return; } }
+fromHash(); addEventListener('hashchange', fromHash);
 loadGo = true; pump();
 if(window.__dgIntroBusy) window.__dgQuietCbs.push(pump);   // 開場影片緩衝完或結束才開始載
 /* 開場影片淡出時，第一台車重新轉進來一次（它在影片後面早就到位了，不重播的話看不到進場） */
@@ -1150,5 +1155,7 @@ var poll=setInterval(function(){
 },300);
 })();
 </script>
+<script src="site-data.js?v=1"></script>
+<script src="site.js?v=1"></script>
 </body>
 </html>

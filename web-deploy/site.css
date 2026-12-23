@@ -1,0 +1,96 @@
+/* 全站共用：選單、頁首、頁尾（2026-12-23，參考 porsche.com 的左側滑出選單）
+   網站原本五頁有五種頁首，現在每一頁都用同一個「選單」鈕，打開同一份選單。內容由 site.js 建立，車款資料在 site-data.js。 */
+
+/* ---------- 選單鈕：各頁的頁首自己排版，這裡只管按鈕本身 ---------- */
+.sm-btn{ display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 8px 0 0; font:inherit; font-size:14px; line-height:1; color:inherit;
+  background:none; border:none; cursor:pointer; white-space:nowrap; }
+.sm-btn i{ display:block; width:20px; height:11px; border-top:1.5px solid currentColor; border-bottom:1.5px solid currentColor; position:relative; transition:height .3s cubic-bezier(.16,1,.3,1); }
+.sm-btn i::before{ content:""; position:absolute; left:0; right:0; top:50%; border-top:1.5px solid currentColor; transform:translateY(-50%); }
+.sm-btn:hover i{ height:15px; }
+
+/* ---------- 深色頁（輪圈圖鑑、來源）的頁首：選單在左、站名置中、配置器在右，跟車款頁同一個排法 ---------- */
+nav.top{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:64px; border-bottom:1px solid rgba(255,255,255,.12); }
+nav.top .brand{ font-family:"Noto Serif TC",Georgia,serif; font-weight:500; font-size:17px; letter-spacing:.14em; line-height:1.4; text-decoration:none; white-space:nowrap; }
+nav.top .go{ justify-self:end; display:inline-flex; align-items:center; min-height:44px; font-size:14px; text-decoration:none; } nav.top .go:hover{ text-decoration:underline; text-underline-offset:5px; }
+@media (max-width:760px){ nav.top{ height:56px; } nav.top .brand{ font-size:15px; letter-spacing:.08em; } }
+
+/* ---------- 選單本體：<dialog>，焦點不會跑出去、按 Esc 會關 ---------- */
+.sm{ --ink:#16181b; --sub:#5b6168; --line:#dcdcd8; --sheet:#f5f5f3;
+  position:fixed; inset:0 auto 0 0; width:min(860px,100vw); max-width:none; height:100dvh; max-height:none; margin:0; padding:0; border:none; overflow:hidden;
+  background:var(--sheet); color:var(--ink); font-family:"Noto Sans TC",-apple-system,"Segoe UI",sans-serif; font-weight:400; line-height:1.6;
+  letter-spacing:normal; text-align:left; visibility:visible; }
+.sm:not([open]){ display:none; }
+.sm[open]{ display:grid; grid-template-columns:320px minmax(0,1fr); animation:sm-in .55s cubic-bezier(.16,1,.3,1); }
+.sm.closing{ animation:sm-out .28s cubic-bezier(.4,0,1,1) forwards; }
+.sm::backdrop{ background:rgba(12,13,15,.52); backdrop-filter:blur(10px); animation:sm-fade .4s ease; }
+.sm.closing::backdrop{ opacity:0; transition:opacity .28s ease; }
+@keyframes sm-in{ from{ transform:translateX(-48px); clip-path:inset(0 100% 0 0); } to{ transform:none; clip-path:inset(0 0 0 0); } }
+@keyframes sm-out{ to{ transform:translateX(-32px); clip-path:inset(0 100% 0 0); } }
+@keyframes sm-fade{ from{ opacity:0; } }
+.sm *{ box-sizing:border-box; margin:0; padding:0; }
+.sm a, .sm a:hover{ color:inherit; text-decoration:none; }
+.sm :focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+
+.sm-side{ display:flex; flex-direction:column; min-height:0; padding:18px 28px 28px 32px; border-right:1px solid var(--line); overflow-y:auto; }
+.sm-close{ display:inline-flex; align-items:center; gap:10px; align-self:flex-start; min-height:44px; padding:0 8px 0 0; font:inherit; font-size:14px; color:inherit; background:none; border:none; cursor:pointer; }
+.sm-close svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; }
+.sm-nav{ list-style:none; margin-top:36px !important; }
+.sm-nav a{ display:flex; align-items:center; justify-content:space-between; min-height:54px; font-family:"Noto Serif TC",Georgia,serif; font-weight:500; font-size:19px; letter-spacing:.02em; border-bottom:1px solid var(--line); }
+.sm-nav svg{ width:16px; height:16px; flex:none; fill:none; stroke:var(--sub); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; transition:transform .35s cubic-bezier(.16,1,.3,1), stroke .2s; }
+.sm-nav a:hover svg{ transform:translateX(5px); stroke:var(--ink); }
+.sm-nav a[aria-current]{ color:var(--sub); }
+.sm-nav a[aria-current] svg{ visibility:hidden; }
+.sm-last{ display:block; margin-top:auto !important; padding-top:36px !important; font-size:14px; }
+.sm-last .box{ display:block; background:#e8e8e5; padding:14px 18px 16px !important; transition:background .2s; }
+.sm-last:hover .box{ background:#dededa; }
+.sm-last img{ display:block; width:100%; height:auto; }
+.sm-last b{ display:block; font-weight:500; margin-top:8px !important; }
+.sm-last small{ font-size:13px; color:#4c5157; }
+
+.sm-cars{ min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:26px 32px 32px !important; scrollbar-width:thin; scrollbar-color:#c4c5c1 transparent; }
+.sm-cars h2{ font-family:inherit; letter-spacing:0; font-size:14px; font-weight:400; color:var(--sub); }
+.sm-cars ul{ list-style:none; margin-top:12px !important; }
+.sm-cars a{ display:grid; grid-template-columns:minmax(0,1fr) 220px; align-items:center; gap:16px; min-height:86px; border-bottom:1px solid var(--line); }
+.sm-cars li:last-child a{ border-bottom:none; }
+.sm-cars .n{ display:block; font-family:"Noto Serif TC",Georgia,serif; font-weight:500; font-size:18px; line-height:1.4; }
+.sm-cars .t{ display:block; font-size:13px; color:var(--sub); margin-top:2px !important; }
+.sm-cars img{ display:block; width:100%; height:auto; transition:transform .5s cubic-bezier(.16,1,.3,1); }
+.sm-cars a:hover img{ transform:translateX(12px); }
+.sm-cars a[aria-current] .n{ color:var(--sub); }
+
+@media (max-width:760px){
+  .sm[open]{ display:block; overflow-y:auto; overscroll-behavior:contain; }      /* 不用 grid：畫面矮的時候列高會被壓扁，車的清單蓋上來 */
+  .sm-side{ padding:10px 20px 24px !important; border-right:none; overflow:visible; }
+  .sm-close{ position:sticky; top:0; }
+  .sm-nav{ margin-top:12px !important; }
+  .sm-nav a{ min-height:52px; }
+  .sm-last{ padding-top:22px !important; margin-top:0 !important; }
+  .sm-last .box{ display:grid; grid-template-columns:120px minmax(0,1fr); column-gap:16px; align-items:center; }
+  .sm-last img{ grid-row:1 / 3; }
+  .sm-last b{ margin-top:0 !important; align-self:end; }
+  .sm-last small{ align-self:start; }
+  .sm-cars{ overflow:visible; padding:16px 20px 40px !important; }
+  .sm-cars a{ grid-template-columns:minmax(0,1fr) 150px; min-height:76px; }
+}
+@media (prefers-reduced-motion:reduce){ .sm[open], .sm.closing, .sm::backdrop{ animation:none; } .sm *{ transition:none !important; } }
+
+/* ---------- 頁尾：車款頁、車款總覽、輪圈圖鑑、來源頁共用 ---------- */
+.sf{ background:#0b0c0e; color:#e8e4da; font-family:"Noto Sans TC",-apple-system,"Segoe UI",sans-serif; font-weight:400; font-size:14px; line-height:1.8; }
+.sf .in{ width:min(1432px,100%); margin:0 auto; padding:0 clamp(20px,4vw,56px); }
+.sf a{ color:inherit; text-decoration:none; border-bottom:1px solid transparent; transition:border-color .2s; }
+.sf a:hover{ color:inherit; border-bottom-color:currentColor; }
+.sf :focus-visible{ outline:2px solid #c9a64a; outline-offset:3px; }
+.sf-up{ display:flex; justify-content:center; padding:36px 0 44px; }
+.sf .sf-up a{ display:inline-flex; align-items:center; gap:10px; min-height:44px; border:none; }
+.sf-up svg{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; transition:transform .35s cubic-bezier(.16,1,.3,1); }
+.sf-up a:hover svg{ transform:translateY(-4px); }
+.sf-cols{ display:grid; grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)); gap:36px clamp(24px,4vw,64px); padding:44px 0 52px; border-top:1px solid rgba(255,255,255,.14); }
+.sf-cols strong{ display:block; font-family:"Noto Serif TC",Georgia,serif; font-weight:500; font-size:20px; letter-spacing:.04em; line-height:1.4; }
+.sf-cols p{ margin-top:10px; color:#a9a59c; max-width:24em; }
+.sf-cols h2{ font-family:inherit; letter-spacing:0; line-height:1.8; font-size:14px; font-weight:400; color:#a9a59c; margin:0 0 8px; }
+.sf-cols ul{ list-style:none; margin:0; padding:0; font-size:14px; }
+.sf-cols li{ margin:0; padding:0; } .sf-cols li::before{ content:none; }
+.sf-cols li a{ display:inline-block; padding:3px 0; }
+.sf-note{ padding:20px 0 40px; border-top:1px solid rgba(255,255,255,.14); font-size:13px; color:#a9a59c; }
+.sf-note a{ border-bottom-color:rgba(255,255,255,.3); }
+@media (max-width:860px){ .sf-cols{ grid-template-columns:1fr 1fr; } .sf-cols > div:first-child{ grid-column:1 / -1; } }

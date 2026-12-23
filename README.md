@@ -5,14 +5,17 @@
 
 線上版：https://dream-car-garage.chenchen931222.workers.dev
 
-## 四個頁面
+## 頁面
 
 `web-deploy/` 是實際部署的內容，用 Cloudflare Workers 的靜態資產服務（設定見 `wrangler.jsonc`）。
 
 | 頁面 | 檔案 | 內容 |
 |---|---|---|
-| 首頁 | `web-deploy/index.html` | 開場影片，接九台車的攝影棚 360 度轉盤。滾動換車，拖曳旋轉 |
+| 首頁 | `web-deploy/index.html` | 開場影片，接九台車的攝影棚 360 度轉盤。滾動換車，拖曳旋轉。`/#mx5` 這種網址直接停在那台車 |
+| 九台車 | `web-deploy/cars/index.html` | 照車型篩選、照馬力或加速排序、三台並排比規格（`?vs=w202,mx5,x5` 可以分享） |
+| 車款介紹 | `web-deploy/cars/<車>.html` | 每台一頁：正側面換色、三段故事配實景照、引擎聲、改裝示範、近拍卡片（點了會帶著同一套配置進配置器）、內裝、標了長寬高的規格 |
 | 配置器 | `web-deploy/garage.html` | 即時 3D（`<model-viewer>`）：換色、輪圈、卡鉗、場景、引擎聲、車內視角、分享連結 |
+| 輪圈圖鑑 | `web-deploy/wheels.html` | 可以換的輪圈，每顆都能裝在九台車上看 |
 | 導覽 | `web-deploy/intro.html` | 每個功能為什麼這樣做 |
 | 來源 | `web-deploy/sources.html` | 每台車的模型作者、授權，以及我做了哪些修改 |
 
@@ -23,6 +26,8 @@
 - `web-deploy/tt1920/`、`tt2560/`：同一批影格的大螢幕版，每台 4.6–6.3 MB、6.3–8.5 MB。首頁依「畫面上影格多寬 × 螢幕像素密度」挑一份。這兩份不進版本庫（每重渲一次就多一份），部署時照樣上傳
 - `web-deploy/scene/`：車庫場景。`garage.glb`（709 KB，手機用 `garage-m.glb`）是在 Blender 蓋好、光影先算成貼圖的 3D 房間；`garage-scene.js` 負責擺到車的位置、讓開擋住鏡頭的牆、畫地板倒影。選到「車庫」才下載。打包程式是 `tools/pack_garage_v1.mjs`。
 - `web-deploy/opts.js`、`web-deploy/opts/`：改裝選項（外觀套件、天窗、座椅、縫線、方向盤等，每台 43–44 項）。每台車的外觀件和車內件各一個小檔，共用座椅和材質各一個，全部 4.4 MB，選到才載入
+- `web-deploy/cars/`：車款頁。九個 HTML、`index.html`、`site-data.js`、`sitemap.xml` 和輪圈圖鑑、來源頁的頁尾都由 `tools/build_cars_v1.mjs` 從配置器與首頁的資料產生，改車名、規格、故事後重跑一次，不要直接改產生的檔；`node tools/build_cars_v1.mjs --check` 會檢查有沒有忘記重跑。`cars/img/` 是 Blender 渲染的照片，378 張、24 MB，看到哪載到哪。「近一點看」每張卡片的標題、說明和對應的配置寫在 `tools/car_highlights.json`
+- `web-deploy/site.css`、`site.js`：全站共用的選單與頁尾
 - `web-deploy/snd-*.mp3`：引擎聲，4–8 秒
 - `web-deploy/env-*.hdr`：三張環境光，512×256，各約 0.4 MB
 - `web-deploy/dream-garage-opening.mp4`、`dream-garage-opening-720.mp4`：開場影片，10.8 秒。1080p 3.7 MB，手機與慢網路給 720p 1.5 MB
@@ -57,6 +62,11 @@
 - **進車內前要把轉盤歸零。** `model-viewer` 的自動旋轉轉的是模型本身，不是鏡頭；沒歸零的話，車內視角的方向會跟著跑掉。
 - **AR 要真實尺寸，畫面上卻看不出來。** 配置器的鏡頭照車的外框自動取景，模型單位錯了照樣好看。AR 不一樣，它照原尺寸把車擺進房間。九台裡六台的單位不是公尺：W202、MX-5 是公分，會變成 454 公尺長；X5、Mazda 3、Mustang 小了 100 倍，只有 5 公分；Macan 的單位不明。現在 `garage.html` 每台車設 `scale` 換成公尺，再把 iPhone 會收到的 USDZ 拆開量，九台車長都在 3.9–4.9 公尺。少數走 Scene Viewer 的 Android 手機會直接讀原始模型檔，尺寸還是錯的。
 - **放進 `<model-viewer>` 插槽的按鈕，位置以 3D 畫框為準。** 手機版的 AR 按鈕原本照整個螢幕算位置，實際上它被裝在 3D 畫框裡，落在畫框上方被裁掉，iPhone 實測才發現。現在 AR 入口改放控制列。
+
+- **車款頁的顏色是渲染好的照片，不是即時 3D。** 每個顏色各渲染一張正側面、一張正面（每台 14 或 15 色），換色只是換圖，手機也順。選到的顏色會跟著「開始配置」帶進配置器。
+- **換頁動畫只在車款頁之間用。** `@view-transition` 要兩頁都開才有效，去配置器那種沒開的頁面，瀏覽器會中途取消並丟出錯誤，所以離開車款頁時先主動跳過（`site.js` 的 `pageswap`）。
+- **長寬高的線要對得上照片裡的車。** 正側面和正面兩張照片用同一個比例排，線的位置用照片裡車身的實際邊界算（`tools/build_car_assets_v1.py` 會把邊界寫進 `car_assets.json`）。數字是從 3D 模型量的，頁面上有寫不是原廠數據。
+- **掃描模型的輪子要拆開才能換輪圈。** CX-5 的輪圈蓋、螺絲、碟盤跟輪胎是同一塊網格，換上別的輪圈會被原廠的蓋子擋住。`tools/hub_split_v1.mjs` 把它們切成兩個零件：一個跟著原廠輪圈收掉，一個當碟盤用。`tools/front_fix_v1.mjs` 是同樣的做法，處理 Macan 車頭那顆純白的鏡片。
 
 ## 部署
 

@@ -13,3 +13,7 @@
 
 /dream-garage-opening-720.mp4
   Cache-Control: public, max-age=86400
+
+# 車款頁的圖，網址一樣帶版本號
+/cars/img/*
+  Cache-Control: public, max-age=2592000
