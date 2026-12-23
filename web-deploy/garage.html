@@ -179,6 +179,14 @@
   .controls button.on{ background:#f1f1ef; color:var(--ink); }
   .controls button:focus-visible{ outline:2px solid #f1f1ef; outline-offset:-2px; }
   .controls button[hidden]{ display:none; }
+  /* 場景選單：五張小圖，點了就換（以前要一直按才輪得到夕陽、夜晚） */
+  #scene-menu{ position:absolute; left:16px; bottom:68px; z-index:6; display:flex; gap:8px; padding:8px; border-radius:10px; background:rgba(16,17,19,.86); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
+  #scene-menu[hidden]{ display:none; }
+  #scene-menu button{ width:92px; padding:0 0 2px; font-size:12.5px; line-height:1.5; color:#c9c7c1; background:none; border:none; border-radius:6px; cursor:pointer; transition:color .15s; }
+  #scene-menu img{ display:block; width:100%; height:auto; aspect-ratio:92/58; object-fit:cover; margin-bottom:5px; border-radius:6px; outline:1px solid rgba(255,255,255,.16); outline-offset:-1px; }
+  #scene-menu button:hover, #scene-menu button[aria-pressed="true"]{ color:#fff; }
+  #scene-menu button[aria-pressed="true"] img{ outline:2px solid #f1f1ef; }
+  #scene-menu button:focus-visible{ outline:2px solid #f1f1ef; outline-offset:2px; }
   #rotate-toggle.off svg.lic{ opacity:.45; }
   /* 按住看原廠：放開就回到改裝後；圖卡上方標一個「原廠」 */
   #cmp-tip{ position:absolute; top:16px; left:50%; transform:translateX(-50%); z-index:6; pointer-events:none; opacity:0; transition:opacity .15s;
@@ -381,6 +389,8 @@
     #car-name{ font-size:26px; }
     .controls{ left:10px; right:10px; bottom:10px; max-width:none; -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent); }   /* 右邊淡出：看得出還能往右滑 */
     .controls button{ padding:0 10px; font-size:12.5px; min-height:34px; }
+    #scene-menu{ left:10px; right:10px; bottom:58px; gap:6px; padding:6px; }
+    #scene-menu button{ flex:1 1 0; width:auto; min-width:0; }
     .dims{ display:none; }
     .card{ padding:30px 22px 26px; }
   }
@@ -428,7 +438,7 @@
 
   <main class="main">
     <div class="stagecol">
-      <!-- 車圖卡：場景（暗棚、白棚、夕陽、夜晚）只換這張卡的底 -->
+      <!-- 車圖卡：場景（車庫、暗棚、白棚、夕陽、夜晚）只換這張卡 -->
       <div class="stage" id="stage">
         <div id="floor"><div class="mast" aria-hidden="true" data-code="W202"></div><div class="disc"></div><div class="horizon"></div></div>
         <div class="dims" id="dims" hidden></div>
@@ -448,9 +458,11 @@
         </model-viewer>
         <div id="rim-lib" aria-hidden="true"></div>
         <div id="cmp-tip" role="status">原廠</div>
+        <div id="scene-menu" role="group" aria-label="選擇場景" hidden></div>
         <div class="controls" role="toolbar" aria-label="展示控制">
           <button id="lights-btn"><svg class="lic" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg> 發動引擎</button>
-          <button id="scene-btn"><svg class="lic" viewBox="0 0 24 24"><path d="M12 8a2.83 2.83 0 0 0 4 4 4 4 0 1 1-4-4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.9 4.9 1.4 1.4" /><path d="m17.7 17.7 1.4 1.4" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.3 17.7-1.4 1.4" /><path d="m19.1 4.9-1.4 1.4" /></svg> 場景</button>
+          <button type="button" id="scene-btn" aria-haspopup="true" aria-expanded="false" aria-controls="scene-menu"><svg class="lic" viewBox="0 0 24 24"><path d="M12 8a2.83 2.83 0 0 0 4 4 4 4 0 1 1-4-4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.9 4.9 1.4 1.4" /><path d="m17.7 17.7 1.4 1.4" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.3 17.7-1.4 1.4" /><path d="m19.1 4.9-1.4 1.4" /></svg> 場景</button>
+          <button type="button" id="top-btn" hidden><svg class="lic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 17v-2.5a2 2 0 0 1 1.6-2L9 11.5l3-5" /><path d="M9 11.5h10.5a2 2 0 0 1 2 2V17" /><path d="M9 18h6" /><circle cx="6.5" cy="18" r="2" /><circle cx="17.5" cy="18" r="2" /><path d="M12 6.5c3.5-.3 6 1.5 7 5" stroke-dasharray="2.2 2.2" /></svg> 開篷</button>
           <button id="interior-view"><svg class="lic" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" /><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /><path d="M5 18v2" /><path d="M19 18v2" /></svg> 看內裝</button>
           <button id="tips-btn"><svg class="lic" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /><path d="M20 3v4" /><path d="M22 5h-4" /><path d="M4 17v2" /><path d="M5 18H3" /></svg> 亮點</button>
           <button type="button" id="cmp-btn" aria-describedby="cmp-tip"><svg class="lic" viewBox="0 0 24 24"><path d="M12 3v18" /><path d="M5 8h4M5 12h4M15 8h4M15 12h4" /></svg> 按住看原廠</button>
@@ -681,6 +693,8 @@ const SCENES = [
   { name:'白棚', bg:'radial-gradient(circle at 50% 38%, #fdfcf9 0%, #f2f0eb 60%, #e7e4dd 100%)', exposure:1.05, shadow:1.1, env:'env-studio.hdr' },
   { name:'夕陽',   bg:'linear-gradient(160deg, #ffe6bf 0%, #ffb583 45%, #b9795c 100%)',             exposure:1.15, shadow:1.3, env:'env-sunset.hdr' },
   { name:'夜晚',   bg:'linear-gradient(160deg, #1b2233 0%, #11151f 55%, #090c12 100%)',             exposure:2.2, shadow:1.6, env:'env-night.hdr', dark:true },
+  // 車庫：真的 3D 場景（scene/garage-scene.js），排在最後，舊的分享連結編號才不會跑掉
+  { name:'車庫',   bg:'#0c0c0d', exposure:1.5, shadow:1.5, soft:0.55, env:'env-garage.hdr', dark:true, tone:'aces', room:true },
 ];
 // 每台車的規格（顯示在「總結」分頁）
 const SPECS = [
@@ -935,15 +949,26 @@ var LIC = {
 
 /* ---------- 場景：攝影棚／夕陽／夜晚 ---------- */
 // 坐進車裡時，深色內裝的車把曝光調高一點（各車的 iv.exp）
-function sceneExp(){ var iv=(activeCar>=0 && CARS[activeCar].iv)||{}; return SCENES[state.scene].exposure * (interiorView ? (iv.exp||1) : 1); }
-function applyScene(i){ state.scene=i; var s=SCENES[i]; var _st=document.getElementById('stage'); (_st||document.body).style.background=s.bg;   // 2026-10-10 場景只換車圖卡的底
+function sceneExp(){ var iv=(activeCar>=0 && CARS[activeCar].iv)||{}; return SCENES[state.scene].exposure * (interiorView ? (iv.exp||1) * (SCENES[state.scene].room ? 1.25 : 1) : 1); }
+function applyScene(i){ if(!SCENES[i]) i=0; state.scene=i; var s=SCENES[i]; var _st=document.getElementById('stage'); (_st||document.body).style.background=s.bg;   // 2026-10-10 場景只換車圖卡的底
   mv.setAttribute('exposure', sceneExp()); mv.setAttribute('shadow-intensity', s.shadow);
   mv.setAttribute('environment-image', s.env || 'neutral');
   mv.setAttribute('tone-mapping', s.tone || 'neutral'); mv.setAttribute('shadow-softness', s.soft || 0.6);
   document.body.classList.toggle('scene-dark', !!s.dark);
+  if(window.garageScene) garageScene(!!s.room);
   if(typeof saveCfg==='function') saveCfg();
-  var sb=document.getElementById('scene-btn'); if(sb) sb.innerHTML=LIC.scene+' '+s.name; }
-document.getElementById('scene-btn').onclick = ()=> applyScene((state.scene+1)%SCENES.length);
+  var sb=document.getElementById('scene-btn'); if(sb) sb.innerHTML=LIC.scene+' 場景：'+s.name;
+  document.querySelectorAll('#scene-menu button').forEach(function(b){ b.setAttribute('aria-pressed', +b.dataset.i===i ? 'true' : 'false'); }); }
+/* 場景選單：車庫放第一個；編號照 SCENES 的順序，舊的分享連結不受影響 */
+(function(){
+  var btn=document.getElementById('scene-btn'), box=document.getElementById('scene-menu');
+  function open(on, back){ if(on && !box.firstChild) fill(); box.hidden=!on; btn.setAttribute('aria-expanded', on?'true':'false'); if(!on && back) btn.focus(); }
+  function fill(){ [4,0,1,2,3].forEach(function(i){ var b=document.createElement('button'); b.type='button'; b.dataset.i=i; b.setAttribute('aria-pressed', i===state.scene?'true':'false');
+    b.innerHTML='<img src="scene/th-'+i+'.webp?v=1" alt="" width="184" height="116">'+SCENES[i].name; b.onclick=function(){ applyScene(i); }; box.appendChild(b); }); }
+  btn.onclick=function(){ open(box.hidden); };
+  document.addEventListener('pointerdown', function(e){ if(!box.hidden && !box.contains(e.target) && !btn.contains(e.target)) open(false); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !box.hidden) open(false, true); });
+})();
 applyScene(0);
 
 /* ---------- AR（2026-10-04 改放控制列）----------
@@ -2251,6 +2276,8 @@ if (!customElements.get('model-viewer')) {
   setTimeout(()=>{ if(!customElements.get('model-viewer')) toast(LIC.warn+' 無法載入 3D 元件，請確認網路連線'); }, 4000);
 }
 </script>
-<script src="opts.js?v=17"></script>
+<script src="opts.js?v=18"></script>
+<script src="scene/garage-scene.js?v=1"></script>
+<script>if(SCENES[state.scene].room) garageScene(true);   // 分享連結、上次的設定直接開在車庫</script>
 </body>
 </html>

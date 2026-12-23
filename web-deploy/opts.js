@@ -416,7 +416,12 @@ var OPT_TEXT = { w202:['C 220','C 220'], mx5:['MX-5','Roadster'], macan:['Macan'
     return p;
   }
   window.optPick = function(k, i){ return pick(BY[k], i); };
+  /* 圖卡下方的「開篷／關篷」：有敞篷選項的車才出現（以後加敞篷車會自己出現），跟右欄「車頂」的敞篷是同一個開關；不動鏡頭 */
+  var topBtn = document.getElementById('top-btn');
+  function syncTop(){ var a = activeCar >= 0 && !!BY.open.avail(); topBtn.hidden = !a; if(a) topBtn.lastChild.textContent = get('open') ? ' 關篷' : ' 開篷'; }
+  topBtn.onclick = function(){ if(!state.x) state.x = {}; if(get('open')) delete state.x.open; else state.x.open = 1; applyOpts(); refresh(); };
   function syncOpts(){
+    syncTop();
     var box = document.getElementById('opt-x-kit'); if(!box) return;
     if(activeCar < 0){ SECS.forEach(function(s){ document.getElementById('opt-x-' + s[0]).hidden = true; }); OPTS.forEach(function(o){ if(o.into) document.getElementById('x-' + o.k).hidden = true; }); return; }   // 自己拖進來的車模沒有這些零件
     document.documentElement.style.setProperty('--body-sw', state.extHex || EXTERIOR[state.ext].hex);
