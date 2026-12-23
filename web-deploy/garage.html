@@ -1338,7 +1338,19 @@ lightsBtn.onclick=function(){ state.lights=!state.lights; applyLights(); applyEx
 var SND_NOTE = {"w202": "90 年代 C-Class 實錄", "mx5": "初代 MX-5 錄音，不是 ND", "macan": "VW Golf GTI 2.0 渦輪，同系列引擎，不是 Macan", "x5": "1988 BMW 320 直六，不是 N55", "q50": "Nissan VQ35 V6，不是 VR30", "mazda3": "Mazda 3 錄音，世代不明", "mustang": "Mustang V8，世代不明", "gt43": "S63 AMG 雙渦輪 V8，不是 GT 63", "cx5": "2015 CX-5 車內錄音"};
 var _engineAudio=null;
 function stopEngine(){ if(_engineAudio){ try{ _engineAudio.pause(); }catch(e){} _engineAudio=null; } }
-function playEngine(){
+/* 跑車音效：不是另外錄的，把同一段錄音的低頻和中低頻加厚、輕微失真，再用壓縮器收住音量 */
+function sportChain(ctx, node, out){
+  var lo=ctx.createBiquadFilter(); lo.type='lowshelf'; lo.frequency.value=160; lo.gain.value=11;
+  var mid=ctx.createBiquadFilter(); mid.type='peaking'; mid.frequency.value=420; mid.Q.value=.8; mid.gain.value=5;
+  var hi=ctx.createBiquadFilter(); hi.type='highshelf'; hi.frequency.value=3800; hi.gain.value=-5;
+  var pre=ctx.createGain(); pre.gain.value=.8;
+  var sh=ctx.createWaveShaper(), cv=new Float32Array(1025); for(var i=0;i<1025;i++){ var x=i/512-1; cv[i]=Math.tanh(1.8*x)/Math.tanh(1.8); } sh.curve=cv; sh.oversample='2x';
+  var cp=ctx.createDynamicsCompressor(); cp.threshold.value=-16; cp.ratio.value=4; cp.attack.value=.004; cp.release.value=.18;
+  var post=ctx.createGain(); post.gain.value=.6;
+  [lo,mid,hi,pre,sh,cp,post,out].reduce(function(a,b){ a.connect(b); return b; }, node); return post;
+}
+function sportOn(){ return !!(state.x && state.x.snd); }
+function playEngine(msg){
   stopEngine();
   var car = activeCar>=0 ? CARS[activeCar] : null;
   var note = (car && SND_NOTE[car.file.replace(/\.glb$/i,'')]) || '';
@@ -1346,8 +1358,9 @@ function playEngine(){
   if(src){
     try{
       _engineAudio = new Audio(src); _engineAudio.volume = 1.0;
+      if(sportOn()){ try{ var AC=window.AudioContext||window.webkitAudioContext; _actx=_actx||new AC(); if(_actx.state==='suspended') _actx.resume(); sportChain(_actx, _actx.createMediaElementSource(_engineAudio), _actx.destination); }catch(e){} }   // 不支援就播原本的錄音
       var pr = _engineAudio.play();
-      if(pr && pr.then) pr.then(function(){ toast(LIC.key+' 引擎發動'+(note ? '　錄音：'+note : '')); },
+      if(pr && pr.then) pr.then(function(){ toast(LIC.key+(msg ? ' '+msg : ' 引擎發動'+(sportOn() ? '（跑車音效）' : ''))+(note ? '　錄音：'+note : '')); },
         function(){ toast(LIC.key+' 引擎發動（音檔載入失敗，改播合成音）'); try{ playSynthEngine(); }catch(e){} });
       return;
     }catch(e){}
@@ -2238,6 +2251,6 @@ if (!customElements.get('model-viewer')) {
   setTimeout(()=>{ if(!customElements.get('model-viewer')) toast(LIC.warn+' 無法載入 3D 元件，請確認網路連線'); }, 4000);
 }
 </script>
-<script src="opts.js?v=15"></script>
+<script src="opts.js?v=16"></script>
 </body>
 </html>
