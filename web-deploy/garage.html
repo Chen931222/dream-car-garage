@@ -770,6 +770,7 @@ const state = { ext:DEFAULT_EXT, int:0, extHex:null, intHex:null, caliperColor:0
 const mv = document.getElementById('mv');
 
 /* ---------- 記住上次配置（存在瀏覽器 localStorage）---------- */
+var HEX6 = /^#[0-9a-f]{6}$/i;   // 分享連結和上次配置裡的自訂色只收 #rrggbb；這些值會寫進「你的配置」，不擋的話連結可以夾帶程式碼
 var savedCfg = null;
 try{ savedCfg = JSON.parse(localStorage.getItem('dg-cfg')||'null'); }catch(e){}
 // savedCfg.car 舊版存序號、新版存代號，這裡統一換回序號（carIndexOf 在上面 CARS 那段）
@@ -1779,8 +1780,8 @@ function onModelLoad(){
   applyPlate(); applySmoke(); applyBlack(); applyMirror(); applyHandle(); applyRoof(); applyRim(); syncMods();
   if(typeof pendingCfg!=='undefined' && pendingCfg){
     var c=pendingCfg; pendingCfg=null;
-    if(c.ext!=null){ if((''+c.ext).charAt(0)==='#'){ state.extHex=c.ext; } else if(EXTERIOR[+c.ext]){ state.ext=+c.ext; state.extHex=null; } }   // 編號超出範圍就用預設，不然會卡在載入畫面
-    if(c.int!=null){ if((''+c.int).charAt(0)==='#'){ state.intHex=c.int; } else if(INTERIOR[+c.int]){ state.int=+c.int; state.intHex=null; } }
+    if(c.ext!=null){ if(HEX6.test(c.ext)){ state.extHex=c.ext; } else if(EXTERIOR[+c.ext]){ state.ext=+c.ext; state.extHex=null; } }   // 編號超出範圍就用預設，不然會卡在載入畫面
+    if(c.int!=null){ if(HEX6.test(c.int)){ state.intHex=c.int; } else if(INTERIOR[+c.int]){ state.int=+c.int; state.intHex=null; } }
     if(CALIPER[+c.cal] && state.caliperMats.length) state.caliperColor=+c.cal;
     if(WHEELS[+c.wheel] && state.wheelMats.length) state.wheelStyle=+c.wheel;
     if(FINISHES[+c.fin]) state.finish=+c.fin;
@@ -2031,7 +2032,8 @@ document.querySelectorAll('.opt-h').forEach(function(h){
     var b=document.getElementById(h.getAttribute('aria-controls')); if(b) b.hidden = !on;
   });
 });
-function row(k,v){ return '<div class="summary-row"><span>'+k+'</span><span>'+v+'</span></div>'; }
+function esc(t){ return (''+t).replace(/[&<>"']/g, function(c){ return '&#'+c.charCodeAt(0)+';'; }); }
+function row(k,v){ return '<div class="summary-row"><span>'+esc(k)+'</span><span>'+esc(v)+'</span></div>'; }
 
 /* ---------- 模型方向控制（W202 預設 -90° 翻正；載入別的車可手動調）---------- */
 let _pitch = -90, _yaw = 0;
