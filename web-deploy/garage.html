@@ -7,19 +7,19 @@
 <!-- impeccable-disable low-contrast -- 暗棚、夜晚的深色背景是 applyScene() 用 JS 換到車圖卡（#stage）上的，impeccable 只讀 CSS；實際對比由 check.mjs 截圖量測（2026-10-07：暗棚、白棚 0 不及格） -->
 <!-- impeccable-disable cramped-padding -- 隔熱紙、車漆質感是分段按鈕：內距在每顆按鈕裡，外框貼齊按鈕是分段控制的正常樣子 -->
 <!-- impeccable-disable content-hidden-at-rest -- 藏起來的字是車庫大廳（#lobby），平常收著，按左上角的品牌才打開 -->
-<meta name="description" content="9 台車，自由配色、換輪圈、聽引擎聲，多數車能坐進車內。配好的車就是一條網址。">
+<meta name="description" content="9 台車，自由配色、換輪圈、聽引擎聲，九台都能坐進車內。配好的車就是一條網址。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z'/%3E%3Cline x1='4' x2='4' y1='22' y2='15'/%3E%3C/svg%3E">
 
 <!-- 分享預覽卡（貼到 LINE / FB 時顯示標題＋縮圖）-->
 <meta property="og:type" content="website">
 <meta property="og:title" content="我的夢想車庫 · 360° 環景配置器">
-<meta property="og:description" content="9 台車，自由配色、換輪圈、聽引擎聲，多數車能坐進車內。配好的車就是一條網址。">
+<meta property="og:description" content="9 台車，自由配色、換輪圈、聽引擎聲，九台都能坐進車內。配好的車就是一條網址。">
 <meta property="og:image" content="https://dream-car-garage.chenchen931222.workers.dev/preview.jpg?v=2">
 <meta property="og:url" content="https://dream-car-garage.chenchen931222.workers.dev/garage">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="我的夢想車庫 · 360° 環景配置器">
-<meta name="twitter:description" content="9 台車，自由配色、換輪圈、聽引擎聲，多數車能坐進車內。配好的車就是一條網址。">
+<meta name="twitter:description" content="9 台車，自由配色、換輪圈、聽引擎聲，九台都能坐進車內。配好的車就是一條網址。">
 <meta name="twitter:image" content="https://dream-car-garage.chenchen931222.workers.dev/preview.jpg?v=2">
 
 <!-- model-viewer：Google 的 3D 模型網頁元件，負責載入 .glb、360 旋轉、光影與反射 -->
@@ -244,7 +244,7 @@
 
   /* 輪圈造型：縮圖格子（2026-10-11，輪圈庫） */
   .rim-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(78px, 1fr)); gap:8px; }
-  .rim-tile{ display:flex; flex-direction:column; align-items:center; gap:5px; padding:8px 4px 9px; font-size:12px; line-height:1.3; white-space:nowrap; color:var(--ink); text-align:center;
+  .rim-tile{ display:flex; flex-direction:column; align-items:center; gap:5px; padding:8px 4px 9px; font-size:12px; line-height:1.3; overflow-wrap:anywhere; color:var(--ink); text-align:center;
     background:var(--surface); border:1px solid var(--line); border-radius:8px; cursor:pointer; transition:border-color .15s; }
   .rim-tile img{ width:58px; height:58px; border-radius:50%; object-fit:cover; background:var(--chip); }
   .rim-tile:hover{ border-color:var(--line-strong); }
@@ -253,6 +253,16 @@
   .rim-tile:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
   #rim-lib{ position:absolute; left:0; top:0; width:2px; height:2px; overflow:hidden; opacity:0; pointer-events:none; }
   #rim-lib model-viewer{ width:2px; height:2px; }
+  /* 第二批改裝選項（opts.js，2026-12-23）：格子鈕，前面一顆材質小圓點 */
+  .x-tiles{ display:grid; grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)); gap:8px; }
+  .x-tile{ display:flex; align-items:center; gap:8px; min-height:44px; padding:7px 10px; font-size:13px; line-height:1.35; word-break:keep-all; overflow-wrap:anywhere; text-align:left; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:8px; cursor:pointer; transition:border-color .15s; }
+  .x-tile[hidden]{ display:none; }
+  .x-tile i{ flex:0 0 auto; width:18px; height:18px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.16); }
+  .x-tile:hover{ border-color:var(--line-strong); }
+  .x-tile.active{ border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+  .x-tile:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+  .x-sw .swatch{ width:36px; height:36px; }
+  .x-sw .swatch.off{ background:linear-gradient(to top right, #fff 47%, #b9bab7 48% 52%, #fff 53%); }
   /* 分段切換：隔熱紙、車漆質感 */
   .seg{ display:flex; border:1px solid var(--line-strong); border-radius:8px; overflow:hidden; }
   .seg button{ flex:1 1 0; min-height:40px; padding:0 10px; font-size:13.5px; background:transparent; border:none; color:var(--ink); cursor:pointer; transition:background .15s; }
@@ -491,7 +501,6 @@
           <div class="grp mod-row" id="mod-block" hidden>
             <div class="opt-list" role="group" aria-label="外觀改裝">
               <button type="button" id="mod-smoke" aria-pressed="false">燻黑燈組</button>
-              <button type="button" id="mod-yellow" aria-pressed="false" hidden>頭燈黃光</button>
               <button type="button" id="mod-black" aria-pressed="false" hidden>黑化套件</button>
               <button type="button" id="mod-roof" aria-pressed="false" hidden>車頂亮黑</button>
               <button type="button" id="mod-mirror" aria-pressed="false" hidden>後視鏡亮黑</button>
@@ -614,6 +623,13 @@ const INTERIOR = [
   { name:'馬鞍棕', hex:'#5b3a24', add:45000 },
   { name:'瓷石米', hex:'#d6cbb8', add:45000 },
   { name:'酒紅',   hex:'#4a1f24', add:60000 },
+  // 2026-12-23 加（參考 Porsche 真皮套件）：seat＝座椅另外一色，其餘照 hex。接在後面，分享連結的序號不變
+  { name:'黑／沙漠灰杏', hex:'#17181c', seat:'#a8977b' },
+  { name:'黑／蠟灰',     hex:'#17181c', seat:'#8f9291' },
+  { name:'黑／暗夜綠',   hex:'#17181c', seat:'#24463a' },
+  { name:'黑／酒紅',     hex:'#17181c', seat:'#5a1a24' },
+  { name:'黑／暗梅紫',   hex:'#17181c', seat:'#4a2a44' },
+  { name:'Club 真皮棕',  hex:'#3a2618', seat:'#74482a' },
 ];
 const CALIPER = [
   { name:'紅色', hex:'#c01616' },
@@ -634,6 +650,9 @@ const WHEELS = [
   { name:'寶藍',   hex:'#1f3a6b', metal:0.9,  rough:0.25 },
   { name:'香檳金', hex:'#c2a878', metal:0.9,  rough:0.3  },
   { name:'車身同色', hex:'#888', body:true },   // 2026-10-09 參考 Porsche 烤漆輪圈的「車身同色」：顏色、質感照車漆
+  { name:'維蘇威灰', hex:'#4b4d50', metal:0.85, rough:0.32 },   // 2026-12-23 加：Porsche 的 Vesuvius Grey、Neodyme、Jet Black Metallic
+  { name:'釹金',     hex:'#a98f70', metal:0.92, rough:0.34 },
+  { name:'墨玉黑金屬', hex:'#1a1e24', metal:0.9,  rough:0.24 },
 ];
 // 窗戶隔熱紙（2026-10-08）：只開放每個角度看都對的 4 台（車窗都是一般半透明玻璃）。逐台截圖查過：
 //   Mustang、CX-5 原廠車窗就是深色，套了沒差；X5 原廠也很深，2026-10-09 燈罩切開後重試，斜前方看後座車窗會起白霧（透射玻璃），仍不開放；
@@ -686,20 +705,20 @@ const CARS = [
     credit:{ t:'Mercedes-Benz C-Class (W202) sedan by Nieve5677', u:'https://sketchfab.com/3d-models/mercedes-benz-c-class-w202-sedan-c0630f02413745ff80a83ceecdd3a79e', l:'CC BY 4.0', lu:'https://creativecommons.org/licenses/by/4.0/' } },
   { name:'2015 Mazda MX-5（ND）',          short:'MX-5',   file:'mx5.glb', brakeX:{ mat:'black', d:0.021, b:0.185 }, scale:0.01, code:'ND', ride:{ max:40 }, pitch:-90, yaw:0, iv:{axis:'z',fwd:1,side:0.20,back:0.10,h:0.78}, plateMats:['Material__1','Material__2','Material__3','Material__4'], body:'carpaint', interior:/^interior_leather$/, wheel:'material', disc:'brakedisk', chrome:['chrome'], smokeExtra:['clearglass','orangeglass'],
     credit:{ t:'Mazda MX-5 (ND) 2014 by Nieve5677', u:'https://sketchfab.com/3d-models/mazda-mx-5-nd-2014-3ea94405f9c04abfa7bc32865831b3cc', l:'CC BY 4.0', lu:'https://creativecommons.org/licenses/by/4.0/' } },
-  { name:'2022 Porsche Macan',             short:'Macan',     file:'macan.glb', brakeFixed:true, viewOff:-90, scale:0.26, code:'95B', ride:{ max:10 }, pitch:0, yaw:0, iv:{axis:'x',fwd:-1}, body:'Color1Mtl', interior:/intcolor2|interior|doorlr/i, caliper:'Intcolor1Mtl', wheel:'rim', wheelIdx:3, chrome:['trim_chrome'],
+  { name:'2022 Porsche Macan',             short:'Macan',     file:'macan.glb', brakeFixed:true, viewOff:-90, scale:0.26, code:'95B', ride:{ max:10 }, pitch:0, yaw:0, iv:{exp:1.25,axis:'x',fwd:-1}, body:'Color1Mtl', interior:/intcolor2|interior|doorlr/i, caliper:'Intcolor1Mtl', wheel:'rim', wheelIdx:3, chrome:['trim_chrome'],
     credit:{ t:'2022 Porsche Macan by jwustina', u:'https://sketchfab.com/3d-models/2022-porsche-macan-f0270f8ae1db4d7b909417e07492043a', l:'CC BY 4.0', lu:'https://creativecommons.org/licenses/by/4.0/' } },
-  { name:'2015 BMW X5（F15）',             short:'BMW X5',    file:'x5.glb', scale:100, code:'F15', ride:{ max:25 }, pitch:0, yaw:0, exSign:-1, noIv:true, body:'carpaint', interior:'inter', caliper:'car_bmw_x5_2015_Meshcalipers', disc:'car_bmw_x5_2015_Meshdisk', chrome:['chrome_1','chrome_r'], wheel:'car_bmw_x5_2015_Meshrim',
+  { name:'2015 BMW X5（F15）',             short:'BMW X5',    file:'x5.glb', scale:100, code:'F15', ride:{ max:25 }, pitch:0, yaw:0, exSign:-1, iv:{exp:1.4,axis:'z',fwd:1,h:0.76}, body:'carpaint', interior:'inter', caliper:'car_bmw_x5_2015_Meshcalipers', disc:'car_bmw_x5_2015_Meshdisk', chrome:['chrome_1','chrome_r'], wheel:'car_bmw_x5_2015_Meshrim',
     credit:{ t:'2015 BMW X5 by Ddiaz Design', u:'https://sketchfab.com/3d-models/2015-bmw-x5-a2e7d663902e4be7bd170fdb9f333ad8', l:'CC BY-NC-SA 4.0', lu:'https://creativecommons.org/licenses/by-nc-sa/4.0/' } },
-  { name:'2021 Infiniti Q50 Red Sport 400', short:'Q50', file:'q50.glb', code:'V37', ride:{ max:40 }, pitch:0, yaw:0, exSign:-1, iv:{axis:'z',fwd:1}, body:/carpaint/i, interior:/leather|int_c_plas/i, wheel:'Rim_RS_AO', caliper:'brake_caliper', disc:'disk', chrome:['Chrome1','Chrome_SQ','Chrome_R1','SQ_CH'], mirrorBlack:true,
+  { name:'2021 Infiniti Q50 Red Sport 400', short:'Q50', file:'q50.glb', code:'V37', ride:{ max:40 }, pitch:0, yaw:0, exSign:-1, iv:{exp:1.25,axis:'z',fwd:1}, body:/carpaint/i, interior:/leather|int_c_plas/i, wheel:'Rim_RS_AO', caliper:'brake_caliper', disc:'disk', chrome:['Chrome1','Chrome_SQ','Chrome_R1','SQ_CH'], mirrorBlack:true,
     credit:{ t:'2021 Infiniti Q50 Red Sport 400 by Ddiaz Design', u:'https://sketchfab.com/3d-models/2021-infiniti-q50-red-sport-400-inaccurate-e91aeee80d1b4dd2b385ca2b951ca5e2', l:'CC BY 4.0', lu:'https://creativecommons.org/licenses/by/4.0/' } },
-  { name:'2020 Mazda 3 掀背',                    short:'Mazda 3',   file:'mazda3.glb', scale:100, code:'BP', ride:{ max:40 }, pitch:0, yaw:0, exSign:-1, iv:{axis:'z',fwd:1}, body:'Mazda_3MI_1218030001_089', interior:/leather|fablic|dashboard|cabin/i, caliper:'Mazda_3MI_Brake_007', disc:'brake_disc', chrome:['Mazda_3MI_Exhaust_621'], wheel:'Mazda_3MI_Rim_018',
+  { name:'2020 Mazda 3 掀背',                    short:'Mazda 3',   file:'mazda3.glb', scale:100, code:'BP', ride:{ max:40 }, pitch:0, yaw:0, exSign:-1, iv:{exp:1.45,axis:'z',fwd:1}, body:'Mazda_3MI_1218030001_089', interior:/leather|fablic|dashboard|cabin/i, caliper:'Mazda_3MI_Brake_007', disc:'brake_disc', chrome:['Mazda_3MI_Exhaust_621'], wheel:'Mazda_3MI_Rim_018',
     credit:{ t:'2020 Mazda 3 Hatchback by Ddiaz Design', u:'https://sketchfab.com/3d-models/2020-mazda-3-hatchback-a72de3f3c1604409a7e6fc6be9854c9d', l:'CC BY-NC-SA 4.0', lu:'https://creativecommons.org/licenses/by-nc-sa/4.0/' } },
-  { name:'2024 Ford Mustang GT',  short:'Mustang',   file:'mustang.glb', chrome:['Ford_MustangGT_2024BadgeA_Material'], scale:100, code:'S650', ride:{ max:40 }, pitch:0, yaw:0, exSign:-1, iv:{axis:'z',fwd:1}, body:/2024Coloured_Material|2024PaintA_Material/, interior:/InteriorA_Material|InteriorTilling/i, caliper:'Ford_MustangGT_2024_CallipersCalliperA_Zone_Material', calIdx:1, wheel:'Ford_MustangGT_2024_Wheel1A_3D_3DWheel1A_Material',
+  { name:'2024 Ford Mustang GT',  short:'Mustang',   file:'mustang.glb', chrome:['Ford_MustangGT_2024BadgeA_Material'], scale:100, code:'S650', ride:{ max:40 }, realColor:{ name:'模型原色藍', hex:'#39587a' }, pitch:0, yaw:0, exSign:-1, iv:{exp:1.4,axis:'z',fwd:1}, body:/2024Coloured_Material|2024PaintA_Material/, interior:/InteriorA_Material|InteriorTilling/i, caliper:'Ford_MustangGT_2024_CallipersCalliperA_Zone_Material', calIdx:1, wheel:'Ford_MustangGT_2024_Wheel1A_3D_3DWheel1A_Material',
     credit:{ t:'2024 Ford Mustang GT by Ddiaz Design', u:'https://sketchfab.com/3d-models/2024-ford-mustang-gt-16f0753d26a04a089223f2d9107a777f', l:'CC BY-NC-SA 4.0', lu:'https://creativecommons.org/licenses/by-nc-sa/4.0/' } },
   { name:'Mercedes-AMG GT 63 S 4-Door Coupé', short:'AMG GT', file:'gt43.glb', id:'amg-gt63', code:'X290', minRough:0.42, pitch:0, yaw:0, body:'gtishka_body', chrome:['amg_chrome'], mirrorBlack:true, interior:/^interior_leather$/, iv:{axis:'z',fwd:1}, noLights:/tailsignal_l_4/, wheel:'gtishka_zapekwheel2',
     credit:{ t:'Mercedes-Benz AMG GT 4-Door Coupe (X290) by ZapupaNekra', u:'https://sketchfab.com/3d-models/mercedes-benz-amg-gt-4-door-coupe-x290-fe00234b5af84539ade55c31ca6639e3', l:'CC BY 4.0', lu:'https://creativecommons.org/licenses/by/4.0/' } },
   // CX-5 的輪圈與水箱罩共用同一個材質，開換輪圈會連水箱罩一起變色，所以不設 wheel
-  { name:'2020 Mazda CX-5', short:'CX-5', file:'cx5.glb', code:'KF', ride:{ max:40 }, pitch:0, yaw:0, exSign:-1, body:'Paint_Color', noInterior:true, wheel:'rim', chrome:['trim_chrome'],
+  { name:'2020 Mazda CX-5', short:'CX-5', file:'cx5.glb', code:'KF', ride:{ max:40 }, pitch:0, yaw:0, exSign:-1, iv:{exp:1.5,axis:'z',fwd:1,h:0.77}, body:'Paint_Color', interior:/^iv_(seat|dash|door|wheel)/, wheel:'rim', chrome:['trim_chrome'],
     credit:{ t:'Mazda CX-5 2020 by ItsDiyor', u:'https://sketchfab.com/3d-models/mazda-cx-5-2020-ea176c6ebe814be3b06641bf038f8642', l:'CC BY 4.0', lu:'https://creativecommons.org/licenses/by/4.0/' } },
 ];
 /* 分享網址用的車名代號（2026-10-02）：原本用陣列序號，拿掉 R350 時舊的 ?car=6 就指到別台車。
@@ -725,7 +744,7 @@ const STORIES = [
     story:'2022 年式基本款，2.0L 渦輪直四、265 PS、四驅。這台模型有完整的方向盤與中控台，可以坐進去看。',
     hi:['2.0L 渦輪','265 PS','四輪驅動','可進車內'] },
   { tag:'大型豪華休旅', sub:'BMW X5 · F15 世代 xDrive35i',
-    story:'2015 年式 xDrive35i，3.0L 直六渦輪、306 PS、xDrive 四驅。這台模型的內裝比較簡陋，所以沒有開放看內裝。',
+    story:'2015 年式 xDrive35i，3.0L 直六渦輪、306 PS、xDrive 四驅。這台模型原本的內裝比較簡陋，坐進車內時座椅換成 Infiniti Q50 的。',
     hi:['直六渦輪','xDrive 四驅','F15 世代','306 PS'] },
   { tag:'性能房車', sub:'Infiniti Q50 Red Sport 400',
     story:'3.0L 雙渦輪 V6，原廠標 400 hp（約 406 PS）。外觀和一般 Q50 幾乎一樣。模型作者自己標註了「不完全準確」。',
@@ -746,7 +765,7 @@ const STORIES = [
 
 let activeCar = 0;
 const DEFAULT_EXT = 3;   // 預設鈦銀：暗棚是深色背景，黑車會看不見
-const state = { ext:DEFAULT_EXT, int:0, extHex:null, intHex:null, caliperColor:0, wheelStyle:0, finish:0, tint:0, plate:'', smoke:0, black:0, mirror:0, handle:0, roof:0, yellow:0, stripe:0, rim:'', tips:false, scene:0, lights:false, bodyMats:[], intMats:[], caliperMats:[], wheelMats:[], tintMats:[], plateMat:-1 };
+const state = { ext:DEFAULT_EXT, int:0, extHex:null, intHex:null, caliperColor:0, wheelStyle:0, finish:0, tint:0, plate:'', smoke:0, black:0, mirror:0, handle:0, roof:0, yellow:0, stripe:0, rim:'', x:{}, tips:false, scene:0, lights:false, bodyMats:[], intMats:[], caliperMats:[], wheelMats:[], tintMats:[], plateMat:-1 };
 
 const mv = document.getElementById('mv');
 
@@ -763,7 +782,7 @@ function saveCfg(){
   try{
     localStorage.setItem('dg-cfg', JSON.stringify({
       car:(activeCar>=0 && CARS[activeCar] ? CARS[activeCar].id : activeCar), ext:(state.extHex||state.ext), int:(state.intHex||state.int),
-      cal:state.caliperColor, wheel:state.wheelStyle, fin:state.finish, tint:state.tint, plate:(plateBlocked(state.plate) ? '' : state.plate), smk:state.smoke, blk:state.black, mir:state.mirror, hdl:state.handle, roof:state.roof, ylw:state.yellow, stp:state.stripe, rim:state.rim,
+      cal:state.caliperColor, wheel:state.wheelStyle, fin:state.finish, tint:state.tint, plate:(plateBlocked(state.plate) ? '' : state.plate), smk:state.smoke, blk:state.black, mir:state.mirror, hdl:state.handle, roof:state.roof, ylw:state.yellow, stp:state.stripe, rim:state.rim, x:(typeof optStr==='function' ? optStr() : ''),
       scene:state.scene, ride:(typeof rideMM!=='undefined' ? rideMM : 0)
     }));
   }catch(e){}
@@ -914,8 +933,10 @@ var LIC = {
 };
 
 /* ---------- 場景：攝影棚／夕陽／夜晚 ---------- */
+// 坐進車裡時，深色內裝的車把曝光調高一點（各車的 iv.exp）
+function sceneExp(){ var iv=(activeCar>=0 && CARS[activeCar].iv)||{}; return SCENES[state.scene].exposure * (interiorView ? (iv.exp||1) : 1); }
 function applyScene(i){ state.scene=i; var s=SCENES[i]; var _st=document.getElementById('stage'); (_st||document.body).style.background=s.bg;   // 2026-10-10 場景只換車圖卡的底
-  mv.setAttribute('exposure', s.exposure); mv.setAttribute('shadow-intensity', s.shadow);
+  mv.setAttribute('exposure', sceneExp()); mv.setAttribute('shadow-intensity', s.shadow);
   mv.setAttribute('environment-image', s.env || 'neutral');
   mv.setAttribute('tone-mapping', s.tone || 'neutral'); mv.setAttribute('shadow-softness', s.soft || 0.6);
   document.body.classList.toggle('scene-dark', !!s.dark);
@@ -974,7 +995,7 @@ function applySmoke(){
   mv.model.materials.forEach(function(m){ if(smokeable(m) && !(state.lights && /_lens$|^redglass$/.test(m.name||''))) applyLens(m, false); });
 }
 var _chromeOrig = new WeakMap();
-function blackMats(){ var c = activeCar>=0 ? CARS[activeCar] : null; return (c && c.chrome && mv.model) ? mv.model.materials.filter(function(m){ return c.chrome.indexOf(m.name)>=0; }) : []; }
+function blackMats(){ var c = activeCar>=0 ? CARS[activeCar] : null; return (c && c.chrome && mv.model) ? mv.model.materials.filter(function(m){ return c.chrome.indexOf(bareName(m))>=0; }) : []; }
 function applyBlack(){
   blackMats().forEach(function(m){ var p=m.pbrMetallicRoughness;
     if(!_chromeOrig.has(m)) _chromeOrig.set(m, { base:p.baseColorFactor.slice(), metal:p.metallicFactor, rough:p.roughnessFactor });
@@ -1068,7 +1089,7 @@ function rimChoices(){
   return out;
 }
 function rimName(key){ if(!key) return '原廠'; var r=rimInfo(key); return r ? r.name : '原廠'; }
-var _rimCache = {}, _rimToken = 0, _curLib = null;
+var _rimCache = {}, _rimTry = {}, _rimToken = 0, _curLib = null;
 function loadRimLib(key){
   if(_rimCache[key]) return _rimCache[key];
   _rimCache[key] = new Promise(function(res, rej){
@@ -1084,8 +1105,8 @@ function loadRimLib(key){
       var body = null, best = -1; tri.forEach(function(n, m){ if(n > best){ best = n; body = m; } });
       res({ key:key, root:root, body:body });
     }, { once:true });
-    el.addEventListener('error', function(e){ delete _rimCache[key]; rej(e); }, { once:true });
-    el.setAttribute('src', 'wheels/' + key + '.glb?v=' + RIM_VER);
+    el.addEventListener('error', function(e){ delete _rimCache[key]; _rimTry[key] = (_rimTry[key] || 0) + 1; el.remove(); rej(e); }, { once:true });
+    el.setAttribute('src', 'wheels/' + key + '.glb?v=' + RIM_VER + (_rimTry[key] ? '&r=' + _rimTry[key] : ''));   // model-viewer 會記住失敗的網址，重試要換一個
     document.getElementById('rim-lib').appendChild(el);
   });
   return _rimCache[key];
@@ -1129,7 +1150,8 @@ function shiftBrakes(host, fit, shift){
   });
 }
 function placeLibRims(lib, host, fit){
-  var info = rimInfo(lib.key), shift = 0;
+  var info = rimInfo(lib.key), shift = 0, plus = typeof rimPlus==='function' ? rimPlus() : 0;
+  if(plus) fit = Object.assign({}, fit, { w:fit.w.map(function(w){ return Object.assign({}, w, { R:w.R + plus }); }) });   // 輪圈尺寸（opts.js）
   fit.w.forEach(function(w){ shift = Math.max(shift, rimOver(info, w).gap); });
   shift = CARS[activeCar].brakeFixed ? 0 : Math.min(0.10, Math.max(0, shift));   // Macan 的碟盤跟輪胎是同一塊網格，移不了，只能壓輪圈
   shiftBrakes(host, fit, shift);
@@ -1148,16 +1170,17 @@ function placeLibRims(lib, host, fit){
 function setStock(host, on){ host.traverse(function(o){ if(/^stock_rim_/.test(o.name)) o.visible = on; }); }
 function rerender(){ var sc=mvScene(); if(sc){ if(sc.updateShadow) sc.updateShadow(); if(sc.queueRender) sc.queueRender(); } }
 function applyRim(){
-  syncRimRow();
+  syncRimRow(); updateCredit();
   var sc = mvScene(); if(!sc || !sc._model || !rimAvail()) return;
   var host = sc._model, key = state.rim || '', tok = ++_rimToken, model = mv.model, fit = WHEEL_FIT[CARS[activeCar].file];
+  if(typeof applyWheelSize==='function') applyWheelSize(host, fit);
   if(!key || !rimInfo(key)){ clearLibRims(host); shiftBrakes(host, fit, 0); setStock(host, true); _curLib = null; rerender(); return; }
   var tile = document.querySelector('#rim-row .rim-tile[data-key="' + key + '"]'); if(tile) tile.setAttribute('aria-busy', 'true');
   loadRimLib(key).then(function(lib){
     if(tile) tile.removeAttribute('aria-busy');
     if(tok !== _rimToken || mv.model !== model) return;
     clearLibRims(host); placeLibRims(lib, host, fit); setStock(host, false); _curLib = lib; applyLibColor(); rerender();
-  }, function(){ if(tile) tile.removeAttribute('aria-busy'); if(tok === _rimToken){ state.rim = ''; syncRimRow(); toast('這款輪圈載入失敗，換回原廠'); } });
+  }, function(){ if(tile) tile.removeAttribute('aria-busy'); if(tok === _rimToken){ state.rim = ''; syncRimRow(); updateCredit(); toast('這款輪圈載入失敗，換回原廠'); } });
 }
 // 輪圈顏色也套到換上的輪圈（只上輪圈本體，中心蓋、廠徽照原樣）
 var _libOrig = new WeakMap();
@@ -1193,8 +1216,8 @@ function syncRimRow(){
 }
 buildStripe();   // STRIPES 在這段才定義，按鈕要在這之後才建得出來
 /* 頭燈黃光（2026-10-10）：只改頭燈亮起來的顏色，熄火時看不出差別；勾的時候順便把燈打開（不發動引擎、不出聲） */
-var HEAD_WHITE = [1,0.98,0.92], HEAD_YELLOW = [1,0.62,0.03];   // 黃光比白光暗一點（1.3），太亮色調映射會把黃推成奶油白
-function headCol(){ return state.yellow ? HEAD_YELLOW : HEAD_WHITE; }
+var HEAD_WHITE = [1,0.98,0.92], HEAD_YELLOW = [1,0.62,0.03], HEAD_ICE = [0.24,0.64,1];   // 黃光比白光暗一點（1.3），太亮色調映射會把黃推成奶油白
+function headCol(){ return state.yellow===2 ? HEAD_ICE : state.yellow ? HEAD_YELLOW : HEAD_WHITE; }   // 2＝冰川藍（2026-12-23）
 function setLightsOnly(on){
   state.lights = on; applyLights();
   var lb=document.getElementById('lights-btn'); if(lb){ lb.classList.toggle('on', on); lb.innerHTML = on ? (LIC.flame+' 熄火') : (LIC.key+' 發動引擎'); }
@@ -1226,9 +1249,7 @@ function syncMods(){
   if(bh){ bh.hidden=!hasHandle; bh.className=state.handle?'active':''; bh.setAttribute('aria-pressed', state.handle?'true':'false'); }
   var hasRoof = activeCar>=0 && roofMats().length>0, br=document.getElementById('mod-roof');
   if(br){ br.hidden=!hasRoof; br.className=state.roof?'active':''; br.setAttribute('aria-pressed', state.roof?'true':'false'); }
-  var hasYellow = activeCar>=0, by=document.getElementById('mod-yellow');
-  if(by){ by.hidden=!hasYellow; by.className=state.yellow?'active':''; by.setAttribute('aria-pressed', state.yellow?'true':'false'); }
-  if(blk) blk.hidden = !(hasBlack || hasSmoke || hasMirror || hasHandle || hasRoof || hasYellow);
+  if(blk) blk.hidden = !(hasBlack || hasSmoke || hasMirror || hasHandle || hasRoof);
   var sb=document.getElementById('stripe-block'); if(sb) sb.hidden = !(activeCar>=0 && stripeMats().length);
   syncStripeRow();
 }
@@ -1239,8 +1260,6 @@ document.getElementById('mod-smoke').onclick=function(){ state.smoke=state.smoke
 document.getElementById('mod-mirror').onclick=function(){ state.mirror=state.mirror?0:1; applyMirror(); syncMods(); refresh(); focusView('mirror'); };
 document.getElementById('mod-handle').onclick=function(){ state.handle=state.handle?0:1; applyHandle(); applyRoof(); applyRim(); syncMods(); refresh(); focusView('side'); };
 document.getElementById('mod-roof').onclick=function(){ state.roof=state.roof?0:1; applyRoof(); syncMods(); refresh(); focusView('roof'); };
-document.getElementById('mod-yellow').onclick=function(){ state.yellow=state.yellow?0:1; if(state.yellow && !state.lights) setLightsOnly(true); else applyLights(); syncMods(); refresh(); focusView('front');
-  if(state.yellow) toast('頭燈換成黃光（燈亮著才看得到）'); };
 document.getElementById('mod-black').onclick=function(){ state.black=state.black?0:1; applyBlack(); syncMods(); refresh(); focusView('front'); };
 function applyLights(){
   if(!mv.model) return;
@@ -1253,11 +1272,12 @@ function applyLights(){
     if(/disk|disc|rotor|caliper/.test(n)) return;   // brakedisk 也含 brake，以前發動引擎時碟盤會發紅光
     if(/taillight|tail_light|\bbrake|stoplight|reverselight|glass_tail|\brb1|rueck|chmsl|red_?glass|redglass/.test(n)) col=[0.95,0.03,0.03];               // 尾燈：紅
     else if(/signal|indicator|blinker|strelki|orange_?glass|orangeglass/.test(n)) col=[1,0.45,0];                                                          // 方向燈：橙
-    else if(/headlight|head_light|highbeam|lowbeam|\bfog|foglight|drl|daytime|xenon|phare|glass_fara|movsteer1101|hlight|\blights?\b|gl_emiss|emiss/.test(n)) col=state.yellow ? HEAD_YELLOW : [1,1,0.96]; // 頭燈：乾淨白（避免在夜晚變成橘色光點）；勾了黃光換黃
+    else if(/headlight|head_light|highbeam|lowbeam|\bfog|foglight|drl|daytime|xenon|phare|glass_fara|movsteer1101|hlight|\blights?\b|gl_emiss|emiss/.test(n)) col=state.yellow ? headCol() : [1,1,0.96]; // 頭燈：乾淨白（避免在夜晚變成橘色光點）；勾了黃光換黃
     // 半透明的紅色尾燈玻璃（W202、MX-5 的 redglass）：跟切出來的燈罩一樣處理，不然淡紅玻璃一發光就變粉白
     if(col && col[1]<0.1 && (alphaModeOf(m)==='BLEND' || _lensOrig.has(m))){ applyLens(m, state.lights, [0.75,0.01,0.01], 1.1); return; }
     if(col && m.setEmissiveFactor){ m.setEmissiveFactor(state.lights ? col : [0,0,0]); if(m.setEmissiveStrength) m.setEmissiveStrength(state.lights ? 1.6 : 1); }
   });
+  if(typeof optsLights==='function') optsLights();
 }
 /* ---------- 排氣煙：在車尾排氣管位置放 CSS 煙霧（自發光車燈 ＋ 煙 ＝ 發動引擎）---------- */
 // 從模型外框自動算出「車尾、接近車底、左右雙出」的排氣口位置（只在天生正向的車）
@@ -1477,9 +1497,10 @@ function buildShareLink(){
   if(state.mirror && mirrorMats().length) p.set('mir', 1);
   if(state.handle && handleMats().length) p.set('hdl', 1);
   if(state.roof && roofMats().length) p.set('roof', 1);
-  if(state.yellow) p.set('ylw', 1);
+  if(state.yellow) p.set('ylw', state.yellow);
   if(state.stripe && stripeMats().length) p.set('stp', state.stripe);
   if(state.rim && rimAvail() && rimInfo(state.rim)) p.set('rim', state.rim);
+  if(typeof optStr==='function' && optStr()) p.set('x', optStr());
   if(state.plateMat>=0 && state.plate && !plateBlocked(state.plate)) p.set('plate', state.plate);
   p.set('scene', state.scene);
   if(rideMM && rideCar()) p.set('ride', rideMM);
@@ -1516,8 +1537,8 @@ function randomConfig(){
   if(state.caliperMats.length) state.caliperColor=ri(CALIPER.length);
   if(state.wheelMats.length) state.wheelStyle=ri(WHEELS.length);
   if(state.tintMats.length) state.tint=ri(TINTS.length);
-  state.smoke=ri(2); state.black=blackMats().length ? ri(2) : 0; state.mirror=mirrorMats().length ? ri(2) : 0; state.handle=handleMats().length ? ri(2) : 0; state.roof=roofMats().length ? ri(2) : 0; state.stripe=stripeMats().length ? ri(STRIPES.length) : 0; var _rc=rimChoices(); state.rim=_rc.length ? _rc[ri(_rc.length)].key : '';
-  applyExterior(); applyInterior(); applyCaliper(); applyWheel(); applyTint(); applySmoke(); applyBlack(); applyMirror(); applyHandle(); applyRoof(); applyRim(); syncMods(); refresh();
+  state.smoke=ri(2); state.black=blackMats().length ? ri(2) : 0; state.mirror=mirrorMats().length ? ri(2) : 0; state.handle=handleMats().length ? ri(2) : 0; state.roof=roofMats().length ? ri(2) : 0; state.stripe=stripeMats().length ? ri(STRIPES.length) : 0; var _rc=rimChoices(); state.rim=_rc.length ? _rc[ri(_rc.length)].key : ''; if(typeof optRandom==='function') state.x=optRandom();
+  applyExterior(); applyInterior(); applyCaliper(); applyWheel(); applyTint(); applySmoke(); applyBlack(); applyMirror(); applyHandle(); applyRoof(); applyRim(); if(typeof applyOpts==='function') applyOpts(); syncMods(); refresh();
   toast(LIC.dice+' 幫你配了一套！');
 }
 var randBtn=document.getElementById('rand-btn'); if(randBtn) randBtn.onclick=randomConfig;
@@ -1573,7 +1594,7 @@ function enterFromLobby(i){
   if(savedCfg && savedCfg.car===i){
     // 回到上次的車 → 原封不動還原上次的顏色/選配/場景
     applyScene((+savedCfg.scene)||0);
-    pendingCfg={ ext:savedCfg.ext, int:savedCfg.int, cal:savedCfg.cal, wheel:savedCfg.wheel, fin:savedCfg.fin, tint:savedCfg.tint, plate:savedCfg.plate, smk:savedCfg.smk, blk:savedCfg.blk, mir:savedCfg.mir, hdl:savedCfg.hdl, roof:savedCfg.roof, ylw:savedCfg.ylw, stp:savedCfg.stp, rim:savedCfg.rim };
+    pendingCfg={ ext:savedCfg.ext, int:savedCfg.int, cal:savedCfg.cal, wheel:savedCfg.wheel, fin:savedCfg.fin, tint:savedCfg.tint, plate:savedCfg.plate, smk:savedCfg.smk, blk:savedCfg.blk, mir:savedCfg.mir, hdl:savedCfg.hdl, roof:savedCfg.roof, ylw:savedCfg.ylw, stp:savedCfg.stp, rim:savedCfg.rim, x:savedCfg.x };
     pendingRide = savedCfg.ride || 0;
     if(i===activeCar && mv.loaded && rideCar()){ applyRide(pendingRide); pendingRide = null; }   // 同一台車不會再觸發 load
     if(i!==activeCar){ switchCar(i); } else if(mv.model){ onModelLoad(); }
@@ -1608,6 +1629,7 @@ function parseShareURL(){
   if(p.has('ylw')) cfg.ylw=+p.get('ylw');
   if(p.has('stp')) cfg.stp=+p.get('stp');
   if(p.has('rim')) cfg.rim=p.get('rim');
+  if(p.has('x')) cfg.x=p.get('x');   // 第二批改裝選項（opts.js），例：blade3.wtrim1
   if(p.has('plate')){ var _pl=cleanPlate(p.get('plate')); if(!plateBlocked(_pl)) cfg.plate=_pl; }
   // opt（選配）2026-10-07 拿掉了：舊連結帶著也直接略過
   if(p.has('ride')) pendingRide=+p.get('ride')||0;
@@ -1645,9 +1667,14 @@ function buildGarage(){
 
 function updateCredit(){
   const el = document.getElementById('credit'); if(!el) return;
-  if(activeCar < 0){ el.innerHTML = '<a href="sources.html">3D 模型來源與授權</a>'; return; }
+  if(activeCar < 0){ el._line = ''; el.innerHTML = '<a href="sources.html">3D 模型來源與授權</a>'; return; }
   const c = CARS[activeCar].credit;
-  el.innerHTML = '模型：<a href="'+c.u+'" target="_blank" rel="noopener">'+c.t+'</a> · <a href="'+c.lu+'" target="_blank" rel="noopener">'+c.l+'</a> · 已修改 · <a href="sources.html">全部來源</a>';
+  // 換上別的作者的輪圈、座椅時，那一件也要署名（桶形座椅是非商業授權，要看得到）
+  const from = f => { const x = CARS.find(k => k.file === f + '.glb'); return x && x.credit; };
+  const own = q => '<a href="'+q.u+'" target="_blank" rel="noopener">'+q.t+'</a> · <a href="'+q.lu+'" target="_blank" rel="noopener">'+q.l+'</a>';
+  const rk = state.rim && rimInfo(state.rim) ? state.rim : '', rc = /^oem-/.test(rk) ? from(rk.slice(4)) : null, st = typeof optSeatFrom==='function' ? from(optSeatFrom()) : null;
+  const line = '模型：' + own(c) + (rk ? ' · 輪圈：' + (rc ? own(rc) : '<a href="wheels.html#'+rk+'">'+rimInfo(rk).name+'</a>') : '') + (st && st !== c ? ' · 座椅：' + own(st) : '') + ' · 已修改 · <a href="sources.html">全部來源</a>';
+  if(el._line !== line){ el._line = line; el.innerHTML = line; }
 }
 
 function switchCar(i){
@@ -1656,11 +1683,11 @@ function switchCar(i){
   if(typeof showLoader==='function') showLoader();
   const car = CARS[i];
   _pitch = car.pitch; _yaw = car.yaw || 0; applyOrientation(); applyScale(car.scale); setMast(car.code); setMatPick(false);
-  state.ext = DEFAULT_EXT; state.int = 0; state.extHex = null; state.intHex = null; state.caliperColor = 0; state.wheelStyle = 0; state.finish = 0; state.tint = 0; state.smoke = 0; state.black = 0; state.mirror = 0; state.handle = 0; state.roof = 0; state.yellow = 0; state.stripe = 0; state.rim = '';
+  state.ext = DEFAULT_EXT; state.int = 0; state.extHex = null; state.intHex = null; state.caliperColor = 0; state.wheelStyle = 0; state.finish = 0; state.tint = 0; state.smoke = 0; state.black = 0; state.mirror = 0; state.handle = 0; state.roof = 0; state.yellow = 0; state.stripe = 0; state.rim = ''; state.x = {};
   if(car.realColor) state.extHex = car.realColor.hex;   // 真的那台：預設用原車色
   document.getElementById('car-name').textContent = car.name;
   mv.setAttribute('alt', car.name);
-  if (typeof interiorView !== 'undefined' && interiorView) exitInterior();
+  if (typeof interiorView !== 'undefined' && interiorView) exitInterior(true);
   mv.src = car.file;
   document.querySelectorAll('#garage button').forEach((b,bi)=> b.classList.toggle('active', bi===i));
   applyAccent(i);
@@ -1697,7 +1724,7 @@ function buildSwatches(containerId, items, onPick){
   wrap.innerHTML = '';
   items.forEach((it,i)=>{
     const s = document.createElement('button');
-    s.type = 'button'; s.className = 'swatch'; s.style.background = it.hex; s.dataset.box = containerId; s.dataset.i = i;
+    s.type = 'button'; s.className = 'swatch'; s.style.background = it.seat ? 'linear-gradient(135deg,'+it.hex+' 50%,'+it.seat+' 50%)' : it.hex; s.dataset.box = containerId; s.dataset.i = i;
     s.setAttribute('aria-label', it.name); s.setAttribute('aria-pressed', 'false');
     s.innerHTML = '<span class="tip" aria-hidden="true">'+it.name+'</span>';
     s.onclick = ()=> onPick(i);
@@ -1752,11 +1779,11 @@ function onModelLoad(){
   applyPlate(); applySmoke(); applyBlack(); applyMirror(); applyHandle(); applyRoof(); applyRim(); syncMods();
   if(typeof pendingCfg!=='undefined' && pendingCfg){
     var c=pendingCfg; pendingCfg=null;
-    if(c.ext!=null){ if((''+c.ext).charAt(0)==='#'){ state.extHex=c.ext; } else { state.ext=+c.ext; state.extHex=null; } }
-    if(c.int!=null){ if((''+c.int).charAt(0)==='#'){ state.intHex=c.int; } else { state.int=+c.int; state.intHex=null; } }
-    if(c.cal!=null && state.caliperMats.length) state.caliperColor=c.cal;
-    if(c.wheel!=null && state.wheelMats.length) state.wheelStyle=c.wheel;
-    if(c.fin!=null) state.finish=c.fin;
+    if(c.ext!=null){ if((''+c.ext).charAt(0)==='#'){ state.extHex=c.ext; } else if(EXTERIOR[+c.ext]){ state.ext=+c.ext; state.extHex=null; } }   // 編號超出範圍就用預設，不然會卡在載入畫面
+    if(c.int!=null){ if((''+c.int).charAt(0)==='#'){ state.intHex=c.int; } else if(INTERIOR[+c.int]){ state.int=+c.int; state.intHex=null; } }
+    if(CALIPER[+c.cal] && state.caliperMats.length) state.caliperColor=+c.cal;
+    if(WHEELS[+c.wheel] && state.wheelMats.length) state.wheelStyle=+c.wheel;
+    if(FINISHES[+c.fin]) state.finish=+c.fin;
     if(c.tint!=null && state.tintMats.length && TINTS[+c.tint]) state.tint=+c.tint;
     if(c.plate!=null){ var _cp=cleanPlate(c.plate); state.plate = plateBlocked(_cp) ? '' : _cp; }
     if(c.smk!=null) state.smoke = +c.smk ? 1 : 0;
@@ -1764,13 +1791,15 @@ function onModelLoad(){
     if(c.mir!=null) state.mirror = (+c.mir && mirrorMats().length) ? 1 : 0;
     if(c.hdl!=null) state.handle = (+c.hdl && handleMats().length) ? 1 : 0;
     if(c.roof!=null) state.roof = (+c.roof && roofMats().length) ? 1 : 0;
-    if(c.ylw!=null) state.yellow = +c.ylw ? 1 : 0;
+    if(c.ylw!=null) state.yellow = Math.min(2, Math.max(0, +c.ylw|0));
     if(c.stp!=null) state.stripe = (STRIPES[+c.stp] && stripeMats().length) ? +c.stp : 0;
     if(c.rim!=null) state.rim = (rimAvail() && rimInfo(''+c.rim) && rimChoices().some(function(x){ return x.key===''+c.rim; })) ? ''+c.rim : '';
+    if(c.x!=null && typeof optParse==='function') state.x = optParse(c.x);
     applyExterior(); applyInterior(); applyCaliper(); applyWheel(); applyTint(); applyPlate(); applySmoke(); applyBlack(); applyMirror(); applyHandle(); applyRoof(); applyRim(); syncMods(); refresh();
     var ec=document.getElementById('ext-color'); if(ec && state.extHex) ec.value=state.extHex;
     var ic=document.getElementById('int-color'); if(ic && state.intHex) ic.value=state.intHex;
   }
+  if(typeof applyOpts==='function') applyOpts();
   refresh(); hideLoader();
 }
 // 用「模型物件是否換新」來判斷載入完成，比 load 事件更可靠
@@ -1792,12 +1821,14 @@ function guess(mats, tiers, fallback){
   }
   return mats.length ? fallback : -1;
 }
+// tools/iv_split_v1.mjs 切出來的零件叫「iv_seat_f|原材質名」「rear_badge|原材質名」：比對原廠材質時先去掉前綴
+function bareName(m){ return (m.name||'').replace(/^(iv_\w+|rear_badge|rear_ink|exhaust_tip|soft_top)\|/, ''); }
 // 解析材質指定：正則 / 名稱陣列 / 名稱字串；都沒中就退回 guess。回傳「索引陣列」。
 function resolveMats(mats, spec, tiers, fb){
   var out=[];
-  if(spec instanceof RegExp){ mats.forEach((m,i)=>{ if(spec.test(m.name||'')) out.push(i); }); }
-  else if(Array.isArray(spec)){ mats.forEach((m,i)=>{ if(spec.indexOf(m.name)>=0) out.push(i); }); }
-  else if(typeof spec==='string'){ mats.forEach((m,i)=>{ if(m.name===spec) out.push(i); }); }
+  if(spec instanceof RegExp){ mats.forEach((m,i)=>{ if(spec.test(bareName(m)) || spec.test(m.name||'')) out.push(i); }); }
+  else if(Array.isArray(spec)){ mats.forEach((m,i)=>{ if(spec.indexOf(bareName(m))>=0) out.push(i); }); }
+  else if(typeof spec==='string'){ mats.forEach((m,i)=>{ if(bareName(m)===spec) out.push(i); }); }
   if(!out.length){ var g=guess(mats, tiers, fb); if(g>=0) out=[g]; }
   return out;
 }
@@ -1861,11 +1892,16 @@ function applyExterior(){
   if(typeof applyHandle==='function') applyHandle();
   if(typeof applyRoof==='function') applyRoof();
   if(typeof WHEELS!=='undefined' && WHEELS[state.wheelStyle] && WHEELS[state.wheelStyle].body) applyWheel();
+  if(typeof optsRepaint==='function') optsRepaint();
 }
 function applyInterior(){
   const lin = hexToLinear(state.intHex || INTERIOR[state.int].hex);
   state.intMats.forEach(function(i){ var m=matAt(i); if(!m) return;
     m.pbrMetallicRoughness.setBaseColorFactor([lin[0],lin[1],lin[2],1]);
+    // 內裝是皮和塑膠，不是金屬：X5、CX-5、Mazda 3、Mustang、Q50 的模型把內裝標成金屬又壓低反光，深色在車裡全黑一片（2026-12-23）
+    m.pbrMetallicRoughness.setMetallicFactor(0);
+    if(m.pbrMetallicRoughness.roughnessFactor<0.5) m.pbrMetallicRoughness.setRoughnessFactor(0.5);
+    if(m.setSpecularFactor) m.setSpecularFactor(1);
   });
 }
 function applyCaliper(){
@@ -1964,14 +2000,15 @@ function refresh(){
     (handleMats().length ? row('車門把手', state.handle ? '亮黑' : '原廠') : '')+
     (roofMats().length ? row('車頂', state.roof ? '亮黑' : '車身色') : '')+
     (stripeMats().length ? row('賽車條紋', state.stripe ? (STRIPES[state.stripe].name+'色雙條') : '無') : '')+
-    (activeCar>=0 ? row('頭燈光色', state.yellow ? '黃光' : '白光') : '')+
+    (activeCar>=0 ? row('頭燈光色', ['白光','黃光','冰川藍'][state.yellow]) : '')+
     (mirrorMats().length ? row('車外後視鏡', (!!(CARS[activeCar]||{}).mirrorBlack !== !!state.mirror) ? '亮黑' : '車身色') : '')+
     (state.plateMat>=0 ? row('車牌', (state.plate && !plateBlocked(state.plate)) ? state.plate : '原廠') : '')+
+    (typeof optSummary==='function' ? optSummary().map(function(r){ return row(r[0], r[1]); }).join('') : '')+
     specs;
   /* dock 標籤帶目前選中的顏色名稱 */
   var _le=document.getElementById('lab-ext'); if(_le) _le.textContent=extName;
   var _li=document.getElementById('lab-int'); if(_li) _li.textContent=intName;
-  syncSections();
+  syncSections(); if(typeof syncOpts==='function') syncOpts();
   if(typeof saveCfg==='function') saveCfg();
 }
 /* 右欄每一區標題右邊寫目前選的；這台車沒有的區整個藏起來 */
@@ -1982,7 +2019,7 @@ function syncSections(){
   set('val-wheel', (state.rim ? rimName(state.rim)+'・' : '') + (state.wheelMats.length ? WHEELS[state.wheelStyle].name : (state.caliperMats.length ? CALIPER[state.caliperColor].name+'卡鉗' : '')));
   var oi=document.getElementById('opt-int'); if(oi) oi.hidden = !state.intMats.length;
   var om=document.getElementById('opt-mods'); if(om) om.hidden = !(vis('mod-block') || vis('stripe-block') || vis('tint-block') || vis('ride-row'));
-  var n = (state.smoke?1:0) + (state.black&&blackMats().length?1:0) + (state.mirror&&mirrorMats().length?1:0) + (state.handle&&handleMats().length?1:0) + (state.roof&&roofMats().length?1:0) + (state.yellow?1:0) + (state.stripe&&stripeMats().length?1:0)
+  var n = (state.smoke?1:0) + (state.black&&blackMats().length?1:0) + (state.mirror&&mirrorMats().length?1:0) + (state.handle&&handleMats().length?1:0) + (state.roof&&roofMats().length?1:0) + (state.stripe&&stripeMats().length?1:0)
         + (state.tint&&state.tintMats.length?1:0) + ((typeof rideMM!=='undefined'&&rideMM&&rideCar())?1:0);
   set('val-mods', n ? ('已選 '+n+' 項') : '原廠');
   var op=document.getElementById('opt-plate'); if(op) op.hidden = !vis('plate-block');
@@ -2046,7 +2083,7 @@ window.addEventListener('drop', e=>{
 
 /* ---------- 選項連動鏡頭（2026-10-09，學 Porsche 配置器：點輪圈轉到側面、點尾燈轉到車尾） ----------
    只在使用者自己點選項時轉；車內視角、看展示時不動。轉之前先停自動旋轉、把轉盤歸零，不然角度會跟著跑 */
-var VIEWS = { side:[75,82], front:[-32,80], rear:[148,80], mirror:[-48,78], plate:[180,84], roof:[-35,50] };
+var VIEWS = { side:[75,82], front:[-32,80], rear:[148,80], mirror:[-48,78], plate:[180,84], roof:[-35,50], rq:[128,78], rearwin:[180,62], proj:[-52,62] };
 /* 2026-10-11 本人：「點內裝的時候幫我拉到車內」。點內裝色就坐進車裡（有車內視角的車才會），點車色或外觀選項就回到車外 */
 function canInside(){ var c = activeCar>=0 ? CARS[activeCar] : null; return !!c && !c.noInterior && !c.noIv; }
 function showInside(){ if(canInside() && !interiorView) enterInterior(); }
@@ -2061,15 +2098,15 @@ function focusView(k){
 }
 /* 按住看原廠（2026-10-09，學 Porsche 的比較功能）：按下時把這台車套回剛換上時的樣子，放開還原；不存檔、不改分享連結 */
 var _cmpSaved = null;
-var CMP_KEYS = ['ext','extHex','int','intHex','caliperColor','wheelStyle','finish','tint','plate','smoke','black','mirror','handle','roof','yellow','stripe','rim'];
-function applyLook(){ applyExterior(); applyInterior(); applyCaliper(); applyWheel(); applyTint(); applyPlate(); applySmoke(); applyBlack(); applyMirror(); applyHandle(); applyRoof(); applyRim(); applyLights(); }
+var CMP_KEYS = ['ext','extHex','int','intHex','caliperColor','wheelStyle','finish','tint','plate','smoke','black','mirror','handle','roof','yellow','stripe','rim','x'];
+function applyLook(){ applyExterior(); applyInterior(); applyCaliper(); applyWheel(); applyTint(); applyPlate(); applySmoke(); applyBlack(); applyMirror(); applyHandle(); applyRoof(); applyRim(); applyLights(); if(typeof applyOpts==='function') applyOpts(); }
 function compareOn(){
   if(_cmpSaved || activeCar<0) return;
   var c = CARS[activeCar];
   _cmpSaved = {}; CMP_KEYS.forEach(function(k){ _cmpSaved[k] = state[k]; }); _cmpSaved.ride = rideMM;
   state.ext = DEFAULT_EXT; state.extHex = c.realColor ? c.realColor.hex : null; state.int = 0; state.intHex = null;
   state.caliperColor = c.calIdx!=null ? c.calIdx : 0; state.wheelStyle = c.wheelIdx!=null ? c.wheelIdx : 0; state.finish = 0; state.tint = 0;
-  state.plate = ''; state.smoke = 0; state.black = 0; state.mirror = 0; state.handle = 0; state.roof = 0; state.yellow = 0; state.stripe = 0; state.rim = '';
+  state.plate = ''; state.smoke = 0; state.black = 0; state.mirror = 0; state.handle = 0; state.roof = 0; state.yellow = 0; state.stripe = 0; state.rim = ''; state.x = {};
   applyLook(); if(rideCar()) applyRide(0);
   document.body.classList.add('comparing');
 }
@@ -2100,7 +2137,7 @@ rotBtn.onclick = ()=>{
 /* ---------- 看內裝：鏡頭放到前座中間、頭部高度，拖曳可 360 度環視 ----------
    每台車的長軸與車頭方向不同（iv.axis / iv.fwd），2026-09-30 逐台實測。
    model-viewer 預設的最小半徑與 30° 視角會把鏡頭擋在車外，進車內時要放寬、出來時還原。 */
-let interiorView = false, _ivRotWasOn = false;
+var interiorView = false, _ivRotWasOn = false;   // var：applyScene 在開頁時就會用到 interiorView
 const ivBtn = document.getElementById('interior-view');
 function enterInterior(){
   const car = activeCar>=0 ? CARS[activeCar] : {};
@@ -2116,17 +2153,19 @@ function enterInterior(){
   const sideOff = (iv.side||0) * (iv.axis==='x' ? d.z : d.x);          // side：往駕駛座那側偏（有設才偏）
   const tx = c.x + (iv.axis==='x' ? back : sideOff), tz = c.z + (iv.axis==='z' ? back : sideOff);
   const theta = iv.axis==='x' ? (iv.fwd>0 ? 270 : 90) : (iv.fwd>0 ? 180 : 0);
-  mv.minCameraOrbit = 'auto auto 0m';
+  mv.minCameraOrbit = 'auto auto 0m'; mv.maxCameraOrbit = 'auto 156deg auto';   // 車內可以抬頭看頂篷
   mv.maxFieldOfView = '90deg';
+  mv._ivEye = [tx, floorY + (iv.h||0.70)*d.y, tz];   // opts.js 看座椅、腳踏墊時從這裡移動
   mv.cameraTarget = tx+'m '+(floorY + (iv.h||0.70)*d.y)+'m '+tz+'m';   // h：眼睛高度占車高的比例（MX-5 座椅低、車頂矮，要 0.83）
-  mv.cameraOrbit = theta+'deg 95deg '+(0.01*len)+'m';
+  mv.cameraOrbit = theta+'deg 89deg '+(0.01*len)+'m';
   mv.fieldOfView = '75deg';
   mv.jumpCameraToGoal();
-  document.body.classList.add('iv');
+  document.body.classList.add('iv'); mv.setAttribute('exposure', sceneExp());
+  if(typeof applyOpts==='function') applyOpts();   // X5、CX-5 坐進去才載入換過的座椅
   ivBtn.innerHTML = LIC.exit+' 看外觀'; ivBtn.classList.add('on');
-  toast('已進入車內，拖曳可環視');
+  toast(typeof optsReady==='function' && !optsReady() ? '已進入車內，內裝還在載入' : '已進入車內，拖曳可環視');
 }
-function exitInterior(){
+function exitInterior(leaving){   // leaving：換車途中，不用再幫舊的那台換零件
   interiorView = false;
   mv.minCameraOrbit = 'auto';
   mv.maxFieldOfView = 'auto';
@@ -2134,7 +2173,10 @@ function exitInterior(){
   mv.cameraOrbit = '-30deg 75deg 100%';
   mv.fieldOfView = 'auto';
   mv.jumpCameraToGoal();
-  document.body.classList.remove('iv');
+  // 距離上限的 auto 是照當下的視角算的，要等視角從 75 度收回來才能重設，不然之後每個外觀鏡頭都會貼太近
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ if(!interiorView) mv.maxCameraOrbit = 'auto 89deg auto'; }); });
+  document.body.classList.remove('iv'); mv.setAttribute('exposure', sceneExp());
+  if(leaving !== true && typeof applyOpts==='function') applyOpts();   // X5、CX-5 出來時把車內換回模型原本的樣子
   if(_ivRotWasOn){ mv.setAttribute('auto-rotate',''); rotBtn.classList.remove('off'); rotBtn.lastChild.textContent=' 自動旋轉'; }
   ivBtn.innerHTML = LIC.seat+' 看內裝'; ivBtn.classList.remove('on');
 }
@@ -2194,5 +2236,6 @@ if (!customElements.get('model-viewer')) {
   setTimeout(()=>{ if(!customElements.get('model-viewer')) toast(LIC.warn+' 無法載入 3D 元件，請確認網路連線'); }, 4000);
 }
 </script>
+<script src="opts.js?v=15"></script>
 </body>
 </html>
