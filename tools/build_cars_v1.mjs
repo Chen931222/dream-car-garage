@@ -4,8 +4,10 @@
 // 改了 garage.html 或 index.html 的車款資料要重跑；--check 只比對、不寫檔，有過期的就列出來並回傳 1。
 import fs from 'fs'; import path from 'path'; import vm from 'vm'; import { fileURLToPath } from 'url';
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url))), WEB = path.join(ROOT, 'web-deploy'), CHECK = process.argv.includes('--check');
-const SITE = 'https://dream-car-garage.chenchen931222.workers.dev', V = '1';       // V：圖、樣式重做時加一，瀏覽器才會重抓
+const SITE = 'https://dream-car-garage.chenchen931222.workers.dev', V = '2';       // V：圖、樣式重做時加一，瀏覽器才會重抓
 const rd = f => fs.readFileSync(path.join(WEB, f), 'utf8').replace(/\r\n/g, '\n'), G = rd('garage.html'), H = rd('index.html'), J = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', f), 'utf8'));
+// 進配置器時開在同一間車庫（跟這頁的主照片接得上，2026-12-23）；Macan 照片裡是模型原本的紅內裝，配置器預設是黑的，一起帶過去
+const LOOK = c => (c.id === 'macan' ? '&amp;int=10' : '') + '&amp;scene=4';
 const lit = (src, name) => { const a = src.match(new RegExp(`^(?:const|var) ${name} = ?`, 'm')); if (!a) throw Error('找不到 ' + name); const s = src.slice(a.index + a[0].length), e = s.match(/^.*?[\]}];/ms); let n = 0, t = '';
   for (const m of s.matchAll(/[\]}];/g)) { t = s.slice(0, m.index + 1); try { return vm.runInNewContext('(' + t + ')'); } catch { if (++n > 400) break; } } throw Error('讀不懂 ' + name); };
 const CARS = lit(G, 'CARS'), SPECS = lit(G, 'SPECS'), LOBBY = lit(G, 'LOBBY'), EXT = lit(G, 'EXTERIOR'), SND = lit(G, 'SND_NOTE'), RIMS = lit(G, 'RIM_LIB').filter(r => !/^oem-/.test(r.key)), HC = lit(H, 'CARS'), ST = lit(H, 'STORIES'), MODS = J('car_mods.json'), AS = J('car_assets.json'), HL = J('car_highlights.json');
@@ -87,7 +89,7 @@ function carPage(c) {
 <a class="skip" href="#main">跳到內容</a>
 <header class="hd"><div>${MENU}</div><a class="wm" href="../">我的夢想車庫</a><div class="r"><a href="./">九台車</a></div></header>
 
-<div class="bar" id="bar" inert><div class="in">${MENU}<span class="nm">${c.full}</span><a class="btn light" href="${cfg}&amp;ext=${ext(c.paint)}" data-cfg>開始配置</a></div></div>
+<div class="bar" id="bar" inert><div class="in">${MENU}<span class="nm">${c.full}</span><a class="btn light" href="${cfg}&amp;ext=${ext(c.paint)}${LOOK(c)}" data-cfg>開始配置</a></div></div>
 
 <main id="main">
 <section class="hero" id="hero">
@@ -95,7 +97,7 @@ function carPage(c) {
     <div class="car-im" id="side" style="view-transition-name:car-${c.id}">${im(`${c.key}-side-h`, 1800, 750, `${c.full} 正側面，${c.home}`, ' fetchpriority="high"')}</div></div>
   <div class="paint"><div class="sws" role="group" aria-label="車身顏色">${sw.map((s, n) => `<button type="button" class="sw" data-k="${s.k}" data-ext="${s.k === 'h' ? s.hex : s.k}" data-n="${s.name}" style="--c:${s.hex}" aria-label="${s.name}" aria-pressed="${n === 0}"></button>`).join('')}</div><output id="sw-name">${sw[0].name}</output></div>
   <div class="who"><div><h1>${c.full.replace(/\S+-\S+/, '<span class="nb">$&</span>')}</h1><p>${c.st.hook}</p></div>
-    <div class="acts"><a class="btn" href="${cfg}&amp;ext=${ext(c.paint)}" data-cfg>開始配置</a><a class="btn alt" href="./">看其他車</a></div></div>
+    <div class="acts"><a class="btn" href="${cfg}&amp;ext=${ext(c.paint)}${LOOK(c)}" data-cfg>開始配置</a><a class="btn alt" href="./">看其他車</a></div></div>
 </section>
 
 <section class="nums wrap"><div class="front">${im(`${c.key}-front-h`, 900, 720, `${c.full} 正前方`, ' id="front" loading="lazy"')}</div>
@@ -112,11 +114,11 @@ function carPage(c) {
     <div><h2>先改好一套給你</h2><ul>${c.mod.what.split('、').map(w => `<li>${w}</li>`).join('')}</ul><a class="btn light" href="${cfg}&amp;${c.mod.q.replace(/&/g, '&amp;')}&amp;scene=4" data-cfg>從這套開始改</a><p>配置器裡還有四十多項可以加，每一項都能改回原廠。</p></div>
   </section>
   <section class="rims wrap"><div class="hd2"><h2>換一組輪圈</h2><a class="lk" href="../wheels.html">十九顆都在輪圈圖鑑${I.arrow}</a></div>
-    <ul>${RIMS.map(r => `<li><a href="${cfg}&amp;ext=${ext(c.paint)}&amp;rim=${r.key}" data-cfg><img src="../wheels/card-${r.key}.webp" width="720" height="540" alt="" loading="lazy"><span>${esc(r.name)}</span></a></li>`).join('')}</ul></section>
+    <ul>${RIMS.map(r => `<li><a href="${cfg}&amp;ext=${ext(c.paint)}&amp;rim=${r.key}${LOOK(c)}" data-cfg><img src="../wheels/card-${r.key}.webp" width="720" height="540" alt="" loading="lazy"><span>${esc(r.name)}</span></a></li>`).join('')}</ul></section>
 </div>
 ${highlights(c, cfg)}
 
-${c.inside ? `<section class="inside"><figure>${im(`${c.key}-in`, 1600, 1000, `${c.full} 車內，從前座往前看`, ' loading="lazy"')}</figure><div class="wrap"><h2>坐進去</h2><p>這是配置器裡的車內畫面。拖著轉可以看一整圈，座椅、縫線、飾板都能換。</p><a class="btn" href="${cfg}&amp;ext=${ext(c.paint)}&amp;view=inside" data-cfg>坐進車內</a></div></section>` : ''}
+${c.inside ? `<section class="inside"><figure>${im(`${c.key}-in`, 1600, 1000, `${c.full} 車內，從前座往前看`, ' loading="lazy"')}</figure><div class="wrap"><h2>坐進去</h2><p>這是配置器裡的車內畫面。拖著轉可以看一整圈，座椅、縫線、飾板都能換。</p><a class="btn" href="${cfg}&amp;ext=${ext(c.paint)}&amp;view=inside&amp;scene=1" data-cfg>坐進車內</a></div></section>` : ''}
 <section class="snd wrap"><button type="button" class="play" id="play" aria-label="播放引擎聲" data-src="../snd-${c.key}.mp3">${I.play}</button>
   <div class="wv"><svg viewBox="0 0 ${W.w.length * 6 - 3} 100" preserveAspectRatio="none" aria-hidden="true"><g class="base">${bars}</g><g class="on" id="wv-on">${bars}</g></svg></div>
   <div class="cap"><h2>聽引擎聲</h2><p>${W.sec} 秒。${c.snd}。</p></div></section>
@@ -141,7 +143,7 @@ function allPage() {
 <ul class="grid wrap" id="grid">${D.map(c => `<li data-id="${c.id}" data-type="${c.type}" data-hp="${c.hp}" data-zero="${c.zero || ''}"><a class="im" href="${c.id}.html" tabindex="-1" aria-hidden="true"><img src="img/${c.key}-side-sm.webp?v=${V}" width="840" height="350" alt="" style="view-transition-name:car-${c.id}"${c.i > 5 ? ' loading="lazy"' : ''}></a>
   <div class="bx"><h2><a href="${c.id}.html">${c.full}</a></h2><p>${c.st.title}${c.mine ? '，我的車' : ''}</p>
   <dl><div><dt>馬力</dt><dd>${c.hp} PS</dd></div><div><dt>0–100</dt><dd>${c.zero ? c.zero + ' 秒' : '未列'}</dd></div><div><dt>引擎</dt><dd>${c.cc}L</dd></div></dl>
-  <div class="ac"><a class="btn" href="${c.id}.html">看介紹</a><a class="btn alt" href="../garage.html?car=${c.id}&amp;ext=${ext(c.paint)}">開始配置</a></div></div></li>`).join('\n')}</ul>
+  <div class="ac"><a class="btn" href="${c.id}.html">看介紹</a><a class="btn alt" href="../garage.html?car=${c.id}&amp;ext=${ext(c.paint)}${LOOK(c)}">開始配置</a></div></div></li>`).join('\n')}</ul>
 <section class="cmp wrap" id="compare"><h2>放在一起比</h2><p class="nt">車身照用同一個比例，照 3D 模型的長度縮放。寫「未列」的，是網站還沒收那個數字。</p>
   <div class="tb" id="cmp"></div></section>
 </main>

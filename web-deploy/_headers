@@ -8,9 +8,6 @@
 /tt2560/*
   Cache-Control: public, max-age=2592000
 
-/dream-garage-opening.mp4
-  Cache-Control: public, max-age=86400
-
 /dream-garage-opening-720.mp4
   Cache-Control: public, max-age=86400
 
