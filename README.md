@@ -98,16 +98,6 @@ npx wrangler deploy
 | Mercedes-AMG GT 63 S 4-Door | [Mercedes-Benz AMG GT 4-Door Coupe (X290)](https://sketchfab.com/3d-models/mercedes-benz-amg-gt-4-door-coupe-x290-fe00234b5af84539ade55c31ca6639e3) | ZapupaNekra | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Mazda CX-5 | [Mazda CX-5 2020](https://sketchfab.com/3d-models/mazda-cx-5-2020-ea176c6ebe814be3b06641bf038f8642) | ItsDiyor（車身）；座椅、門板、鞍座取自上面 Ddiaz Design 的 Mazda 3 | 車身原檔 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，合併後 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 
-**標了公開授權，不代表上傳的人就是原作者。** 查到的疑慮如下，車子目前保留：
-
-- W202、MX-5：上傳者的帳號簡介寫著「I did not make any of these models」，原作者未知。
-- X5、Mazda 3、Mustang：上傳頁面寫明根據遊戲裡的模型（Need For Speed Edge/Online、Racing Master、CSR2）。CX-5 的座椅、門板取自這台 Mazda 3。
-- Q50：上傳者把來源記在另一個人的 3D Warehouse 帳號，原本的授權未知。
-- AMG GT：原檔裡有 41 個零件名稱來自賽車遊戲 BeamNG 的 ETK 800，上傳者未必有權授權這些零件。
-- CX-5 車身、Macan：上傳頁面沒寫怎麼做的，沒查到疑點，也沒辦法證實沒問題。
-
-要拿這些車模去用，請先自己查清楚來源。
-
 標 CC BY 的模型，修改版沿用 CC BY 4.0。標 CC BY-NC-SA 的四台（X5、Mazda 3、Mustang，和車內用了 Mazda 3 的 CX-5），修改版同樣以 CC BY-NC-SA 4.0 提供，只能非商業使用。
 
 ### 其他素材

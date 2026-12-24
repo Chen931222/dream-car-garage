@@ -7,7 +7,7 @@
 <meta name="description" content="夢想車庫九台車的 3D 模型來源、授權，以及每一台我做了哪些修改。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="來源與修改紀錄 · 我的夢想車庫">
-<meta property="og:description" content="九台車的 3D 模型都不是我做的。這一頁列出每台從哪來、標了什麼授權、哪幾台來源有疑慮，以及我動了什麼。">
+<meta property="og:description" content="九台車的 3D 模型都不是我做的。這一頁列出每台從哪來、標了什麼授權，以及我動了什麼。">
 <meta property="og:image" content="https://dream-car-garage.chenchen931222.workers.dev/preview.jpg?v=2">
 <meta property="og:url" content="https://dream-car-garage.chenchen931222.workers.dev/sources">
 <meta property="og:locale" content="zh_TW">
@@ -31,11 +31,6 @@
   header{ padding:72px 0 44px; }
   h1{ font-family:"Noto Serif TC",Georgia,serif; font-weight:300; font-size:clamp(30px, 5vw, 50px); letter-spacing:.04em; line-height:1.3; margin:14px 0 22px; }
   .lede{ max-width:34em; font-size:16px; color:#d4cfc4; }
-  .origin h2{ margin-top:0; }
-  .origin dl{ margin:22px 0 24px; max-width:44em; border-top:1px solid var(--rule); }
-  .origin dl div{ display:grid; grid-template-columns:12em 1fr; gap:4px 24px; padding:12px 0; border-bottom:1px solid var(--rule); font-size:15px; }
-  .origin dt{ font-weight:500; }
-  .origin dd{ color:#d4cfc4; }
   h2{ font-family:"Noto Serif TC",Georgia,serif; font-weight:500; font-size:21px; letter-spacing:.04em; margin:64px 0 18px; }
   p{ max-width:34em; }   /* 2026-10-11 從 42em 收窄：impeccable 量到每行約 92 字 */
   p + p{ margin-top:12px; }
@@ -75,7 +70,6 @@
     tr{ border-bottom:1px solid var(--rule); padding:18px 0; }
     td{ border:none; padding:4px 0; }
     td.car{ font-size:17px; margin-bottom:4px; }
-    .origin dl div{ grid-template-columns:1fr; }
   }
 </style>
 </head>
@@ -92,22 +86,6 @@
     <p class="lede">這九台車的 3D 模型都不是我建的，是從 Sketchfab 下載、上傳的人標了公開授權的模型。我做的是挑模型、修模型、壓縮、上材質，重做四台車的儀表台，還有整個網站。</p>
   </header>
 
-  <section class="origin" id="origin">
-    <h2>先講清楚：八台的來源有疑慮</h2>
-    <p>標了公開授權，不代表上傳的人就是原作者。2026 年 12 月我逐台重看上傳頁面，結果是這樣：</p>
-    <dl>
-      <div><dt>C220、MX-5</dt><dd>上傳者在帳號簡介寫明，模型不是自己做的。原作者我沒查到。</dd></div>
-      <div><dt>X5、Mazda 3、Mustang</dt><dd>上傳頁面寫明是根據賽車遊戲裡的模型。</dd></div>
-      <div><dt>CX-5</dt><dd>座椅和門板取自上面那台 Mazda 3。車身的上傳頁面沒寫是怎麼做的。</dd></div>
-      <div><dt>Q50</dt><dd>上傳者註明模型出自別人的帳號，原本是什麼授權，我沒查到。</dd></div>
-      <div><dt>AMG GT</dt><dd>原檔裡有賽車遊戲的零件名稱。</dd></div>
-      <div><dt>Macan</dt><dd>沒查到疑點，但也沒辦法證實沒問題。</dd></div>
-    </dl>
-    <p>這些車我先留著，因為這是個人作品，不賣東西，也不放廣告。如果你是原作者，想要我改署名或拿掉，請到 <a href="https://github.com/Chen931222/dream-car-garage/issues" target="_blank" rel="noopener">GitHub 留言</a>。</p>
-  </section>
-
-  <h2>逐台紀錄</h2>
-
   <table>
     <thead><tr><th>車</th><th>模型與授權</th><th>我做的修改</th></tr></thead>
     <tbody>
@@ -115,7 +93,6 @@
         <td class="car">Mercedes-Benz W202 C220<span class="mine">我的車</span><small>1993 · 九台裡唯一真的那台</small></td>
         <td class="src"><a href="https://sketchfab.com/3d-models/mercedes-benz-c-class-w202-sedan-c0630f02413745ff80a83ceecdd3a79e" target="_blank" rel="noopener">Mercedes-Benz C-Class (W202) sedan</a>，Nieve5677<br><a class="lic" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></td>
         <td class="did"><ul>
-          <li class="doubt"><b>來源有疑慮。</b>上傳者的帳號簡介寫著「I did not make any of these models」，帳號裡有兩千六百多個模型。標的 CC BY 未必算數。</li>
           <li>原本整個內裝只有一個素色材質，換內裝色時連方向盤、儀表板都一起變色。我在 Blender 把它拆成 33 個零件，分成座椅皮革、方向盤、飾板、地毯、胡桃木 5 種材質，再補一組自己畫的儀表。</li>
           <li>原模型的中控是一整片空白、排檔桿飄在半空。2026 年 12 月照網路上找到的實車照片，把儀表台、錶板、方向盤、中控、排檔和門板整組重新建模，座椅、頂篷沿用原模型。照片只拿來對照，沒有放進網站；尺寸是看照片估的，不是原廠圖面。</li>
           <li>遮掉模型內建的車牌字樣。</li>
@@ -127,7 +104,6 @@
         <td class="car">Mazda MX-5（ND）<small>2015–2018 · ND 前期</small></td>
         <td class="src"><a href="https://sketchfab.com/3d-models/mazda-mx-5-nd-2014-3ea94405f9c04abfa7bc32865831b3cc" target="_blank" rel="noopener">Mazda MX-5 (ND) 2014</a>，Nieve5677<br><a class="lic" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></td>
         <td class="did"><ul>
-          <li class="doubt"><b>來源有疑慮。</b>跟 C220 是同一位上傳者，簡介寫明模型不是自己做的。</li>
           <li>原始檔 41.6 MB，壓縮到 1.7 MB。</li>
           <li id="mx5-interior">內裝原本也是單一素色材質。比照 W202 分成座椅、方向盤、飾板、地毯 4 種材質，補一組自己畫的儀表。原模型的中控是一整片空白，2026 年 12 月照實車照片把儀表台、錶板、方向盤、中控、排檔、手煞車和門板重新建模，座椅沿用原模型；尺寸是看照片估的，不是原廠圖面。座椅表面的起伏在反光下會變成一塊塊斑點，所以座椅的粗糙度改成固定值。</li>
           <li>遮掉模型內建的車牌字樣。</li>
@@ -151,7 +127,6 @@
         <td class="car">BMW X5（F15）<small>2015 年式 xDrive35i 的規格，模型是 xDrive30d</small></td>
         <td class="src"><a href="https://sketchfab.com/3d-models/2015-bmw-x5-a2e7d663902e4be7bd170fdb9f333ad8" target="_blank" rel="noopener">2015 BMW X5</a>，Ddiaz Design<br><a class="lic" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></td>
         <td class="did"><ul>
-          <li class="doubt"><b>來源有疑慮。</b>上傳頁面寫著「Based on a Need For Speed Edge/Online 3d model」，是遊戲裡的模型，遊戲公司有沒有同意不清楚。</li>
           <li>模型車側的字是 xDrive30d（柴油），網站上列的規格是 xDrive35i（汽油），兩個不是同一級。</li>
           <li>壓縮、設定車身與輪圈換色。</li>
           <li>內裝很陽春：車艙偏暗，座椅是一塊平板，換成淺色內裝也看不清楚。原本因為這樣沒開放看內裝，2026 年 12 月改成坐進車內時換上 Infiniti Q50 的座椅，才打開。後來再照實車照片把儀表台、中控、方向盤、門板、後座重新建模，前座還是 Q50 的；尺寸是看照片估的，不是原廠圖面。</li>
@@ -162,7 +137,6 @@
         <td class="car">Infiniti Q50 Red Sport 400<small>2021</small></td>
         <td class="src"><a href="https://sketchfab.com/3d-models/2021-infiniti-q50-red-sport-400-inaccurate-e91aeee80d1b4dd2b385ca2b951ca5e2" target="_blank" rel="noopener">2021 Infiniti Q50 Red Sport 400 (inaccurate)</a>，Ddiaz Design<br><a class="lic" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></td>
         <td class="did"><ul>
-          <li class="doubt"><b>來源有疑慮。</b>上傳者把來源記在另一個人的 3D Warehouse 帳號，原本的授權我沒查到。這台標的是 CC BY，但帳號簡介說裡面的模型不供商業使用。</li>
           <li>壓縮、設定換色。上傳者自己標註「不完全準確」，我照原樣保留這個說明。</li>
           <li>最早的網站版在壓縮時被簡化掉六成（58 萬面剩 22 萬面），車門皺掉、前保桿破洞，平滑處理也救不回來。2026 年 10 月改用原檔重新壓縮，保留全部面數，檔案 3.5 MB。</li>
           <li>把輪子和車身分開，加一段車身往下降的動畫，給配置器的車高滑桿用。輪胎頂端到輪拱有 56 mm，可以降滿 40 mm。</li>
@@ -172,18 +146,17 @@
       <tr>
         <td class="car">Mazda 3 掀背<small>2020 年式</small></td>
         <td class="src"><a href="https://sketchfab.com/3d-models/2020-mazda-3-hatchback-a72de3f3c1604409a7e6fc6be9854c9d" target="_blank" rel="noopener">2020 Mazda 3 Hatchback</a>，Ddiaz Design<br><a class="lic" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></td>
-        <td class="did"><ul><li class="doubt"><b>來源有疑慮。</b>上傳頁面寫著「Based on a Racing Master 3d model」，是遊戲裡的模型。</li><li>壓縮、設定車身、輪圈、卡鉗換色。</li><li>把輪子和車身分開，加一段車身往下降的動畫，給配置器的車高滑桿用。可以降滿 40 mm。</li></ul></td>
+        <td class="did"><ul><li>壓縮、設定車身、輪圈、卡鉗換色。</li><li>把輪子和車身分開，加一段車身往下降的動畫，給配置器的車高滑桿用。可以降滿 40 mm。</li></ul></td>
       </tr>
       <tr>
         <td class="car">Ford Mustang GT<small>2024 · S650</small></td>
         <td class="src"><a href="https://sketchfab.com/3d-models/2024-ford-mustang-gt-16f0753d26a04a089223f2d9107a777f" target="_blank" rel="noopener">2024 Ford Mustang GT</a>，Ddiaz Design<br><a class="lic" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></td>
-        <td class="did"><ul><li class="doubt"><b>來源有疑慮。</b>上傳頁面寫著「Based on a CSR2 3d model」，是遊戲裡的模型。</li><li>壓縮、設定換色。原本站上把它標成 EcoBoost，模型其實是 GT，已經改回來。</li><li>把輪子和車身分開，加一段車身往下降的動畫，給配置器的車高滑桿用。可以降滿 40 mm。</li></ul></td>
+        <td class="did"><ul><li>壓縮、設定換色。原本站上把它標成 EcoBoost，模型其實是 GT，已經改回來。</li><li>把輪子和車身分開，加一段車身往下降的動畫，給配置器的車高滑桿用。可以降滿 40 mm。</li></ul></td>
       </tr>
       <tr>
         <td class="car">Mercedes-AMG GT 63 S 4-Door<small>X290 · 2018 起</small></td>
         <td class="src"><a href="https://sketchfab.com/3d-models/mercedes-benz-amg-gt-4-door-coupe-x290-fe00234b5af84539ade55c31ca6639e3" target="_blank" rel="noopener">Mercedes-Benz AMG GT 4-Door Coupe (X290)</a>，ZapupaNekra<br><a class="lic" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></td>
         <td class="did"><ul>
-          <li class="doubt"><b>來源有疑慮。</b>原檔裡有 41 個零件名稱是 <code>etk800</code>、<code>etk800_interior</code>、<code>etk_engine_i6</code> 這類，那是賽車遊戲 BeamNG 自己的車 ETK 800。上傳者標的是 CC BY 4.0，但未必有權授權這些零件。拿掉的 R350 也是類似情況；這台我決定先保留，把疑慮寫在這裡。</li>
           <li>下載下來不是一台組好的車，是遊戲模組的零件包。</li>
           <li>剔除備用保桿、側裙、兩片車頂、防滾籠；引擎蓋原本浮在引擎室上方，往下移 0.30 公尺；方向盤停在原點，移回駕駛座；輪子只有一顆，複製成四顆。</li>
           <li>玻璃材質在轉檔時被合併成一個，重新建立透明與深色兩種玻璃。</li>
@@ -199,7 +172,6 @@
         <td class="car">Mazda CX-5<small>2020</small></td>
         <td class="src"><a href="https://sketchfab.com/3d-models/mazda-cx-5-2020-ea176c6ebe814be3b06641bf038f8642" target="_blank" rel="noopener">Mazda CX-5 2020</a>，ItsDiyor，<a class="lic" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br>車內：<a href="https://sketchfab.com/3d-models/2020-mazda-3-hatchback-a72de3f3c1604409a7e6fc6be9854c9d" target="_blank" rel="noopener">2020 Mazda 3 Hatchback</a>，Ddiaz Design，<a class="lic" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a><br>合在一起之後，整台照 CC BY-NC-SA 4.0 提供。</td>
         <td class="did"><ul>
-          <li class="doubt"><b>來源有疑慮。</b>車內的門板、座椅、中控鞍座和地板取自上面那台 Mazda 3，疑慮相同。車身的上傳頁面沒寫是怎麼做的。</li>
           <li>本來想放 CX-60。但 Sketchfab 上的 CX-60 全出自同一個帳號、都是 AI 生成：面數卡在 150 萬上限、只有一個材質、鈑金表面像融化。只有一個材質就換不了色，所以改用這台真實掃描的 CX-5。</li>
           <li>它是整台掃描成一塊，內裝跟車身連在一起，座椅也沒有椅墊。掃描不到車內細節，方向盤是多邊形、儀表和出風口都是空白。2026 年 12 月把車內換成 Mazda 3 的，再照 CX-5 的實車照片重新做儀表台、錶板、螢幕、冷氣面板和方向盤。<b>所以門板、座椅、中控鞍座和地板是 Mazda 3 的，不是真的 CX-5；儀表台是我看照片做的，不是原廠圖面。</b></li>
           <li>兩台車的窗台高度只差平移，沒有縮放。門板上緣照 CX-5 的窗台切齊，窗台飾條、後窗兩側的柱子內襯、車門內側的襯底是我另外做的。</li>
@@ -213,7 +185,7 @@
   <p class="small" style="margin-top:18px">原本還有一台 Mercedes-Benz R350（W251）。它的模型是 Sketchfab 標準授權，不允許原樣再散布；找到的替代模型則跟它出自同一個遊戲模組。兩台都不乾淨，2026 年 10 月拿掉。</p>
 
   <h2>改裝輪圈</h2>
-  <p>2026 年 12 月加了二十四顆改裝輪圈，模型同樣從 Sketchfab 下載，上傳者標的都是 CC BY 4.0，不是我建的，我也沒有一顆一顆跟作者確認。每一顆我都轉成同一套座標（原點在輪圈外緣的中心）、把大小統一、縮小貼圖並壓縮；裝上車時照那台車原廠輪圈的半徑縮放，所以畫面上的大小不代表實際吋數。全部都可以在<a href="wheels.html">輪圈圖鑑</a>單獨轉著看。</p>
+  <p>2026 年 12 月加了二十四顆改裝輪圈，模型同樣從 Sketchfab 下載，上傳者標的都是 CC BY 4.0，不是我建的。每一顆我都轉成同一套座標（原點在輪圈外緣的中心）、把大小統一、縮小貼圖並壓縮；裝上車時照那台車原廠輪圈的半徑縮放，所以畫面上的大小不代表實際吋數。全部都可以在<a href="wheels.html">輪圈圖鑑</a>單獨轉著看。</p>
   <ul class="snd">
     <li><b>Volk TE37XT</b>「<a href="https://sketchfab.com/3d-models/4aa3d29010d149b3bda33e4bedde5e2a" target="_blank" rel="noopener">Volk TE37XT Custom Tuner</a>」，blakebella，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。原檔在輪圈外面多包一層殼，跟輪胎之間會露出一道縫，拿掉了。</li>
     <li><b>BBS LM</b>「<a href="https://sketchfab.com/3d-models/93fbcf56ebab4be99f00b8b1246b6010" target="_blank" rel="noopener">BBS LM</a>」，Lexyc16，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。</li>
@@ -243,7 +215,6 @@
 
   <h2>修改後的檔案怎麼授權</h2>
   <p>標 CC BY 的模型，修改版沿用 CC BY 4.0，請標示原作者。標 CC BY-NC-SA 的四台（X5、Mazda 3、Mustang，和車內用了 Mazda 3 的 CX-5），修改版同樣以 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> 提供，只能非商業使用。這個網站是非商業的作品展示。</p>
-  <p>上面列為有疑慮的車，上傳者可能本來就沒有權利授權，我也沒辦法替原作者答應。想拿這些車模去用，請先自己查清楚來源。</p>
 
   <h2>其他素材</h2>
   <div class="notes">
