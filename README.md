@@ -53,7 +53,7 @@
 - **入口照片和配置器要是同一台車。** 首頁是紅色 MX-5，按「開始配置」進去卻是一台銀色的，九台有七台這樣，光澤修好了還是有落差。現在每台的預設車色、內裝跟首頁和照片一樣（`garage.html` 的 `realColor`、`intIdx`），色票最上面多一格可以選回來。
 - **車高滑桿每台能降多少，是量出來的。** 輪子以外的零件掛到同一個節點，烘一段往下降 40 mm 的動畫（`tools/add_ride_v1.mjs`，W202 是更早用 Blender 做的）。能降多少照輪胎頂端到外面看得到的車身（烤漆、外飾板）的縫隙，扣 5 mm：Macan 只有 16.5 mm，所以只到 10；X5 外圍的黑色塑膠輪拱 30.6 mm，到 25；AMG 原廠高度就只差 1.4 mm，不做。輪拱裡面的黑色內襯不算，實車降低後輪胎吃進內襯很常見，從外面看不到。Macan、CX-5 的輪胎跟全車的黑色零件合成一塊，是把網格拆成一塊一塊、找「碰地、接近正圓」的那塊認出來的。
 - **改裝品要先套上去看，不能只看材質名稱。** 窗戶隔熱紙（原廠、淺色、深色）原本以為九台都能做，逐台截圖後只開放四台：Mustang、CX-5 原廠車窗就是深的，套了沒差；X5 的頭燈燈罩跟車窗同一個材質，會一起變暗；Q50、Mazda 3 的車窗是透射玻璃，調深之後某些角度會浮出一片白霧，而且只從一側看得到，第一輪只拍了另一側才漏掉。黑化套件也試過：五台有鍍鉻材質，但頭燈裡的反射罩也用同一個，一黑化頭燈就像壞掉，所以沒做。
-- **自訂車牌是在模型裡加一片薄板，不是改原本的車牌。** W202、MX-5 原本的車牌沒有貼圖座標，上面的字還是立體幾何（模型作者的廣告），印不了字。九台都在車牌前面加一片有 UV 的薄板（`tools/add_plate_quads_v1.mjs`、`v2.mjs`），網頁再把訪客打的字畫成貼圖貼上去。位置是在瀏覽器裡量的：用顏色找出車牌外框，沿中線打射線拿到 3D 座標；原本沒有車牌的車，照實車掛車牌的位置放標準尺寸。車牌座是弧面（AMG）或前面有凸出的邊（Mazda 3 水箱罩下緣）時，平的薄板會被吃掉一半，要往外推到原本的表面前面。
+- **客製車牌（打字＋底色）是在模型裡加一片薄板，不是改原本的車牌。** W202、MX-5 原本的車牌沒有貼圖座標，上面的字還是立體幾何（模型作者的廣告），印不了字。九台都在車牌前面加一片有 UV 的薄板（`tools/add_plate_quads_v1.mjs`、`v2.mjs`），網頁再把訪客打的字畫成貼圖貼上去。位置是在瀏覽器裡量的：用顏色找出車牌外框，沿中線打射線拿到 3D 座標；原本沒有車牌的車，照實車掛車牌的位置放標準尺寸。車牌座是弧面（AMG）或前面有凸出的邊（Mazda 3 水箱罩下緣）時，平的薄板會被吃掉一半，要往外推到原本的表面前面（AMG 用 `tools/plate_amg_front_v1.mjs` 再推一次，W202、MX-5 用 `tools/plate_center_v1.mjs` 補滿寬度）。字和底色在網址是 `plate=`、`pb=`。
 - **參考 Porsche 配置器加選項，先問「這台模型做得出來嗎」。** 官網有上百個選項，大多是模型裡沒有的零件（座椅通風、天窗、方向盤材質）。最後只做四項：車色分四個色系、後視鏡車身色／亮黑、黑化套件、輪圈顏色，而且要九台都有。後視鏡外殼在七台是車漆的一部分、兩台是黑色塑膠，都是左右各一塊 20 公分上下的獨立零件，照大小和位置挑出來（`tools/mods_split_v1.mjs`）；Macan、CX-5 的輪圈跟輪胎同材質，照圓的直徑分開；Macan、CX-5 的亮面飾條照螢幕上量到的位置切。
 - **版面照 Porsche 配置器排：車在左邊一張圖卡，選項全在右欄。** 原本選項疊在 3D 畫面上，加到第五排就開始蓋到車，手機還得分兩頁切換。改成左圖右欄以後，選項再多也只是右欄變長；場景只換圖卡的底，頁面維持白紙。代價是改裝和車牌要往下捲才看得到。
 - **車頂從車漆裡切出來，先量再切。** 每台車把車漆裡朝上的三角形照「離最高點多深」4 公分一格算面積（`tools/roof_probe_v1.mjs`）：車頂那幾格面積大，接著一段幾乎是零（只剩車柱），再往下才是引擎蓋。切點就放在斷層裡（`tools/roof_split_v1.mjs`，各車 13–21 公分）。MX-5 的車漆最高點只到擋風玻璃框，車頂是帆布，所以不做。切完以後車頂要跟車身用同一個透明漆層設定，不然 Q50、Mazda 3 車頂的高光會跟車身不一樣亮。
@@ -84,7 +84,7 @@ npx wrangler deploy
 
 ### 3D 模型（Sketchfab，授權於 2026 年 9 月查核）
 
-倉庫裡的 `.glb` 都是原模型的改作：重新上色、Draco 壓縮、遮蔽車牌；W202、MX-5、AMG GT 另外重做了內裝材質；九台都把內裝切成可以分別換材質的區域。`opts/seats-int.glb` 裡的三張座椅來自 Q50、AMG GT（CC BY 4.0）和 Mustang（CC BY-NC-SA 4.0，只能非商業使用）。
+倉庫裡的 `.glb` 都是原模型的改作：重新上色、Draco 壓縮、遮蔽車牌；W202、MX-5、AMG GT 另外重做了內裝材質；X5、W202、MX-5 的儀表台、方向盤、中控、門板是照實車照片重新建模的，CX-5 的車內先換成 Mazda 3 的（`tools/xplant_v1.mjs`），再重做儀表台和方向盤（四台都用 `tools/cab_bake_v1.mjs` 裝進車裡；尺寸看照片估的，不是原廠圖面）；九台都把內裝切成可以分別換材質的區域。`opts/seats-int.glb` 裡的三張座椅來自 Q50、AMG GT（CC BY 4.0）和 Mustang（CC BY-NC-SA 4.0，只能非商業使用）。
 
 | 車 | 模型 | 作者 | 授權 |
 |---|---|---|---|
@@ -96,11 +96,11 @@ npx wrangler deploy
 | Mazda 3 掀背 | [2020 Mazda 3 Hatchback](https://sketchfab.com/3d-models/2020-mazda-3-hatchback-a72de3f3c1604409a7e6fc6be9854c9d) | Ddiaz Design | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Ford Mustang GT | [2024 Ford Mustang GT](https://sketchfab.com/3d-models/2024-ford-mustang-gt-16f0753d26a04a089223f2d9107a777f) | Ddiaz Design | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Mercedes-AMG GT 63 S 4-Door | [Mercedes-Benz AMG GT 4-Door Coupe (X290)](https://sketchfab.com/3d-models/mercedes-benz-amg-gt-4-door-coupe-x290-fe00234b5af84539ade55c31ca6639e3) | ZapupaNekra | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Mazda CX-5 | [Mazda CX-5 2020](https://sketchfab.com/3d-models/mazda-cx-5-2020-ea176c6ebe814be3b06641bf038f8642) | ItsDiyor | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Mazda CX-5 | [Mazda CX-5 2020](https://sketchfab.com/3d-models/mazda-cx-5-2020-ea176c6ebe814be3b06641bf038f8642) | ItsDiyor（車身）；座椅、門板、鞍座取自上面 Ddiaz Design 的 Mazda 3 | 車身原檔 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，合併後 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 
 AMG GT 的原檔裡有 41 個零件名稱來自賽車遊戲 BeamNG 的 ETK 800，上傳者未必有權授權這些零件；目前保留，疑慮寫在[來源頁](https://dream-car-garage.chenchen931222.workers.dev/sources)。
 
-標 CC BY 的模型，修改版沿用 CC BY 4.0。標 CC BY-NC-SA 的三台（X5、Mazda 3、Mustang），修改版同樣以 CC BY-NC-SA 4.0 提供，只能非商業使用。
+標 CC BY 的模型，修改版沿用 CC BY 4.0。標 CC BY-NC-SA 的四台（X5、Mazda 3、Mustang，和車內用了 Mazda 3 的 CX-5），修改版同樣以 CC BY-NC-SA 4.0 提供，只能非商業使用。
 
 ### 其他素材
 

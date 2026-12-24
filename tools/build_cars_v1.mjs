@@ -4,7 +4,7 @@
 // 改了 garage.html 或 index.html 的車款資料要重跑；--check 只比對、不寫檔，有過期的就列出來並回傳 1。
 import fs from 'fs'; import path from 'path'; import vm from 'vm'; import { fileURLToPath } from 'url';
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url))), WEB = path.join(ROOT, 'web-deploy'), CHECK = process.argv.includes('--check');
-const SITE = 'https://dream-car-garage.chenchen931222.workers.dev', V = '3';       // V：圖、樣式重做時加一，瀏覽器才會重抓
+const SITE = 'https://dream-car-garage.chenchen931222.workers.dev', V = '4';       // V：圖、樣式重做時加一，瀏覽器才會重抓
 const rd = f => fs.readFileSync(path.join(WEB, f), 'utf8').replace(/\r\n/g, '\n'), G = rd('garage.html'), H = rd('index.html'), J = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', f), 'utf8'));
 // 進配置器時開在同一間車庫（跟這頁的主照片接得上，2026-12-23）；Macan 照片裡是模型原本的紅內裝，配置器預設是黑的，一起帶過去
 const LOOK = c => (c.id === 'macan' ? '&amp;int=10' : '') + '&amp;scene=4';

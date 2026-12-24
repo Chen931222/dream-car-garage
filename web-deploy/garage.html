@@ -312,12 +312,13 @@
   /* 車高 */
   .ride-row input[type=range]{ width:100%; height:28px; margin:0; accent-color:var(--ink); cursor:pointer; }
   .ride-scale{ display:flex; justify-content:space-between; font-size:12px; color:var(--sub); margin-top:2px; }
-  /* 自訂車牌：一格輸入框，等寬大寫 */
-  .plate-row input{ width:100%; min-height:46px; font-family:inherit; font-size:17px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; text-align:center;
-    color:var(--ink); background:var(--page); border:1px solid var(--line-strong); border-radius:8px; padding:0 10px; }
-  .plate-row input::placeholder{ font-size:14px; font-weight:400; letter-spacing:.02em; text-transform:none; color:var(--sub); }
-  .plate-row input:focus-visible{ outline:2px solid var(--ink); outline-offset:-2px; }
-  .plate-row input[aria-invalid=true]{ border-color:#b42318; text-decoration:line-through; }
+  /* 客製車牌：輸入框直接畫成那塊車牌（底色、字色由 JS 給） */
+  .plate-row input{ display:block; width:100%; height:72px; font-family:inherit; font-size:30px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; text-align:center;
+    color:var(--pl-ink,#16171a); background:var(--pl-bg,#f3f2ee); border:1px solid var(--line-strong); border-radius:8px; padding:0 14px; box-shadow:inset 0 0 0 4px var(--pl-bg,#f3f2ee), inset 0 0 0 6px var(--pl-ink,#16171a); }
+  .plate-row input:placeholder-shown{ font-size:14px; font-weight:400; letter-spacing:.02em; text-transform:none; }
+  .plate-row input::placeholder{ color:var(--pl-ink,#16171a); opacity:1; }
+  .plate-row input:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
+  .plate-row input[aria-invalid=true]{ outline:2px solid #b42318; outline-offset:3px; text-decoration:line-through; }
   .plate-note{ font-size:12.5px; color:var(--sub); margin-top:8px; line-height:1.6; }
 
   /* 個人化面板的表單元件 */
@@ -523,6 +524,20 @@
           <div class="grp" id="caliper-block" style="display:none"><div class="grp-h">煞車卡鉗</div><div class="swatches" id="sw-caliper"></div></div>
         </div>
       </section>
+      <section class="opt" id="opt-plate">
+        <h2><button type="button" class="opt-h" aria-expanded="true" aria-controls="ob-plate"><span class="t">車牌</span><span class="val" id="val-plate"></span><svg class="lic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6" /></svg></button></h2>
+        <div class="opt-b" id="ob-plate">
+          <!-- 客製車牌（2026-10-08 打字；2026-12-24 本人：「全站車牌可以改成給用戶客製化就好嗎」→ 加底色、移到輪圈下面）。輸入框就畫成那塊車牌 -->
+          <div class="grp plate-row" id="plate-block" hidden>
+            <label class="grp-h" for="plate-in">印在車牌上的字</label>
+            <input type="text" id="plate-in" maxlength="8" placeholder="最多 8 個英文字母或數字" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text">
+          </div>
+          <div class="grp"><div class="grp-h">車牌底色 <output id="plate-bg-val"></output></div><div class="swatches" id="sw-plate" role="group" aria-label="車牌底色"></div></div>
+          <div class="grp"><label class="custom-color"><svg class="lic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></svg>自訂底色<input type="color" id="plate-color" value="#7a2e3b"></label></div>
+          <p class="plate-note">前後車牌一起換（X5、Mustang 只有後牌），換車也會留著。字和底色會跟著分享連結一起傳出去。</p>
+          <button type="button" class="rim-more" id="plate-off" hidden>拿掉我的車牌</button>
+        </div>
+      </section>
       <section class="opt" id="opt-int">
         <h2><button type="button" class="opt-h" aria-expanded="true" aria-controls="ob-int"><span class="t">內裝</span><span class="val" id="lab-int"></span><svg class="lic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6" /></svg></button></h2>
         <div class="opt-b" id="ob-int">
@@ -555,17 +570,6 @@
             <div class="grp-h"><label for="ride">車高</label> <output id="ride-val" for="ride">原廠</output></div>
             <input type="range" id="ride" min="0" max="40" step="1" value="0" aria-valuetext="原廠高度">
             <div class="ride-scale" aria-hidden="true"><span>原廠</span><span>降低</span></div>
-          </div>
-        </div>
-      </section>
-      <section class="opt" id="opt-plate">
-        <h2><button type="button" class="opt-h" aria-expanded="true" aria-controls="ob-plate"><span class="t">車牌</span><span class="val" id="val-plate"></span><svg class="lic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6" /></svg></button></h2>
-        <div class="opt-b" id="ob-plate">
-          <!-- 自訂車牌（2026-10-08）：模型裡有 plate_print 薄板的車，九台都有 -->
-          <div class="grp plate-row" id="plate-block" hidden>
-            <label class="grp-h" for="plate-in">印在車牌上的字</label>
-            <input type="text" id="plate-in" maxlength="8" placeholder="最多 8 個英文字母或數字" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text">
-            <p class="plate-note">字會跟著分享連結一起傳出去。</p>
           </div>
         </div>
       </section>
@@ -762,9 +766,9 @@ const ACCENTS = ['#a8842a','#c2452e','#0b7f9e','#3f6ea6','#b02328','#5a6169','#1
 /* 車庫：每台車的檔案、顯示名稱、方向修正（兩台都是 Nieve5677 的模型，材質名 carpaint/interior、需 -90° 翻正）*/
 // realColor／intIdx（2026-12-23）：每台預設的車色、內裝跟首頁、照片、選車磚上那台一樣，點進來才不會換一個顏色。Q50 首頁那台就是鈦銀（預設色），不用寫
 const CARS = [
-  { name:'1993 Mercedes-Benz W202 C220', short:'W202', file:'w202.glb', brakeX:{ mat:'black', d:0.040, b:0.158 }, scale:0.01, code:'W202', mine:true, ride:{ max:40 }, realColor:{ name:'原車綠', hex:'#2f4a3e' }, pitch:-90, yaw:0, iv:{axis:'z',fwd:1,side:0.18,back:0.05}, body:'carpaint', interior:/^interior_leather$/, wheel:'material', disc:'brakedisk', chrome:['chrome'], smokeExtra:['clearglass','orangeglass'], plateMats:['Material__1','Material__2','Material__3','Material__4'],
+  { name:'1993 Mercedes-Benz W202 C220', short:'W202', file:'w202.glb', brakeX:{ mat:'black', d:0.040, b:0.158 }, scale:0.01, code:'W202', mine:true, ride:{ max:40 }, realColor:{ name:'原車綠', hex:'#2f4a3e' }, pitch:-90, yaw:0, iv:{exp:1.35,axis:'z',fwd:1,side:0.18,back:-0.012,h:0.765}, body:'carpaint', interior:/^interior_(leather|low)$/, wheel:'material', disc:'brakedisk', chrome:['chrome'], smokeExtra:['clearglass','orangeglass'], plateMats:['Material__1','Material__2','Material__3','Material__4'],
     credit:{ t:'Mercedes-Benz C-Class (W202) sedan by Nieve5677', u:'https://sketchfab.com/3d-models/mercedes-benz-c-class-w202-sedan-c0630f02413745ff80a83ceecdd3a79e', l:'CC BY 4.0', lu:'https://creativecommons.org/licenses/by/4.0/' } },
-  { name:'2015 Mazda MX-5（ND）',          short:'MX-5',   file:'mx5.glb', realColor:{ name:'原車紅', hex:'#a01521' }, brakeX:{ mat:'black', d:0.021, b:0.185 }, scale:0.01, code:'ND', ride:{ max:40 }, pitch:-90, yaw:0, iv:{axis:'z',fwd:1,side:0.20,back:0.10,h:0.78}, plateMats:['Material__1','Material__2','Material__3','Material__4'], body:'carpaint', interior:/^interior_leather$/, wheel:'material', disc:'brakedisk', chrome:['chrome'], smokeExtra:['clearglass','orangeglass'],
+  { name:'2015 Mazda MX-5（ND）',          short:'MX-5',   file:'mx5.glb', realColor:{ name:'原車紅', hex:'#a01521' }, brakeX:{ mat:'black', d:0.021, b:0.185 }, scale:0.01, code:'ND', ride:{ max:40 }, pitch:-90, yaw:0, iv:{exp:1.3,axis:'z',fwd:1,side:0.20,back:0.10,h:0.78}, plateMats:['Material__1','Material__2','Material__3','Material__4'], body:'carpaint', interior:/^interior_(leather|low)$/, wheel:'material', disc:'brakedisk', chrome:['chrome'], smokeExtra:['clearglass','orangeglass'],
     credit:{ t:'Mazda MX-5 (ND) 2014 by Nieve5677', u:'https://sketchfab.com/3d-models/mazda-mx-5-nd-2014-3ea94405f9c04abfa7bc32865831b3cc', l:'CC BY 4.0', lu:'https://creativecommons.org/licenses/by/4.0/' } },
   { name:'2022 Porsche Macan',             short:'Macan',     file:'macan.glb', realColor:{ name:'原車湖藍', hex:'#0aa1c8' }, intIdx:10, brakeFixed:true, viewOff:-90, scale:0.26, code:'95B', ride:{ max:10 }, pitch:0, yaw:0, iv:{exp:1.25,axis:'x',fwd:-1}, body:'Color1Mtl', interior:/intcolor2|interior|doorlr/i, caliper:'Intcolor1Mtl', wheel:'rim', wheelIdx:3, chrome:['trim_chrome'],
     credit:{ t:'2022 Porsche Macan by jwustina', u:'https://sketchfab.com/3d-models/2022-porsche-macan-f0270f8ae1db4d7b909417e07492043a', l:'CC BY 4.0', lu:'https://creativecommons.org/licenses/by/4.0/' } },
@@ -779,8 +783,8 @@ const CARS = [
   { name:'Mercedes-AMG GT 63 S 4-Door Coupé', short:'AMG GT', file:'gt43.glb', realColor:{ name:'原車深灰', hex:'#2b2e33' }, id:'amg-gt63', code:'X290', minRough:0.42, pitch:0, yaw:0, body:'gtishka_body', chrome:['amg_chrome'], mirrorBlack:true, interior:/^interior_leather$/, iv:{axis:'z',fwd:1}, noLights:/tailsignal_l_4/, wheel:'gtishka_zapekwheel2',
     credit:{ t:'Mercedes-Benz AMG GT 4-Door Coupe (X290) by ZapupaNekra', u:'https://sketchfab.com/3d-models/mercedes-benz-amg-gt-4-door-coupe-x290-fe00234b5af84539ade55c31ca6639e3', l:'CC BY 4.0', lu:'https://creativecommons.org/licenses/by/4.0/' } },
   // CX-5 的輪圈與水箱罩共用同一個材質，開換輪圈會連水箱罩一起變色，所以不設 wheel
-  { name:'2020 Mazda CX-5', short:'CX-5', file:'cx5.glb', hubX:/BD_2$/, caliper:'brake_caliper', calIdx:1, disc:'brake_disc', realColor:{ name:'原車霧藍', hex:'#2f4d6b' }, code:'KF', ride:{ max:40 }, pitch:0, yaw:0, exSign:-1, iv:{exp:1.5,axis:'z',fwd:1,h:0.77}, body:'Paint_Color', interior:/^iv_(seat|dash|door|wheel)/, wheel:'rim', chrome:['trim_chrome'],
-    credit:{ t:'Mazda CX-5 2020 by ItsDiyor', u:'https://sketchfab.com/3d-models/mazda-cx-5-2020-ea176c6ebe814be3b06641bf038f8642', l:'CC BY 4.0', lu:'https://creativecommons.org/licenses/by/4.0/' } },
+  { name:'2020 Mazda CX-5', short:'CX-5', file:'cx5.glb', hubX:/BD_2$/, caliper:'brake_caliper', calIdx:1, disc:'brake_disc', realColor:{ name:'原車霧藍', hex:'#2f4d6b' }, code:'KF', ride:{ max:40 }, pitch:0, yaw:0, exSign:-1, iv:{exp:1.5,axis:'z',fwd:1,h:0.77}, body:'Paint_Color', interior:/leather|fablic|dashboard|cabin|interior_low/i, wheel:'rim', chrome:['trim_chrome'],
+    credit:{ t:'Mazda CX-5 2020 by ItsDiyor（座椅、門板取自 Ddiaz Design 的 Mazda 3）', u:'https://sketchfab.com/3d-models/mazda-cx-5-2020-ea176c6ebe814be3b06641bf038f8642', l:'CC BY-NC-SA 4.0', lu:'https://creativecommons.org/licenses/by-nc-sa/4.0/' } },
 ];
 /* 分享網址用的車名代號（2026-10-02）：原本用陣列序號，拿掉 R350 時舊的 ?car=6 就指到別台車。
    代號預設取檔名，檔名跟車款對不上的另外指定（AMG 的檔名是 gt43，車其實是 GT 63）。 */
@@ -796,7 +800,7 @@ function carIndexOf(v){
 // 每台車的故事 / 副標 / 亮點（顯示在中央副標 + 「故事與規格」視窗）
 const STORIES = [
   { tag:'第一代 C-Class · 九台裡唯一真的那台', sub:'Mercedes-Benz 第一代 C-Class（1993）· 我的車',
-    story:'九台裡只有這台是我自己的車。第一代 C-Class，2.2L 直四、後驅。畫面上的模型不是我的車本人；內裝是我在 Blender 裡重新拆成 33 個零件、上了 6 種材質做的，進車內可以看到儀表和胡桃木飾板。',
+    story:'九台裡只有這台是我自己的車。第一代 C-Class，2.2L 直四、後驅。畫面上的模型不是我的車本人；座椅沿用那個模型，儀表台、中控和門板是我照實車照片重新建模的，進車內可以看到儀表和胡桃木飾板。',
     hi:['我的車','第一代 C-Class','後輪驅動','2.2L 直四'] },
   { tag:'雙座敞篷跑車', sub:'Mazda MX-5 · ND 世代前期',
     story:'全球最暢銷的雙座敞篷跑車。2.0L 自然進氣、車重約一噸、後驅。Roadster 從 1989 年到現在，配方一直是輕、小、後驅。',
@@ -826,7 +830,7 @@ const STORIES = [
 
 let activeCar = 0;
 const DEFAULT_EXT = 3;   // 鈦銀：沒有 realColor 的車（Q50、自己載入的車模）用這個
-const state = { ext:DEFAULT_EXT, int:0, extHex:null, intHex:null, caliperColor:0, wheelStyle:0, finish:0, tint:0, plate:'', smoke:0, black:0, mirror:0, handle:0, roof:0, yellow:0, stripe:0, rim:'', x:{}, tips:false, scene:0, lights:false, bodyMats:[], intMats:[], caliperMats:[], wheelMats:[], tintMats:[], plateMat:-1 };
+const state = { ext:DEFAULT_EXT, int:0, extHex:null, intHex:null, caliperColor:0, wheelStyle:0, finish:0, tint:0, plate:'', plateBg:'', smoke:0, black:0, mirror:0, handle:0, roof:0, yellow:0, stripe:0, rim:'', x:{}, tips:false, scene:0, lights:false, bodyMats:[], intMats:[], caliperMats:[], wheelMats:[], tintMats:[], plateMat:-1 };
 
 const mv = document.getElementById('mv');
 
@@ -844,7 +848,7 @@ function saveCfg(){
   if(!cfgSaveEnabled || _cmpSaved || activeCar<0 || !document.getElementById('lobby').classList.contains('gone')) return;
   var pt = _showTimer ? showBase() : [state.ext, state.extHex], c = {
       car:(activeCar>=0 && CARS[activeCar] ? CARS[activeCar].id : activeCar), ext:(pt[1]||pt[0]), int:(state.intHex||state.int),
-      cal:state.caliperColor, wheel:state.wheelStyle, fin:state.finish, tint:state.tint, plate:(plateBlocked(state.plate) ? '' : state.plate), smk:state.smoke, blk:state.black, mir:state.mirror, hdl:state.handle, roof:state.roof, ylw:state.yellow, stp:state.stripe, rim:state.rim, x:(typeof optStr==='function' ? optStr() : ''),
+      cal:state.caliperColor, wheel:state.wheelStyle, fin:state.finish, tint:state.tint, plate:(plateBlocked(state.plate) ? '' : state.plate.trim()), pb:state.plateBg, smk:state.smoke, blk:state.black, mir:state.mirror, hdl:state.handle, roof:state.roof, ylw:state.yellow, stp:state.stripe, rim:state.rim, x:(typeof optStr==='function' ? optStr() : ''),
       scene:state.scene, ride:(typeof rideMM!=='undefined' ? rideMM : 0)
   };
   try{ localStorage.setItem('dg-cfg', JSON.stringify(c)); }catch(e){}
@@ -921,35 +925,44 @@ function applyTint(){
   });
 }
 
-/* 自訂車牌：只收大寫英文、數字、連字號，最多 8 個字（台灣自用車 ABC-1234 剛好 8 個） */
-function cleanPlate(t){ return (''+(t||'')).toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,8); }
+/* 客製車牌：只收大寫英文、數字、連字號、空格，最多 8 個字（台灣自用車 ABC-1234 剛好 8 個） */
+function cleanPlate(t){ return (''+(t||'')).toUpperCase().replace(/[^A-Z0-9 -]/g,'').replace(/^ +/,'').replace(/ {2,}/g,' ').slice(0,8); }
+/* 底色：''＝沒選過（有打字就是白底，沒打字就看到原本的車牌）、0..5＝下面這幾種、'#rrggbb'＝自訂，字色自動挑黑或白 */
+var PLATES = [ { name:'白底黑字', hex:'#f3f2ee', ink:'#16171a' }, { name:'歐規藍條', hex:'#f3f2ee', ink:'#16171a', band:'#1f3f94' }, { name:'黑底銀字', hex:'#17181b', ink:'#d9dadc' }, { name:'黃底黑字', hex:'#e3b51f', ink:'#16171a' },
+  { name:'綠底白字', hex:'#1f5a3c', ink:'#f3f2ee' }, { name:'藍底白字', hex:'#1e3f78', ink:'#f3f2ee' } ];
+function cleanPlateBg(v){ v = ''+(v==null ? '' : v); if(/^\d$/.test(v) && PLATES[+v]) return +v; return /^#?[0-9a-f]{6}$/i.test(v) ? '#'+v.replace('#','').toLowerCase() : ''; }
+function plateInk(hex){ var l=[1,3,5].map(function(i){ var c=parseInt(hex.substr(i,2),16)/255; return c<=.03928 ? c/12.92 : Math.pow((c+.055)/1.055,2.4); }), y=.2126*l[0]+.7152*l[1]+.0722*l[2]; return (y+.05)/.0587 >= .9355/(y+.05) ? '#16171a' : '#f3f2ee'; }   // 哪個對比高用哪個
+function plateStyle(){ var b=state.plateBg; return typeof b==='string' && b ? { name:'自訂 '+b, hex:b, ink:plateInk(b) } : PLATES[b||0]; }
+function plateText(){ return !state.plate || plateBlocked(state.plate) ? '' : state.plate.trim(); }   // 開機第一次 refresh 時黑名單還沒定義，空的先跳過
+function plateOn(){ return !!plateText() || state.plateBg!==''; }
+function plateLabel(){ return plateOn() ? (plateText() || '空白')+(state.plateBg!=='' ? '，'+plateStyle().name : '') : '原廠'; }
 /* 車牌字會跟著分享連結走，別人可以做一條連結讓這個網站顯示歧視、髒話（2026-10-08）。
    去掉連字號、把常見的數字代字母換回來，含下面任何一段就不印。只擋明確的歧視與髒話，不擋縮寫和數字梗 */
 var PLATE_BLOCK = ['NIGGER','NIGGA','NIGGAZ','FAGGOT','FAGG','KIKE','CHINK','GOOK','SPIC','WETBACK','TRANNY','RETARD','COON',
   'FUCK','FUK','FCUK','SHIT','CUNT','BITCH','WHORE','SLUT','PUSSY','COCK','DICK','PENIS','VAGINA','ASSHOLE','RAPE','RAPIST',
   'NAZI','HITLER','KKK','HEILH','SIEGHEIL'];
 function plateBlocked(t){
-  var u=(''+(t||'')).replace(/-/g,'').replace(/0/g,'O').replace(/1/g,'I').replace(/3/g,'E').replace(/4/g,'A').replace(/5/g,'S').replace(/7/g,'T').replace(/8/g,'B');
+  var u=(''+(t||'')).replace(/[ -]/g,'').replace(/0/g,'O').replace(/1/g,'I').replace(/3/g,'E').replace(/4/g,'A').replace(/5/g,'S').replace(/7/g,'T').replace(/8/g,'B');
   if(u==='FAG') return true;
   for(var i=0;i<PLATE_BLOCK.length;i++) if(u.indexOf(PLATE_BLOCK[i])>=0) return true;
   return false;
 }
 var _plateVer = 0;
-function drawPlate(text, aspect){
+function drawPlate(text, aspect, st){
   // 寬高比照模型裡的車牌（材質名稱 plate_print@寬高比；W202、MX-5 是 50.1 × 10.4 cm，美規 30.5 × 15.2 cm 約 2:1）
-  // 白底、細黑框、黑字，字太長就壓窄
+  // 底色、細框、字照選的樣式，圓角外面透明，字太長就壓窄
   var W=1040, H=Math.round(W/(aspect||4.82)), c=document.createElement('canvas'); c.width=W; c.height=H;
   var g=c.getContext('2d'), u=H/216;
-  g.fillStyle='#f3f2ee'; g.fillRect(0,0,W,H);
-  g.strokeStyle='#16171a'; g.lineWidth=10*Math.min(u,1.6); g.beginPath();
-  var m=14*Math.min(u,1.6);
-  if(g.roundRect) g.roundRect(m,m,W-2*m,H-2*m,22*Math.min(u,1.6)); else g.rect(m,m,W-2*m,H-2*m);
-  g.stroke();
-  g.fillStyle='#16171a'; g.textAlign='center'; g.textBaseline='middle';
+  var k=Math.min(u,1.6), m=14*k, box=function(a, r){ g.beginPath(); if(g.roundRect) g.roundRect(a,a,W-2*a,H-2*a,r); else g.rect(a,a,W-2*a,H-2*a); };
+  box(0, 30*k); g.clip(); g.fillStyle=st.hex; g.fillRect(0,0,W,H);
+  var bw=st.band ? Math.round(Math.min(W*.085, H*.42)) : 0; if(bw){ g.save(); box(m, 22*k); g.clip(); g.fillStyle=st.band; g.fillRect(0,0,bw+m,H); g.restore(); }
+  if(!st.bare){ g.strokeStyle=st.ink; g.lineWidth=10*k; box(m, 22*k); g.stroke(); }
+  if(!text) return c.toDataURL('image/png');
+  g.textAlign='center'; g.textBaseline='middle';
   var fs=Math.round(H*0.78);
   g.font='700 '+fs+'px "Noto Sans TC", "Arial Narrow", Arial, sans-serif';
-  var w=g.measureText(text).width, max=W*0.86, sx=Math.min(0.82, max/Math.max(w,1));   // 車牌字比一般字窄
-  g.save(); g.translate(W/2, H/2+fs*0.05); g.scale(sx,1); g.fillText(text,0,0); g.restore();
+  var w=g.measureText(text).width, max=(W-bw)*0.86, sx=Math.min(0.82, max/Math.max(w,1));   // 車牌字比一般字窄
+  g.save(); g.translate(W/2+bw/2, H/2+fs*0.05); g.scale(sx,1); g.fillStyle='rgba(255,255,255,.28)'; g.fillText(text,-2.5,-2.5); g.fillStyle='rgba(0,0,0,.28)'; g.fillText(text,2.5,2.5); g.fillStyle=st.ink; g.fillText(text,0,0); g.restore();   // 淡淡一道亮邊暗邊，像沖壓出來的字
   return c.toDataURL('image/png');
 }
 function applyPlate(){
@@ -958,14 +971,17 @@ function applyPlate(){
   var p=m.pbrMetallicRoughness, ver=++_plateVer;
   var blocked=plateBlocked(state.plate);
   var inp2=document.getElementById('plate-in'); if(inp2) inp2.setAttribute('aria-invalid', blocked ? 'true' : 'false');
-  if(!state.plate || blocked){ p.setBaseColorFactor([1,1,1,0]); return; }   // 沒打字、或命中黑名單：薄板透明，看到原本的車牌
+  var st=plateStyle(); if(inp2){ inp2.style.setProperty('--pl-bg', st.hex); inp2.style.setProperty('--pl-ink', st.ink); inp2.style.backgroundImage = st.band ? 'linear-gradient(90deg,'+st.band+' 0 34px,transparent 34px)' : ''; }
+  // 沒打字也沒選底色：薄板透明，看到原本的車牌。W202、MX-5 原本的車牌上有模型作者的廣告字，壓黑了近看還有凹凸，薄板改成空白深色牌蓋住
+  var cover=!plateOn() && activeCar>=0 && CARS[activeCar].plateMats;
+  if(!plateOn() && !cover){ p.setBaseColorFactor([1,1,1,0]); if(m.setAlphaMode) m.setAlphaMode('BLEND'); return; }
   var asp=parseFloat((m.name||'').split('@')[1])||4.82;
-  var url=drawPlate(state.plate, asp);
+  var url=cover ? drawPlate('', asp, { hex:'#3b3d41', bare:1 }) : drawPlate(plateText(), asp, st);
   mv.createTexture(url).then(function(tex){
     if(ver!==_plateVer || matAt(state.plateMat)!==m) return;   // 打字很快時只留最後一次
     p.baseColorTexture.setTexture(tex);
     p.setBaseColorFactor([1,1,1,1]);
-    if(m.setAlphaMode) m.setAlphaMode('OPAQUE');
+    if(m.setAlphaMode){ m.setAlphaMode('MASK'); m.setAlphaCutoff(.5); }   // 圓角外面要透明
   }).catch(function(){});
 }
 (function(){
@@ -976,8 +992,17 @@ function applyPlate(){
     state.plate=v; clearTimeout(t); t=setTimeout(function(){ applyPlate(); refresh(); if(plateBlocked(v) && typeof toast==='function') toast('這幾個字不能印在車牌上'); }, 120);
   });
   inp.addEventListener('keydown', function(e){ if(e.key==='Enter') inp.blur(); });
-  inp.addEventListener('focus', function(){ focusView('plate'); });
+  inp.addEventListener('focus', plateView);
+  buildSwatches('sw-plate', PLATES, function(i){ state.plateBg=i; applyPlate(); refresh(); plateView(); });
+  var bd=document.querySelector('#sw-plate .swatch[data-i="1"]'); if(bd) bd.style.background='linear-gradient(90deg,#1f3f94 0 26%,#f3f2ee 26%)';
+  document.getElementById('plate-color').addEventListener('input', function(e){ state.plateBg=cleanPlateBg(e.target.value); applyPlate(); refresh(); plateView(); });
+  document.getElementById('plate-off').addEventListener('click', function(){ state.plate=''; state.plateBg=''; inp.value=''; applyPlate(); refresh(); inp.focus(); });
 })();
+/* 已經看得到前牌或後牌就不動鏡頭，不然轉到車尾 */
+function plateView(){
+  if(activeCar>=0 && !interiorView && mv.getCameraOrbit){ var d=(mv.getCameraOrbit().theta*180/Math.PI + (mv.turntableRotation||0)*180/Math.PI - (CARS[activeCar].viewOff||0)) % 180; d=Math.abs(d>90 ? d-180 : d<-90 ? d+180 : d); if(d<50 && !mv.hasAttribute('auto-rotate')) return; }
+  focusView('plate');
+}
 
 /* ---------- 自訂顏色（調色盤）---------- */
 document.getElementById('ext-color').addEventListener('input', e=>{ state.extHex=e.target.value; applyExterior(); refresh(); });
@@ -1624,7 +1649,8 @@ function buildShareLink(){
   if(state.stripe && stripeMats().length) p.set('stp', state.stripe);
   if(state.rim && rimAvail() && rimInfo(state.rim)) p.set('rim', state.rim);
   if(typeof optStr==='function' && optStr()) p.set('x', optStr());
-  if(state.plateMat>=0 && state.plate && !plateBlocked(state.plate)) p.set('plate', state.plate);
+  if(state.plateMat>=0 && plateText()) p.set('plate', plateText());
+  if(state.plateMat>=0 && state.plateBg!=='') p.set('pb', (''+state.plateBg).replace('#',''));
   p.set('scene', state.scene);
   if(rideMM && rideCar()) p.set('ride', rideMM);
   return location.origin+location.pathname+'?'+p.toString();
@@ -1719,7 +1745,7 @@ function enterFromLobby(i){
   if(sc && sc.car===i){
     // 回到上次的車 → 原封不動還原上次的顏色/選配/場景
     applyScene((+sc.scene)||0);
-    pendingCfg={ ext:sc.ext, int:sc.int, cal:sc.cal, wheel:sc.wheel, fin:sc.fin, tint:sc.tint, plate:sc.plate, smk:sc.smk, blk:sc.blk, mir:sc.mir, hdl:sc.hdl, roof:sc.roof, ylw:sc.ylw, stp:sc.stp, rim:sc.rim, x:sc.x };
+    pendingCfg={ ext:sc.ext, int:sc.int, cal:sc.cal, wheel:sc.wheel, fin:sc.fin, tint:sc.tint, plate:sc.plate, pb:sc.pb, smk:sc.smk, blk:sc.blk, mir:sc.mir, hdl:sc.hdl, roof:sc.roof, ylw:sc.ylw, stp:sc.stp, rim:sc.rim, x:sc.x };
     pendingRide = sc.ride || 0;
     if(i===activeCar && mv.loaded && rideCar()){ applyRide(pendingRide); pendingRide = null; }   // 同一台車不會再觸發 load
     if(i!==activeCar){ switchCar(i); } else if(mv.model){ onModelLoad(); }
@@ -1765,6 +1791,7 @@ function parseShareURL(){
   if(p.has('rim')) cfg.rim=p.get('rim');
   if(p.has('x')) cfg.x=p.get('x');   // 第二批改裝選項（opts.js），例：blade3.wtrim1
   if(p.has('plate')){ var _pl=cleanPlate(p.get('plate')); if(!plateBlocked(_pl)) cfg.plate=_pl; }
+  if(p.has('pb')) cfg.pb=cleanPlateBg(p.get('pb'));
   // opt（選配）2026-10-07 拿掉了：舊連結帶著也直接略過
   if(p.has('ride')) pendingRide=+p.get('ride')||0;
   if(Object.keys(cfg).length) pendingCfg=cfg;
@@ -1927,6 +1954,7 @@ function onModelLoad(){
     if(FINISHES[+c.fin]) state.finish=+c.fin;
     if(c.tint!=null && state.tintMats.length && TINTS[+c.tint]) state.tint=+c.tint;
     if(c.plate!=null){ var _cp=cleanPlate(c.plate); state.plate = plateBlocked(_cp) ? '' : _cp; }
+    if(c.pb!=null) state.plateBg = cleanPlateBg(c.pb);
     if(c.smk!=null) state.smoke = +c.smk ? 1 : 0;
     if(c.blk!=null) state.black = (+c.blk && blackMats().length) ? 1 : 0;
     if(c.mir!=null) state.mirror = (+c.mir && mirrorMats().length) ? 1 : 0;
@@ -2133,7 +2161,7 @@ function syncHomeExt(){
 function refresh(){
   document.querySelectorAll('.swatch').forEach(s=>{
     const box=s.dataset.box, i=+s.dataset.i;
-    const on=((box==='sw-ext'||box==='sw-ext-all')&&i===state.ext&&!state.extHex)||(box==='sw-int'&&i===state.int&&!state.intHex)||(box==='sw-caliper'&&i===state.caliperColor)||(box==='sw-wheel'&&i===state.wheelStyle);
+    const on=((box==='sw-ext'||box==='sw-ext-all')&&i===state.ext&&!state.extHex)||(box==='sw-int'&&i===state.int&&!state.intHex)||(box==='sw-caliper'&&i===state.caliperColor)||(box==='sw-wheel'&&i===state.wheelStyle)||(box==='sw-plate'&&plateOn()&&i===(state.plateBg===''?0:state.plateBg));
     s.classList.toggle('sel', on);
     s.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
@@ -2161,7 +2189,7 @@ function refresh(){
     (stripeMats().length ? row('賽車條紋', state.stripe ? (STRIPES[state.stripe].name+'色雙條') : '無') : '')+
     (activeCar>=0 ? row('頭燈光色', ['白光','黃光','冰川藍'][state.yellow]) : '')+
     (mirrorMats().length ? row('車外後視鏡', (!!(CARS[activeCar]||{}).mirrorBlack !== !!state.mirror) ? '亮黑' : '車身色') : '')+
-    (state.plateMat>=0 ? row('車牌', (state.plate && !plateBlocked(state.plate)) ? state.plate : '原廠') : '')+
+    (state.plateMat>=0 ? row('車牌', plateLabel()) : '')+
     (typeof optSummary==='function' ? optSummary().map(function(r){ return row(r[0], r[1]); }).join('') : '')+
     specs;
   /* dock 標籤帶目前選中的顏色名稱 */
@@ -2182,7 +2210,8 @@ function syncSections(){
         + (state.tint&&state.tintMats.length?1:0) + ((typeof rideMM!=='undefined'&&rideMM&&rideCar())?1:0);
   set('val-mods', n ? ('已選 '+n+' 項') : '原廠');
   var op=document.getElementById('opt-plate'); if(op) op.hidden = !vis('plate-block');
-  set('val-plate', (state.plate && !plateBlocked(state.plate)) ? state.plate : '原廠');
+  set('val-plate', plateLabel()); set('plate-bg-val', plateOn() ? plateStyle().name : '原廠');
+  var po=document.getElementById('plate-off'); if(po) po.hidden = !(state.plate || state.plateBg!=='');
 }
 document.querySelectorAll('.opt-h').forEach(function(h){
   h.addEventListener('click', function(){
@@ -2259,7 +2288,7 @@ function focusView(k){
 }
 /* 按住看原廠（2026-10-09，學 Porsche 的比較功能）：按下時把這台車套回剛換上時的樣子，放開還原；不存檔、不改分享連結 */
 var _cmpSaved = null;
-var CMP_KEYS = ['ext','extHex','int','intHex','caliperColor','wheelStyle','finish','tint','plate','smoke','black','mirror','handle','roof','yellow','stripe','rim','x'];
+var CMP_KEYS = ['ext','extHex','int','intHex','caliperColor','wheelStyle','finish','tint','plate','plateBg','smoke','black','mirror','handle','roof','yellow','stripe','rim','x'];
 function applyLook(){ applyExterior(); applyInterior(); applyCaliper(); applyWheel(); applyTint(); applyPlate(); applySmoke(); applyBlack(); applyMirror(); applyHandle(); applyRoof(); applyRim(); applyLights(); if(typeof applyOpts==='function') applyOpts(); }
 function compareOn(){
   if(_cmpSaved || activeCar<0) return;
@@ -2267,7 +2296,7 @@ function compareOn(){
   _cmpSaved = {}; CMP_KEYS.forEach(function(k){ _cmpSaved[k] = state[k]; }); _cmpSaved.ride = rideMM;
   state.ext = DEFAULT_EXT; state.extHex = c.realColor ? c.realColor.hex : null; state.int = c.intIdx || 0; state.intHex = null;
   state.caliperColor = c.calIdx!=null ? c.calIdx : 0; state.wheelStyle = c.wheelIdx!=null ? c.wheelIdx : 0; state.finish = 0; state.tint = 0;
-  state.plate = ''; state.smoke = 0; state.black = 0; state.mirror = 0; state.handle = 0; state.roof = 0; state.yellow = 0; state.stripe = 0; state.rim = ''; state.x = {};
+  state.plate = ''; state.plateBg = ''; state.smoke = 0; state.black = 0; state.mirror = 0; state.handle = 0; state.roof = 0; state.yellow = 0; state.stripe = 0; state.rim = ''; state.x = {};
   applyLook(); if(rideCar()) applyRide(0);
   document.body.classList.add('comparing');
 }
@@ -2407,7 +2436,7 @@ if (!customElements.get('model-viewer')) {
 <script src="site-data.js?v=1"></script>
 <script src="site.js?v=1"></script>
 <script src="tyres.js?v=1"></script>
-<script src="opts.js?v=20"></script>
+<script src="opts.js?v=23"></script>
 <script src="scene/garage-scene.js?v=1"></script>
 <script src="scene/gloss.js?v=2"></script>
 <script>if(SCENES[state.scene].room) garageScene(true);   // 分享連結、上次的設定直接開在車庫</script>
