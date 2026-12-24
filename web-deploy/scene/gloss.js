@@ -74,7 +74,7 @@
     if(probe.parent !== sc.target) sc.target.add(probe);
     U.gC.value = { x:Math.min(d.x, d.z) / k * .43, y:L / k * .47 };
     var re = activeCar >= 0 ? CARS[activeCar].interior : null, ints = state.intMats.map(function(i){ var m = matAt(i); return m ? m.name : ''; });
-    sc._model.traverse(function(o){ if(o.isMesh) [].concat(o.material).forEach(function(m){ var n = m.name || ''; if(/^iv_/.test(n) || ints.indexOf(n) >= 0 || (re && re instanceof RegExp && re.test(bareName(m)))) m.userData.gA = .5; if(m.transparent && /glass|windscreen|window|winsow|bootok/i.test(n)) m.userData.gG = 1;   // 坐在車裡時玻璃內側的反光壓掉，W202 三角窗的法線是皺的
+    sc._model.traverse(function(o){ if(o.isMesh) [].concat(o.material).forEach(function(m){ var n = m.name || ''; if(/^iv_(?!ex_)/.test(n) || ints.indexOf(n) >= 0 || (re && re instanceof RegExp && re.test(bareName(m)))) m.userData.gA = .5; if(m.transparent && /glass|windscreen|window|winsow|bootok/i.test(n)) m.userData.gG = 1;   // 坐在車裡時玻璃內側的反光壓掉，W202 三角窗的法線是皺的
         if(!m.userData.gN){ m.userData.gN = 1; m.needsUpdate = true; } }); });
     wheels(sc._model); scene(); pace();
   }

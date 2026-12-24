@@ -323,7 +323,7 @@ if(/[?&](car|ext|int|cal|wheel|scene|opt|fin)=/.test(location.search)){
   <p>九台車，自由配色、換輪圈、聽引擎聲，九台都能坐進車內。</p>
   <a class="hb" href="garage.html">進入 360° 配置器</a>
   <a class="src-link" href="cars/">九台車，挑三台放在一起比</a>
-  <a class="src-link" href="wheels.html">十九顆輪圈，一顆一顆轉著看</a>
+  <a class="src-link" href="wheels.html">三十三顆輪圈，一顆一顆轉著看</a>
   <a class="src-link" href="sources.html">九台車從哪來、我動了什麼</a>
   <a class="src-link" href="#" id="btn-restart">重看一次</a>
   <details class="credits"><summary>3D 模型作者與授權</summary><div id="credits"></div></details>
@@ -366,7 +366,7 @@ var CARS = [
     body:'Mazda_3MI_1218030001_089', paint:'#62686e', accent:'#c9cdd2',
     credit:{ t:'2020 Mazda 3 Hatchback by Ddiaz Design', u:'https://sketchfab.com/3d-models/2020-mazda-3-hatchback-a72de3f3c1604409a7e6fc6be9854c9d', l:'CC BY-NC-SA 4.0', lu:'https://creativecommons.org/licenses/by-nc-sa/4.0/' } },
   { file:'mustang.glb', short:'Mustang', name:'2024 Ford Mustang GT', pitch:0, env:'night',
-    body:/2024Coloured_Material|2024PaintA_Material/, paint:'#1666c0', accent:'#4d94e8',
+    body:/2024PaintA_Material/, paint:'#1666c0', accent:'#4d94e8',
     credit:{ t:'2024 Ford Mustang GT by Ddiaz Design', u:'https://sketchfab.com/3d-models/2024-ford-mustang-gt-16f0753d26a04a089223f2d9107a777f', l:'CC BY-NC-SA 4.0', lu:'https://creativecommons.org/licenses/by-nc-sa/4.0/' } },
   { file:'gt43.glb', id:'amg-gt63', short:'AMG GT', name:'Mercedes-AMG GT 63 S 4-Door Coupé', pitch:0, env:'studio',
     body:'gtishka_body', paint:'#2b2e33', accent:'#3ecf9e',
@@ -449,7 +449,7 @@ var dotsBox = document.getElementById('dots');
 CARS.forEach(function(c,i){
   var b=document.createElement('button');
   b.setAttribute('aria-label', c.name);
-  b.innerHTML='<img fetchpriority="low" src="thumb-'+c.file.replace('.glb','')+'.webp" alt=""><span class="lb">'+c.short+'</span>';
+  b.innerHTML='<img fetchpriority="low" src="thumb-'+c.file.replace('.glb','')+'.webp?v=2" alt=""><span class="lb">'+c.short+'</span>';
   b.onclick=function(){ goTo(i); };
   dotsBox.appendChild(b);
 });
@@ -470,7 +470,7 @@ var dots = dotsBox.children;
    前後一台只載 0、1 層（夠它順順地進場），輪到它才補 2、3 層。第 4 層（約 60 張：1280 那份 1.3–1.8 MB，2560 那份 2.6–3.5 MB）等使用者真的動手拖了才載，
    沒拖過的人不用多付這些流量。畫的時候挑離目標角度最近、已經載好的那張。 */
 var SLOT_N = 3, FR = 144, ARC = 24;            // ARC：進場掃過的格數（24 × 2.5° = 60°）
-var TT_VER = '145b';                           // 影格重渲染時改這個，讓瀏覽器重抓
+var TT_VER = '146';                           // 影格重渲染時改這個，讓瀏覽器重抓
 var viewerBox = document.getElementById('viewers');
 var slots = [];
 var _conn = navigator.connection || {};

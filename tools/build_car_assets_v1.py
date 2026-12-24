@@ -45,7 +45,7 @@ def box(key):     # 車在側面照、正面照裡的外框（不算地上的影
 def wave(key, n=120):   # 真的那段錄音的音量輪廓，畫在播放鍵旁邊
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{ROOT}/web-deploy/snd-{key}.mp3', '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], capture_output=True).stdout
     a = np.abs(np.frombuffer(r, '<i2').astype(float)); s = np.array([np.sqrt((c**2).mean()) for c in np.array_split(a, n)]); s = s/s.max(); return dict(sec=round(len(a)/8000, 1), w=[int(round(v*100)) for v in s])
-jobs = [(k, v, c) for k in want for v in ('side', 'front') for c in ['h']+[str(i) for i in range(14)]]
+jobs = [(k, v, c) for k in want for v in ('side', 'front') for c in ['h']+[str(i) for i in range(20)]]
 with ThreadPoolExecutor(12) as ex: miss = [m for m in ex.map(lambda j: cut(*j), jobs) if m] + [m for r in ex.map(photo, want) for m in r]
 J = ROOT+'/tools/car_assets.json'; d = json.load(open(J, encoding='utf8')) if os.path.exists(J) else {}
 for k in want: d.setdefault(k, {}).update(wave=wave(k), box=box(k))

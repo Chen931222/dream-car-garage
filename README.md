@@ -21,12 +21,13 @@
 
 其他檔案：
 
-- `web-deploy/*.glb`：Draco 壓縮後的模型，每台 0.6–3.8 MB
+- `web-deploy/*.glb`：Draco 壓縮後的模型，每台 0.7–3.9 MB
 - `web-deploy/tt/<車>/000..143.webp`：首頁的轉盤影格，每台 144 張、每 2.5° 一張，1280 寬，3.1–4.3 MB（分批下載，沒拖曳的話每台約載六成）。手機、小筆電、省流量模式用這份
 - `web-deploy/tt1920/`、`tt2560/`：同一批影格的大螢幕版，每台 4.6–6.3 MB、6.3–8.5 MB。首頁依「畫面上影格多寬 × 螢幕像素密度」挑一份。這兩份不進版本庫（每重渲一次就多一份），部署時照樣上傳
 - `web-deploy/scene/`：車庫場景。`garage.glb`（709 KB，手機用 `garage-m.glb`）是在 Blender 蓋好、光影先算成貼圖的 3D 房間；`garage-scene.js` 負責擺到車的位置、讓開擋住鏡頭的牆、畫地板倒影。選到「車庫」才下載。打包程式是 `tools/pack_garage_v1.mjs`。
-- `web-deploy/opts.js`、`web-deploy/opts/`：改裝選項（外觀套件、天窗、座椅、縫線、方向盤等，每台 43–44 項）。每台車的外觀件和車內件各一個小檔，共用座椅和材質各一個，全部 4.4 MB，選到才載入
-- `web-deploy/cars/`：車款頁。九個 HTML、`index.html`、`site-data.js`、`sitemap.xml` 和輪圈圖鑑、來源頁的頁尾都由 `tools/build_cars_v1.mjs` 從配置器與首頁的資料產生，改車名、規格、故事後重跑一次，不要直接改產生的檔；`node tools/build_cars_v1.mjs --check` 會檢查有沒有忘記重跑。`cars/img/` 是 Blender 渲染的照片，378 張、24 MB，看到哪載到哪。「近一點看」每張卡片的標題、說明和對應的配置寫在 `tools/car_highlights.json`
+- `web-deploy/opts.js`、`web-deploy/opts/`：改裝選項（外觀套件、天窗、座椅、縫線、方向盤等，每台 53 項）。每台車的外觀件和車內件各一個小檔，共用座椅和材質各一個，全部約 8 MB，選到才載入
+- `web-deploy/tyres.js`：輪胎花紋和胎壁，照每台車原本輪胎的剖面在瀏覽器裡產生；也負責把改裝輪圈的寬度收在輪胎裡、換圈時把原本的輪轂蓋掉
+- `web-deploy/cars/`：車款頁。九個 HTML、`index.html`、`site-data.js`、`sitemap.xml` 和輪圈圖鑑、來源頁的頁尾都由 `tools/build_cars_v1.mjs` 從配置器與首頁的資料產生，改車名、規格、故事後重跑一次，不要直接改產生的檔；`node tools/build_cars_v1.mjs --check` 會檢查有沒有忘記重跑。`cars/img/` 是 Blender 渲染的照片，486 張、33 MB，看到哪載到哪。「近一點看」每張卡片的標題、說明和對應的配置寫在 `tools/car_highlights.json`
 - `web-deploy/site.css`、`site.js`：全站共用的選單與頁尾
 - `web-deploy/snd-*.mp3`：引擎聲，4–8 秒
 - `web-deploy/env-*.hdr`：六張環境光。`env-dark`、`env-white`（暗棚、白棚的燈，1024×512，`tools/build_env_v1.py` 算的）、`env-garage2`（車庫裡的反射，`tools/pack_env_garage_v1.py` 打包）、`env-sunset`、`env-night`，以及 `env-studio`（坐進暗棚、白棚的車內時用，首頁和輪圈圖鑑也用），各約 0.4–0.6 MB

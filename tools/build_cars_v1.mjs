@@ -4,7 +4,7 @@
 // 改了 garage.html 或 index.html 的車款資料要重跑；--check 只比對、不寫檔，有過期的就列出來並回傳 1。
 import fs from 'fs'; import path from 'path'; import vm from 'vm'; import { fileURLToPath } from 'url';
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url))), WEB = path.join(ROOT, 'web-deploy'), CHECK = process.argv.includes('--check');
-const SITE = 'https://dream-car-garage.chenchen931222.workers.dev', V = '2';       // V：圖、樣式重做時加一，瀏覽器才會重抓
+const SITE = 'https://dream-car-garage.chenchen931222.workers.dev', V = '3';       // V：圖、樣式重做時加一，瀏覽器才會重抓
 const rd = f => fs.readFileSync(path.join(WEB, f), 'utf8').replace(/\r\n/g, '\n'), G = rd('garage.html'), H = rd('index.html'), J = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', f), 'utf8'));
 // 進配置器時開在同一間車庫（跟這頁的主照片接得上，2026-12-23）；Macan 照片裡是模型原本的紅內裝，配置器預設是黑的，一起帶過去
 const LOOK = c => (c.id === 'macan' ? '&amp;int=10' : '') + '&amp;scene=4';
@@ -20,7 +20,7 @@ const NOTE = {
 };
 const D = CARS.map((c, i) => { const key = c.file.replace(/\.glb$/, ''), sp = Object.fromEntries(SPECS[i]), par = s => (s.match(/（(.+?)）/) || [])[1] || '';
   const hp = sp['馬力'].match(/(\d+) PS/), z = sp['0–100 km/h'] && sp['0–100 km/h'].match(/([\d.]+) 秒/), en = sp['引擎'].match(/^([\d.]+)L (.+)$/);
-  return { i, key, id: c.id || key, maker: LOBBY[i][0], model: LOBBY[i][1], full: LOBBY[i][1].startsWith(LOBBY[i][0]) ? LOBBY[i][1] : LOBBY[i][0] + ' ' + LOBBY[i][1], code: c.code, name: c.name, mine: !!c.mine, paint: HC[i].paint, home: c.mine ? '原車綠' : '首頁那台的顏色', specs: SPECS[i], hp: +hp[1], hpNote: par(sp['馬力']), zero: z ? +z[1] : null, zeroNote: z ? par(sp['0–100 km/h']) : '', cc: en[1], cyl: en[2], drive: sp['驅動'], type: TYPE[key][0], body: TYPE[key][1], credit: c.credit, st: ST[i], snd: SND[key], wave: AS[key].wave, dim: AS[key].dim, box: AS[key].box, hl: Object.entries(HL[c.id || key]).map(([k, h]) => ({ k, ...h })), mod: MODS[c.id || key], inside: fs.existsSync(path.join(WEB, `cars/img/${key}-in.webp`)) }; });
+  return { i, key, id: c.id || key, maker: LOBBY[i][0], model: LOBBY[i][1], full: LOBBY[i][1].startsWith(LOBBY[i][0]) ? LOBBY[i][1] : LOBBY[i][0] + ' ' + LOBBY[i][1], code: c.code, name: c.name, mine: !!c.mine, paint: HC[i].paint, home: c.realColor ? c.realColor.name : '鈦銀', specs: SPECS[i], hp: +hp[1], hpNote: par(sp['馬力']), zero: z ? +z[1] : null, zeroNote: z ? par(sp['0–100 km/h']) : '', cc: en[1], cyl: en[2], drive: sp['驅動'], type: TYPE[key][0], body: TYPE[key][1], credit: c.credit, st: ST[i], snd: SND[key], wave: AS[key].wave, dim: AS[key].dim, box: AS[key].box, hl: Object.entries(HL[c.id || key]).map(([k, h]) => ({ k, ...h })), mod: MODS[c.id || key], inside: fs.existsSync(path.join(WEB, `cars/img/${key}-in.webp`)) }; });
 
 const I = { arrow: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>', up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>', play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8 5.5v13l10.5-6.5z"/><path class="s" d="M8 6h3v12H8zM13.5 6h3v12h-3z"/></svg>' };
 const MENU = '<button type="button" class="sm-btn" data-menu><i></i>選單</button>';
@@ -77,13 +77,13 @@ function dims(c) {
 const INSIDE_CARD = new Set(['seat', 'cons', 'drv']);
 function highlights(c, cfg) {
   return `<section class="hl"><div class="wrap hd2"><h2>近一點看</h2><div class="nav"><button type="button" id="hl-prev" aria-label="往前看" disabled>${I.arrow}</button><button type="button" id="hl-next" aria-label="往後看">${I.arrow}</button></div></div>
-  <ul id="hl">${c.hl.map(h => `<li><a href="../garage.html?car=${c.id}&amp;${h.q.replace(/&/g, '&amp;')}${INSIDE_CARD.has(h.k) ? '&amp;view=inside' : ''}" data-cfg><span class="ph"><img src="img/${c.key}-hl-${h.k}.webp?v=${V}" width="880" height="1100" alt="" loading="lazy"></span><h3>${h.t}</h3><p>${h.d}</p><span class="go">照這樣配${I.arrow}</span></a></li>`).join('')}</ul></section>`;
+  <ul id="hl">${c.hl.map(h => `<li><a href="../garage.html?car=${c.id}&amp;${h.q.replace(/&/g, '&amp;')}${INSIDE_CARD.has(h.k) ? '&amp;view=' + h.k : ''}" data-cfg><span class="ph"><img src="img/${c.key}-hl-${h.k}.webp?v=${V}" width="880" height="1100" alt="" loading="lazy"></span><h3>${h.t}</h3><p>${h.d}</p><span class="go">照這樣配${I.arrow}</span></a></li>`).join('')}</ul></section>`;
 }
 function carPage(c) {
   const cfg = `../garage.html?car=${c.id}`, E = EXT.map((e, n) => ({ ...e, k: n })), same = E.find(e => e.hex === c.paint), sw = same ? [same, ...E.filter(e => e !== same)] : [{ name: c.home, hex: c.paint, k: 'h' }, ...E], nums = [[c.hp, 'PS', '最大馬力' + (c.hpNote ? `，${c.hpNote}` : '')]];
   if (c.zero) nums.push([c.zero, '秒', '0–100 km/h' + (c.zeroNote ? `，${c.zeroNote}` : '')]); nums.push([c.cc, 'L', c.cyl]);
   const W = c.wave, bars = W.w.map((v, n) => { const h = Math.max(2, v * .92); return `<rect x="${n * 6}" y="${(50 - h / 2).toFixed(1)}" width="3" height="${h.toFixed(1)}"/>`; }).join('');
-  const d = `${c.st.hook.replace(/。$/, '')}。${c.hp} PS、${c.cc}L ${c.cyl}、${c.drive}。看它換成十四種車色的樣子，再帶進配置器改。`;
+  const d = `${c.st.hook.replace(/。$/, '')}。${c.hp} PS、${c.cc}L ${c.cyl}、${c.drive}。看它換成二十種車色的樣子，再帶進配置器改。`;
   return head(`${c.full} · 我的夢想車庫`, d, `cars/${c.id}`, `cars/img/${c.key}-og.jpg?v=${V}`, `<link rel="preload" as="image" href="img/${c.key}-side-h.webp?v=${V}" type="image/webp" fetchpriority="high">\n`) + `
 <body class="car" data-id="${c.id}" data-key="${c.key}" data-v="${V}">
 <a class="skip" href="#main">跳到內容</a>
@@ -111,9 +111,9 @@ function carPage(c) {
     <figure class="c">${im(`${c.key}-wheel`, 1200, 900, `${c.full} 前輪與葉子板`, ' loading="lazy"')}</figure><p class="d">${c.st.story2}</p>
   </section>
   <section class="mod wrap"><figure>${im(`${c.key}-mod`, 1600, 1000, `${c.full} 改裝示範：${c.mod.what}`, ' loading="lazy"')}</figure>
-    <div><h2>先改好一套給你</h2><ul>${c.mod.what.split('、').map(w => `<li>${w}</li>`).join('')}</ul><a class="btn light" href="${cfg}&amp;${c.mod.q.replace(/&/g, '&amp;')}&amp;scene=4" data-cfg>從這套開始改</a><p>配置器裡還有四十多項可以加，每一項都能改回原廠。</p></div>
+    <div><h2>先改好一套給你</h2><ul>${c.mod.what.split('、').map(w => `<li>${w}</li>`).join('')}</ul><a class="btn light" href="${cfg}&amp;${c.mod.q.replace(/&/g, '&amp;')}&amp;scene=4" data-cfg>從這套開始改</a><p>配置器裡還有五十多項可以加，每一項都能改回原廠。</p></div>
   </section>
-  <section class="rims wrap"><div class="hd2"><h2>換一組輪圈</h2><a class="lk" href="../wheels.html">十九顆都在輪圈圖鑑${I.arrow}</a></div>
+  <section class="rims wrap"><div class="hd2"><h2>換一組輪圈</h2><a class="lk" href="../wheels.html">三十三顆都在輪圈圖鑑${I.arrow}</a></div>
     <ul>${RIMS.map(r => `<li><a href="${cfg}&amp;ext=${ext(c.paint)}&amp;rim=${r.key}${LOOK(c)}" data-cfg><img src="../wheels/card-${r.key}.webp" width="720" height="540" alt="" loading="lazy"><span>${esc(r.name)}</span></a></li>`).join('')}</ul></section>
 </div>
 ${highlights(c, cfg)}

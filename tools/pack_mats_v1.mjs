@@ -15,6 +15,9 @@ const D = {
   quilt: { c: [.02, .02, .022], m: 0, r: .56, map: 'quilt_c.jpg', nm: 'quilt_n.jpg', ns: 1 }, suede: { c: [.02, .02, .022], m: 0, r: .97, map: 'suede_c.jpg', nm: 'suede_n.jpg', ns: .5 }, thread: { c: [.6, .6, .6], m: 0, r: .7 }, belt: { c: [.02, .02, .02], m: 0, r: .8, map: 'suede_c.jpg' },
   net: { c: [1, 1, 1], m: 0, r: .9, map: 'net_c.png', blend: 1, dbl: 1 }, glass: { c: [.008, .009, .011], m: 0, r: .04, coat: 1 }, privacy: { c: [.006, .007, .008], a: .93, m: 0, r: .05, blend: 1 }, light: { c: [.30, .006, .006], m: 0, r: .25, coat: 1 },
   decal: { c: [1, 1, 1], m: 0, r: .35, map: 'leather_c.jpg', blend: 1 }, glow: { c: [0, 0, 0], m: 0, r: 1, map: 'leather_c.jpg', em: 'leather_c.jpg', blend: 1 }, plain: { c: [.5, .5, .5], m: 0, r: .5 },
+  // 第二批（2026-12-23）：鍛造碳纖、可染色碳纖、開孔橡木、板岩、三種布
+  forged: { c: [1, 1, 1], m: .35, r: .40, coat: 1, map: 'forged_c.jpg', nm: 'forged_n.jpg', ns: .5 }, kevlar: { c: [1, 1, 1], m: .30, r: .40, coat: 1, map: 'kevlar_c.jpg', nm: 'carbon_n.jpg', ns: .55 }, oak: { c: [1, 1, 1], m: 0, r: .66, map: 'oak_c.jpg', nm: 'oak_n.jpg', ns: .8 },
+  slate: { c: [1, 1, 1], m: 0, r: .78, map: 'slate_c.jpg', nm: 'slate_n.jpg', ns: .8 }, pepita: { c: [1, 1, 1], m: 0, r: .92, map: 'pepita_c.jpg', nm: 'cloth_n.jpg', ns: .6 }, tartan: { c: [1, 1, 1], m: 0, r: .92, map: 'tartan_c.jpg', nm: 'cloth_n.jpg', ns: .6 }, pin: { c: [1, 1, 1], m: 0, r: .92, map: 'pin_c.jpg', nm: 'cloth_n.jpg', ns: .6 },
 };
 Object.entries(D).forEach(([n, d], i) => {
   const m = doc.createMaterial(n).setBaseColorFactor([...d.c, d.a ?? 1]).setMetallicFactor(d.m).setRoughnessFactor(d.r).setDoubleSided(!!d.dbl);

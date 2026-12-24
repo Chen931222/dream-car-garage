@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>輪圈圖鑑 · 我的夢想車庫</title>
-<meta name="description" content="十九顆輪圈的 3D 模型：十顆改裝輪圈、九顆原廠輪圈。每一顆都可以轉著看，再裝到九台車上。">
+<meta name="description" content="三十三顆輪圈的 3D 模型：二十四顆改裝輪圈、九顆原廠輪圈。每一顆都可以轉著看，再裝到九台車上。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="輪圈圖鑑 · 我的夢想車庫">
-<meta property="og:description" content="十九顆輪圈，每一顆都可以轉著看，再裝到九台車上。">
+<meta property="og:description" content="三十三顆輪圈，每一顆都可以轉著看，再裝到九台車上。">
 <meta property="og:image" content="https://dream-car-garage.chenchen931222.workers.dev/preview.jpg?v=2">
 <meta property="og:url" content="https://dream-car-garage.chenchen931222.workers.dev/wheels">
 <meta property="og:locale" content="zh_TW">
@@ -108,7 +108,7 @@
 
   <header>
     <h1>輪圈圖鑑</h1>
-    <p class="lede">十九顆輪圈。十顆是改裝圈，模型來自 Sketchfab 上公開授權的作者；九顆是車庫裡九台車自己的原廠圈。挑一顆轉著看，再裝到任何一台車上。</p>
+    <p class="lede">三十三顆輪圈。二十四顆是改裝圈，模型來自 Sketchfab 上公開授權的作者；九顆是車庫裡九台車自己的原廠圈。挑一顆轉著看，再裝到任何一台車上。</p>
   </header>
 
   <main>
@@ -118,7 +118,7 @@
           environment-image="env-studio.hdr" exposure="0.85" tone-mapping="neutral" shadow-intensity="0"
           camera-orbit="58deg 80deg 150%" field-of-view="26deg" disable-zoom disable-pan touch-action="pan-y"
           alt="輪圈的 3D 模型"></model-viewer>
-        <img class="poster" id="poster" src="wheels/card-bbs-lm.webp?v=1" alt="" width="720" height="540" decoding="async">
+        <img class="poster" id="poster" src="wheels/card-bbs-lm.webp?v=3" alt="" width="720" height="540" decoding="async">
         <p class="hint">拖曳旋轉</p>
       </div>
       <div class="info">
@@ -174,15 +174,29 @@
 var CC = 'https://creativecommons.org/licenses/by/4.0/';
 var WHEELS = [
   { key:'bbs-lm',        name:'BBS LM',               shape:'網狀輻條，外圈一整圈螺絲和寬唇邊。',    author:'Lexyc16',       uid:'93fbcf56ebab4be99f00b8b1246b6010', kb:95 },
-  { key:'te37xt',        name:'Volk TE37XT',          shape:'六輻，輻條粗、中心凹得深。',            author:'blakebella',    uid:'4aa3d29010d149b3bda33e4bedde5e2a', kb:74 },
   { key:'bbs-rs',        name:'BBS RS',               shape:'細密的網狀輻條，金色螺絲，鏡面深唇。',  author:'TinoD2',        uid:'4e50d45e5ff04d00927a50c150e088c1', kb:205 },
   { key:'bbs-chr',       name:'BBS CH-R',             shape:'Y 字分岔的輻條，一路伸到外緣。',        author:'mozzarellaARC', uid:'2acc32fc79684a2c8b7df9faaa5a5c35', kb:401 },
-  { key:'spoon-sw388',   name:'Spoon SW388',          shape:'五輻，輻條寬而平。',                    author:'TinoD2',        uid:'069b86d4b4a2492e92eb3349805479f9', kb:130 },
-  { key:'mugen-m7',      name:'Mugen M7',             shape:'七輻，外圈一排螺絲。',                  author:'TinoD2',        uid:'3efc6a0cb9cc44d9adf24e226991a261', kb:319 },
+  { key:'te37xt',        name:'Volk TE37XT',          shape:'六輻，輻條粗、中心凹得深。',            author:'blakebella',    uid:'4aa3d29010d149b3bda33e4bedde5e2a', kb:62, ev:0.55 },
+  { key:'rays-g025',       name:'RAYS G025',               shape:'五組 Y 字細輻條，古銅色，輻條邊緣挖空。', author:'ilvskf', uid:'8b14891bb44b43729d07f1e4e2744488', kb:234 },
+  { key:'rays-homura',     name:'RAYS Homura 2x7',         shape:'七組雙輻，一路伸到外緣。', author:'ilvskf', uid:'f2da4e9b0d04418aa1b53022d692ea6b', kb:238 },
+  { key:'gram-57cr',       name:'Gram Lights 57CR',        shape:'五輻，深色鍍膜，輻條上一張黃色貼紙。', author:'ilvskf', uid:'47063c38bdaa46ebaf2d2af2079c7118', kb:219 },
+  { key:'work-s1',         name:'Work Meister S1',         shape:'五輻三片式，青銅色，外圈一整圈黑螺絲。', author:'alexanderlyreo', uid:'7205c04f3cb24a7dbdaf6a304fb31f21', kb:305 },
+  { key:'work-vsxx',       name:'Work VS-XX',              shape:'Y 字分岔的輻條，金色面、鏡面唇邊。', author:'jonver87', uid:'6a1c8ab8df444530a2a0ac93487cf3bd', kb:167 },
   { key:'work-crkai',    name:'Work Emotion CR-Kai',  shape:'五組雙輻，輻條細。',                    author:'gordeykomark',  uid:'3025fa1677784df99abcf1cd2a30c5fa', kb:23 },
+  { key:'enkei-nt03',      name:'Enkei NT03+M',            shape:'十二根細輻條直直伸到外緣，中心凹下去。', author:'flathat3d', uid:'6d31c56557b945a5abd4015884461dc4', kb:91 },
+  { key:'ssr-longchamp',   name:'SSR Longchamp XR4',       shape:'六角星形輻條，四顆螺帽，鏡面深唇。', author:'dermaks', uid:'6b3cc8dc828b4e319d625ef3318a26ff', kb:72 },
+  { key:'ssr-starshark',   name:'SSR Star Shark',          shape:'金色八角星，中間黑色中心蓋，鏡面深唇。', author:'dermaks', uid:'58970916a3be46a48d61de853149a22a', kb:75 },
+  { key:'vossen-vfs2',     name:'Vossen VFS2',             shape:'十五根細直輻，面是亮銀、側邊是黑。', author:'jonver87', uid:'671ea5f9079e4826a484e797f0b267b6', kb:185 },
+  { key:'vossen-lc108t',   name:'Vossen LC108T',           shape:'七個斜切開口，轉起來像風扇，紅色。', author:'jonver87', uid:'124076f7e61f43109c78f329bbb4ee8b', kb:160 },
+  { key:'oz-rally',        name:'OZ Rally Racing',         shape:'白色盤面，外圈一圈粗短輻條。', author:'Kappa_3D', uid:'d221358469464d60939c16d0fe0d0b2e', kb:141, ev:0.62 },
+  { key:'mugen-m7',      name:'Mugen M7',             shape:'七輻，外圈一排螺絲。',                  author:'TinoD2',        uid:'3efc6a0cb9cc44d9adf24e226991a261', kb:319 },
+  { key:'spoon-sw388',   name:'Spoon SW388',          shape:'五輻，輻條寬而平。',                    author:'TinoD2',        uid:'069b86d4b4a2492e92eb3349805479f9', kb:119 },
+  { key:'amg-mono2',       name:'AMG Monoblock Aero 2',    shape:'整面盤式，外圈五個梯形開孔。', author:'Jupiter', uid:'cfdf7e25c5a94f36a213ab524abcb1e7', kb:90 },
+  { key:'amg-aero3',       name:'AMG Aero 3',                 shape:'三片式的盤面，五個開孔，外圈一整圈螺絲和鏡面唇邊。', author:'dseoaudl', uid:'eb85cdee43cd4f6285570291a2d374d0', kb:143 },
   { key:'jag-pepperpot', name:'Jaguar Pepperpot',     shape:'整面圓孔的盤式輪圈。',                  author:'ministephen',   uid:'0a635c9dcb554145b9bc1e899afbb436', kb:127 },
   { key:'gkn-kent',      name:'Jaguar GKN Kent',      shape:'五輻，外圈一排長方形開孔。',            author:'ministephen',   uid:'24ec443d833c48caaca60d38642c3bfb', kb:141 },
-  { key:'ar39',          name:'American Racing AR39', shape:'三個開孔的盤式輪圈。',                  author:'jettacar',      uid:'b5ec1df1a4c343ecb71946484c9981d6', kb:269 },
+  { key:'ar39',          name:'American Racing AR39', shape:'三個開孔的盤式輪圈。',                  author:'jettacar',      uid:'b5ec1df1a4c343ecb71946484c9981d6', kb:280 },
+  { key:'wire',            name:'鋼絲輪圈',                    shape:'交叉的鋼絲輻條，中間一顆六角中心鎖。', author:'rotating3d.com', uid:'bda093957f8e47a7b27270de6c3e0d14', kb:92 },
   { key:'oem-w202',    name:'W202 原廠',     car:'w202',     kb:47 },
   { key:'oem-mx5',     name:'MX-5 原廠',     car:'mx5',      kb:33 },
   { key:'oem-macan',   name:'Macan 原廠',    car:'macan',    kb:29 },
@@ -204,7 +218,7 @@ function link(href, text){ var a=document.createElement('a'); a.href=href; a.tex
 WHEELS.forEach(function(w){
   var li = document.createElement('li'); li.dataset.kind = isOem(w) ? 'oem' : 'mod';
   var b = document.createElement('button'); b.type='button'; b.className='plate'; b.dataset.key = w.key;
-  b.innerHTML = '<span class="ph"><img src="wheels/card-' + w.key + '.webp?v=1" alt="" width="720" height="540" loading="lazy" decoding="async"></span><span class="nm"></span><span class="by"></span>';
+  b.innerHTML = '<span class="ph"><img src="wheels/card-' + w.key + '.webp?v=3" alt="" width="720" height="540" loading="lazy" decoding="async"></span><span class="nm"></span><span class="by"></span>';
   b.querySelector('.nm').textContent = w.name;
   b.querySelector('.by').textContent = isOem(w) ? '原廠' : '改裝';
   b.addEventListener('click', function(){ show(w.key, true); });
@@ -235,11 +249,12 @@ function show(key, fromClick){
     li.appendChild(a); ul.appendChild(li);
   });
   Array.prototype.forEach.call(grid.querySelectorAll('.plate'), function(b){ if(b.dataset.key===w.key) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
-  $('poster').src = 'wheels/card-' + w.key + '.webp?v=1';
+  $('poster').src = 'wheels/card-' + w.key + '.webp?v=3';
   viewer.classList.add('loading');
   document.querySelector('.hint').textContent = '拖曳旋轉';
   mv.setAttribute('alt', w.name + ' 的 3D 模型');
-  mv.setAttribute('src', 'wheels/' + w.key + '.glb?v=1');
+  mv.setAttribute('exposure', w.ev || 0.85);   // 白色輪圈光調暗，不然輻條全糊成一片白
+  mv.setAttribute('src', 'wheels/' + w.key + '.glb?v=3');
   document.title = w.name + ' · 輪圈圖鑑 · 我的夢想車庫';
   if(fromClick){
     if(location.hash.slice(1) !== w.key) history.replaceState(null, '', '#' + w.key);

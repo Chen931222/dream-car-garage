@@ -22,6 +22,6 @@ for (const p of node.getMesh().listPrimitives()) { const pos = p.getAttribute('P
 const depth = new Array(20).fill(0);   // depth[i]：半徑在 i×5%～(i+1)×5% R 之間最深的點（公尺）
 for (const q of pts) { const b = Math.min(19, Math.floor(Math.hypot(q[1], q[2]) / R * 20)); depth[b] = Math.max(depth[b], -q[0]); }
 const proud = Math.max(...pts.map(q => q[0]));   // 超出外緣平面多少（中心蓋、螺帽）
-await doc.transform(dedup(), prune(), textureCompress({ encoder: sharp, resize: [512, 512] }), draco({ quantizePosition: 14, quantizeNormal: 10, quantizeTexcoord: 12 }));
+await doc.transform(dedup(), prune(), textureCompress({ encoder: sharp, resize: process.argv.includes('--tex1k') ? [1024, 1024] : [512, 512], ...(process.argv.includes('--jpeg') ? { targetFormat: 'jpeg', quality: 86 } : {}) }), draco({ quantizePosition: 14, quantizeNormal: 10, quantizeTexcoord: 12 }));
 await io.write(OUT, doc);
 console.log(JSON.stringify({ key: KEY, name: NAME, R: +R.toFixed(4), d: depth.map(x => +x.toFixed(3)), _width: +width.toFixed(4), _proud: +proud.toFixed(4), _tris: tris, _bytes: fs.statSync(OUT).size, _mats: root.listMaterials().map(m => m.getName()) }));

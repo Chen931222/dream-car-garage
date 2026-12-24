@@ -55,13 +55,13 @@
   "cons": {
    "t": "灰杏配胡桃木",
    "d": "儀表板、門板、中控台側板都包灰杏真皮，飾板是胡桃木。",
-   "q": "ext=%230aa1c8&x=st1.deco5.dash3.cons3&scene=1",
+   "q": "ext=%230aa1c8&int=0&x=st1.deco5.dash3.cons3&scene=1",
    "v": "cons"
   },
   "seat": {
    "t": "石英白菱格",
    "d": "跑車座椅，石英白菱格椅面，蠟灰縫線。",
-   "q": "ext=%230aa1c8&x=seat2.center9.pat1.st2&scene=1",
+   "q": "ext=%230aa1c8&int=0&x=seat2.center9.pat1.st2&scene=1",
    "v": "seat"
   },
   "drv": {
