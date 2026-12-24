@@ -382,7 +382,7 @@ var STORIES = [
   { kick:'1993 Mercedes-Benz C220 · 我的車', title:'真的那一台',
     hook:'其他八台是夢，這一台要自己洗。',
     story:'第一代 C-Class，1993 年出廠，車齡三十多年。',
-    story2:'畫面上的不是我的車本人，是網路上 CC BY 授權的模型。座椅沿用那個模型，儀表台、中控和門板是我照實車照片重新建模的。' },
+    story2:'畫面上的不是我的車本人，是從網路下載、標成 CC BY 的模型。座椅沿用那個模型，儀表台、中控和門板是我照實車照片重新建模的。' },
   { kick:'2015 Mazda MX-5 · ND', title:'一噸重的敞篷',
     hook:'1989 年到現在，配方沒換過：輕、後驅、兩個座位。',
     story:'金氏世界紀錄裡賣最多的雙座跑車。第四代 ND 比上一代輕了大約 100 公斤，車重回到一噸上下。',
@@ -398,7 +398,7 @@ var STORIES = [
   { kick:'2021 Infiniti Q50 Red Sport 400', title:'看不出來的 400 hp',
     hook:'外觀跟一般 Q50 幾乎一樣，差別在引擎蓋底下。',
     story:'3.0 升雙渦輪 V6。一般版 Q50 3.0t 是 300 hp，同一顆引擎調到 400 hp。',
-    story2:'模型作者在標題寫了「不完全準確」。網站原本用的那份被簡化過，車身凹凸不平，我換回 58 萬面的原檔。' },
+    story2:'上傳者在標題寫了「不完全準確」。網站原本用的那份被簡化過，車身凹凸不平，我換回 58 萬面的原檔。' },
   { kick:'2020 Mazda 3 · 第四代', title:'沒有腰線的掀背',
     hook:'車側沒有一條折線，造型全靠曲面的反光。',
     story:'馬自達叫這套設計「魂動」。這台是美規 2.5 升直四，186 hp。',
@@ -442,7 +442,7 @@ if(location.protocol==='file:'){ loader.classList.add('done'); fallback.style.di
 document.getElementById('credits').innerHTML =
   '3D 模型來源（皆經修改：重新上色、壓縮、遮蔽車牌）：' + CARS.map(function(c){
     return '<a href="'+c.credit.u+'" target="_blank" rel="noopener">'+c.credit.t+'</a>（<a href="'+c.credit.lu+'" target="_blank" rel="noopener">'+c.credit.l+'</a>）';
-  }).join(' · ') + '。標示 CC BY-NC-SA 的模型，修改後的版本同樣以 CC BY-NC-SA 4.0 提供，僅限非商業使用。<a href="sources.html">完整來源與修改紀錄</a>';
+  }).join(' · ') + '。標示 CC BY-NC-SA 的模型，修改後的版本同樣以 CC BY-NC-SA 4.0 提供，僅限非商業使用。有幾台的原始來源有疑慮，寫在<a href="sources.html">來源與修改紀錄</a>';
 
 /* ---------- 右側縮圖導覽（手機縮成圓點） ---------- */
 var dotsBox = document.getElementById('dots');

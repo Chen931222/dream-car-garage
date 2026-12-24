@@ -79,14 +79,14 @@ npx wrangler deploy
 
 ## 素材來源與授權
 
-**這個倉庫沒有統一的授權。** 模型、聲音、貼圖各自屬於原作者，授權如下；有三台車只能非商業使用。
+**這個倉庫沒有統一的授權。** 模型、聲音、貼圖各自屬於原作者，授權如下；有四台車只能非商業使用。
 我寫的程式碼與頁面可以自由參考。
 
-### 3D 模型（Sketchfab，授權於 2026 年 9 月查核）
+### 3D 模型（Sketchfab，授權於 2026 年 9 月查核，12 月再逐台核對上傳頁面）
 
 倉庫裡的 `.glb` 都是原模型的改作：重新上色、Draco 壓縮、遮蔽車牌；W202、MX-5、AMG GT 另外重做了內裝材質；X5、W202、MX-5 的儀表台、方向盤、中控、門板是照實車照片重新建模的，CX-5 的車內先換成 Mazda 3 的（`tools/xplant_v1.mjs`），再重做儀表台和方向盤（四台都用 `tools/cab_bake_v1.mjs` 裝進車裡；尺寸看照片估的，不是原廠圖面）；九台都把內裝切成可以分別換材質的區域。`opts/seats-int.glb` 裡的三張座椅來自 Q50、AMG GT（CC BY 4.0）和 Mustang（CC BY-NC-SA 4.0，只能非商業使用）。
 
-| 車 | 模型 | 作者 | 授權 |
+| 車 | 模型 | 上傳者 | 標示的授權 |
 |---|---|---|---|
 | Mercedes-Benz W202 C220 | [Mercedes-Benz C-Class (W202) sedan](https://sketchfab.com/3d-models/mercedes-benz-c-class-w202-sedan-c0630f02413745ff80a83ceecdd3a79e) | Nieve5677 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Mazda MX-5（ND） | [Mazda MX-5 (ND) 2014](https://sketchfab.com/3d-models/mazda-mx-5-nd-2014-3ea94405f9c04abfa7bc32865831b3cc) | Nieve5677 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -98,7 +98,15 @@ npx wrangler deploy
 | Mercedes-AMG GT 63 S 4-Door | [Mercedes-Benz AMG GT 4-Door Coupe (X290)](https://sketchfab.com/3d-models/mercedes-benz-amg-gt-4-door-coupe-x290-fe00234b5af84539ade55c31ca6639e3) | ZapupaNekra | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Mazda CX-5 | [Mazda CX-5 2020](https://sketchfab.com/3d-models/mazda-cx-5-2020-ea176c6ebe814be3b06641bf038f8642) | ItsDiyor（車身）；座椅、門板、鞍座取自上面 Ddiaz Design 的 Mazda 3 | 車身原檔 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，合併後 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 
-AMG GT 的原檔裡有 41 個零件名稱來自賽車遊戲 BeamNG 的 ETK 800，上傳者未必有權授權這些零件；目前保留，疑慮寫在[來源頁](https://dream-car-garage.chenchen931222.workers.dev/sources)。
+**標了公開授權，不代表上傳的人就是原作者。** 查到的疑慮如下，車子目前保留：
+
+- W202、MX-5：上傳者的帳號簡介寫著「I did not make any of these models」，原作者未知。
+- X5、Mazda 3、Mustang：上傳頁面寫明根據遊戲裡的模型（Need For Speed Edge/Online、Racing Master、CSR2）。CX-5 的座椅、門板取自這台 Mazda 3。
+- Q50：上傳者把來源記在另一個人的 3D Warehouse 帳號，原本的授權未知。
+- AMG GT：原檔裡有 41 個零件名稱來自賽車遊戲 BeamNG 的 ETK 800，上傳者未必有權授權這些零件。
+- CX-5 車身、Macan：上傳頁面沒寫怎麼做的，沒查到疑點，也沒辦法證實沒問題。
+
+要拿這些車模去用，請先自己查清楚來源。
 
 標 CC BY 的模型，修改版沿用 CC BY 4.0。標 CC BY-NC-SA 的四台（X5、Mazda 3、Mustang，和車內用了 Mazda 3 的 CX-5），修改版同樣以 CC BY-NC-SA 4.0 提供，只能非商業使用。
 
