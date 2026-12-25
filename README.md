@@ -17,7 +17,7 @@
 | 配置器 | `web-deploy/garage.html` | 即時 3D（`<model-viewer>`）：換色、輪圈、卡鉗、場景、引擎聲、車內視角、分享連結 |
 | 輪圈圖鑑 | `web-deploy/wheels.html` | 可以換的輪圈，每顆都能裝在九台車上看 |
 | 導覽 | `web-deploy/intro.html` | 每個功能為什麼這樣做 |
-| 來源 | `web-deploy/sources.html` | 每台車的模型作者、授權，以及我做了哪些修改；Mazda 3 是自己重建的 |
+| 來源 | `web-deploy/sources.html` | 每台車的模型作者、授權，以及我做了哪些修改；Mazda 3、CX-5 是自己重建的 |
 
 其他檔案：
 
@@ -25,7 +25,7 @@
 - `web-deploy/tt/<車>/000..143.webp`：首頁的轉盤影格，每台 144 張、每 2.5° 一張，1280 寬，3.1–4.3 MB（分批下載，沒拖曳的話每台約載六成）。手機、小筆電、省流量模式用這份
 - `web-deploy/tt1920/`、`tt2560/`：同一批影格的大螢幕版，每台 4.6–6.3 MB、6.3–8.5 MB。首頁依「畫面上影格多寬 × 螢幕像素密度」挑一份。這兩份不進版本庫（每重渲一次就多一份），部署時照樣上傳
 - `web-deploy/scene/`：車庫場景。`garage.glb`（709 KB，手機用 `garage-m.glb`）是在 Blender 蓋好、光影先算成貼圖的 3D 房間；`garage-scene.js` 負責擺到車的位置、讓開擋住鏡頭的牆、畫地板倒影。選到「車庫」才下載。打包程式是 `tools/pack_garage_v1.mjs`。
-- `web-deploy/opts.js`、`web-deploy/opts/`：改裝選項（外觀套件、天窗、座椅、縫線、方向盤等，每台 53 項）。每台車的外觀件和車內件各一個小檔，共用座椅和材質各一個，Mazda 3 有自己的座椅檔，全部約 8 MB，選到才載入
+- `web-deploy/opts.js`、`web-deploy/opts/`：改裝選項（外觀套件、天窗、座椅、縫線、方向盤等，每台 53 項）。每台車的外觀件和車內件各一個小檔，共用座椅和材質各一個，Mazda 3、CX-5 各有自己的座椅檔，全部約 8 MB，選到才載入
 - `web-deploy/tyres.js`：輪胎花紋和胎壁，照每台車原本輪胎的剖面在瀏覽器裡產生；也負責把改裝輪圈的寬度收在輪胎裡、換圈時把原本的輪轂蓋掉
 - `web-deploy/cars/`：車款頁。九個 HTML、`index.html`、`site-data.js`、`sitemap.xml` 和輪圈圖鑑、來源頁的頁尾都由 `tools/build_cars_v1.mjs` 從配置器與首頁的資料產生，改車名、規格、故事後重跑一次，不要直接改產生的檔；`node tools/build_cars_v1.mjs --check` 會檢查有沒有忘記重跑。`cars/img/` 是 Blender 渲染的照片，486 張、33 MB，看到哪載到哪。「近一點看」每張卡片的標題、說明和對應的配置寫在 `tools/car_highlights.json`
 - `web-deploy/site.css`、`site.js`：全站共用的選單與頁尾
@@ -69,7 +69,7 @@
 - **車款頁的顏色是渲染好的照片，不是即時 3D。** 每個顏色各渲染一張正側面、一張正面（每台 14 或 15 色），換色只是換圖，手機也順。選到的顏色會跟著「開始配置」帶進配置器。
 - **換頁動畫只在車款頁之間用。** `@view-transition` 要兩頁都開才有效，去配置器那種沒開的頁面，瀏覽器會中途取消並丟出錯誤，所以離開車款頁時先主動跳過（`site.js` 的 `pageswap`）。
 - **長寬高的線要對得上照片裡的車。** 正側面和正面兩張照片用同一個比例排，線的位置用照片裡車身的實際邊界算（`tools/build_car_assets_v1.py` 會把邊界寫進 `car_assets.json`）。數字是從 3D 模型量的，頁面上有寫不是原廠數據。
-- **掃描模型的輪子要拆開才能換輪圈。** CX-5 的輪圈蓋、螺絲、碟盤跟輪胎是同一塊網格，換上別的輪圈會被原廠的蓋子擋住。`tools/hub_split_v1.mjs` 把它們切成兩個零件：一個跟著原廠輪圈收掉，一個當碟盤用。`tools/front_fix_v1.mjs` 是同樣的做法，處理 Macan 車頭那顆純白的鏡片。
+- **掃描模型的輪子要拆開才能換輪圈。** CX-5 的輪圈蓋、螺絲、碟盤跟輪胎是同一塊網格，換上別的輪圈會被原廠的蓋子擋住。`tools/hub_split_v1.mjs` 把它們切成兩個零件：一個跟著原廠輪圈收掉，一個當碟盤用。`tools/front_fix_v1.mjs` 是同樣的做法，處理 Macan 車頭那顆純白的鏡片。（這是舊的 CX-5；2026 年 12 月自己重建的那台，輪圈、碟盤、輪胎一開始就分開做。）
 
 ## 部署
 
@@ -79,12 +79,12 @@ npx wrangler deploy
 
 ## 素材來源與授權
 
-**這個倉庫沒有統一的授權。** 模型、聲音、貼圖各自屬於原作者，授權如下；有三台車只能非商業使用。
+**這個倉庫沒有統一的授權。** 模型、聲音、貼圖各自屬於原作者，授權如下；有兩台車只能非商業使用。
 我寫的程式碼與頁面可以自由參考。
 
 ### 3D 模型（Sketchfab，授權於 2026 年 9 月查核，12 月再逐台核對上傳頁面）
 
-除了 Mazda 3，倉庫裡的車都是原模型的改作：重新上色、Draco 壓縮、遮蔽車牌；W202、MX-5、AMG GT 另外重做了內裝材質；X5、W202、MX-5 的儀表台、方向盤、中控、門板是照實車照片重新建模的，CX-5 的車內先換成一台下載的 Mazda 3 的（`tools/xplant_v1.mjs`），再重做儀表台和方向盤（四台都用 `tools/cab_bake_v1.mjs` 裝進車裡；尺寸看照片估的，不是原廠圖面）；九台都把內裝切成可以分別換材質的區域。`opts/seats-int.glb` 裡的三張座椅來自 Q50、AMG GT（CC BY 4.0）和 Mustang（CC BY-NC-SA 4.0，只能非商業使用）。
+除了 Mazda 3 和 CX-5，倉庫裡的車都是原模型的改作：重新上色、Draco 壓縮、遮蔽車牌；W202、MX-5、AMG GT 另外重做了內裝材質；X5、W202、MX-5 的儀表台、方向盤、中控、門板是照實車照片重新建模的（三台都用 `tools/cab_bake_v1.mjs` 裝進車裡；尺寸看照片估的，不是原廠圖面）；九台都把內裝切成可以分別換材質的區域。`opts/seats-int.glb` 裡的三張座椅來自 Q50、AMG GT（CC BY 4.0）和 Mustang（CC BY-NC-SA 4.0，只能非商業使用）。
 
 | 車 | 模型 | 上傳者 | 標示的授權 |
 |---|---|---|---|
@@ -96,9 +96,9 @@ npx wrangler deploy
 | Mazda 3 掀背 | 2026 年 12 月自己重建：車身、車內、輪圈、改裝件和三款座椅都用程式產生，形狀照實車照片量，沒有用下載的車身模型 | — | — |
 | Ford Mustang GT | [2024 Ford Mustang GT](https://sketchfab.com/3d-models/2024-ford-mustang-gt-16f0753d26a04a089223f2d9107a777f) | Ddiaz Design | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Mercedes-AMG GT 63 S 4-Door | [Mercedes-Benz AMG GT 4-Door Coupe (X290)](https://sketchfab.com/3d-models/mercedes-benz-amg-gt-4-door-coupe-x290-fe00234b5af84539ade55c31ca6639e3) | ZapupaNekra | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Mazda CX-5 | [Mazda CX-5 2020](https://sketchfab.com/3d-models/mazda-cx-5-2020-ea176c6ebe814be3b06641bf038f8642) | ItsDiyor（車身）；座椅、門板、鞍座取自 Ddiaz Design 的 [2020 Mazda 3 Hatchback](https://sketchfab.com/3d-models/2020-mazda-3-hatchback-a72de3f3c1604409a7e6fc6be9854c9d)（不是上面自己重建的那台） | 車身原檔 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，合併後 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Mazda CX-5 | 2026 年 12 月自己重建：車身、車內、輪圈、改裝件和三款座椅都用程式產生，形狀照實車照片量，沒有用下載的車身模型 | — | — |
 
-標 CC BY 的模型，修改版沿用 CC BY 4.0。標 CC BY-NC-SA 的三台（X5、Mustang，和車內用了下載的 Mazda 3 模型的 CX-5），修改版同樣以 CC BY-NC-SA 4.0 提供，只能非商業使用。
+標 CC BY 的模型，修改版沿用 CC BY 4.0。標 CC BY-NC-SA 的兩台（X5、Mustang），修改版同樣以 CC BY-NC-SA 4.0 提供，只能非商業使用。
 
 ### 其他素材
 

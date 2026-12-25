@@ -372,8 +372,8 @@ var CARS = [
     body:'gtishka_body', paint:'#2b2e33', accent:'#3ecf9e',
     credit:{ t:'Mercedes-Benz AMG GT 4-Door Coupe (X290) by ZapupaNekra', u:'https://sketchfab.com/3d-models/mercedes-benz-amg-gt-4-door-coupe-x290-fe00234b5af84539ade55c31ca6639e3', l:'CC BY 4.0', lu:'https://creativecommons.org/licenses/by/4.0/' } },
   { file:'cx5.glb', short:'CX-5', name:'2020 Mazda CX-5', pitch:0, env:'studio',
-    body:'Paint_Color', paint:'#2f4d6b', accent:'#e09a4a',
-    credit:{ t:'Mazda CX-5 2020 by ItsDiyor（座椅、門板取自 Ddiaz Design 的 Mazda 3）', u:'https://sketchfab.com/3d-models/mazda-cx-5-2020-ea176c6ebe814be3b06641bf038f8642', l:'CC BY-NC-SA 4.0', lu:'https://creativecommons.org/licenses/by-nc-sa/4.0/' } }
+    body:'body_paint', paint:'#2f4d6b', accent:'#e09a4a',
+    credit:{ t:'自己重建，形狀照實車照片量', u:'sources.html' } }
 ];
 var STORIES = [
   /* kick：完整車名；title：標題；hook：封面那一句；story／story2：故事卡兩段（第二段講這個 3D 模型本身）
@@ -414,7 +414,7 @@ var STORIES = [
   { kick:'2020 Mazda CX-5', title:'本來不是它',
     hook:'原本要放的是 CX-60。',
     story:'Sketchfab 上找得到的 CX-60 全是 AI 生成，整台只有一個材質，換不了顏色。最後換成這台 CX-5：2.5 升自然進氣，i-Activ 四驅。',
-    story2:'它是掃描出來的模型，前車牌上印著作者的名字。首頁和配置器都把那塊蓋掉了。' }
+    story2:'一開始放的是別人掃描的車。2026 年 12 月我照十二張實車照片，把車身和車內整台重做。' }
 ];
 var SPECS = [
   [['年份','1993'],['引擎','2.2L 直四'],['馬力','150 PS'],['0–100','10.5 秒'],['驅動','後驅']],
@@ -450,7 +450,7 @@ var dotsBox = document.getElementById('dots');
 CARS.forEach(function(c,i){
   var b=document.createElement('button');
   b.setAttribute('aria-label', c.name);
-  b.innerHTML='<img fetchpriority="low" src="thumb-'+c.file.replace('.glb','')+'.webp?v=3" alt=""><span class="lb">'+c.short+'</span>';
+  b.innerHTML='<img fetchpriority="low" src="thumb-'+c.file.replace('.glb','')+'.webp?v=4" alt=""><span class="lb">'+c.short+'</span>';
   b.onclick=function(){ goTo(i); };
   dotsBox.appendChild(b);
 });
@@ -471,7 +471,7 @@ var dots = dotsBox.children;
    前後一台只載 0、1 層（夠它順順地進場），輪到它才補 2、3 層。第 4 層（約 60 張：1280 那份 1.3–1.8 MB，2560 那份 2.6–3.5 MB）等使用者真的動手拖了才載，
    沒拖過的人不用多付這些流量。畫的時候挑離目標角度最近、已經載好的那張。 */
 var SLOT_N = 3, FR = 144, ARC = 24;            // ARC：進場掃過的格數（24 × 2.5° = 60°）
-var TT_VER = '147';                           // 影格重渲染時改這個，讓瀏覽器重抓
+var TT_VER = '148';                           // 影格重渲染時改這個，讓瀏覽器重抓
 var viewerBox = document.getElementById('viewers');
 var slots = [];
 var _conn = navigator.connection || {};

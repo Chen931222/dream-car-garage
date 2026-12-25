@@ -7,7 +7,7 @@ OUT = os.environ.get('OUT', 'G:/Projects/dream-garage-studio/carpage/out'); CAP 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); DST = ROOT+'/web-deploy/cars/img'; os.makedirs(DST, exist_ok=True)
 KEYS = 'w202 mx5 macan x5 q50 mazda3 mustang gt43 cx5'.split(); want = sys.argv[1].split(',') if len(sys.argv) > 1 else KEYS
 HL = json.load(open(ROOT+'/tools/car_highlights.json', encoding='utf8'))
-ID = {'gt43': 'amg-gt63'}; INSIDE = {'macan', 'q50', 'mazda3', 'mustang', 'gt43'}      # 這五台的內裝模型夠細，放得了大圖
+ID = {'gt43': 'amg-gt63'}; INSIDE = {'macan', 'q50', 'mazda3', 'mustang', 'gt43', 'cx5'}      # 這六台的內裝模型夠細，放得了大圖
 def save(im, name, w, q, h=None, **k):
     if h is None: h = round(im.height*w/im.width)
     im.resize((w, h), Image.LANCZOS).save(f'{DST}/{name}.webp', quality=q, method=6, **k)

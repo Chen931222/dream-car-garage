@@ -5,13 +5,14 @@
    材質全部來自 opts/mats.glb（碳纖、髮絲鋁、胡桃木、皮革、麂皮…），各車共用。
    加新選項：OPTS 加一筆就好，介面、存檔、分享連結、按住看原廠、隨機、總結都照這張表跑。
    這支用到 garage.html 的 mv、state、CARS、activeCar、mvScene、rerender、focusView、showInside、refresh、hexToLinear。 */
-var OPT_VER = '22';
+var OPT_VER = '23';
 /* 零件的座標（X 車右、Y 車頭、Z 上，公尺）→ 各車模型的座標，欄優先 4×4（跟產線的 carlib.py 同一份換算） */
-var OPT_FIT = {"w202":[-100,0,0,0,0,-100,0,0,0,0,100,0,0.000104,-10.14174,0.0007617303,1],"mx5":[-100,0,0,0,0,-100,0,0,0,0,100,0,0.05383,-5.138998,0.002938567,1],"macan":[0,0,-3.846154,0,-3.846154,0,0,0,0,3.846154,0,0,-9.22705,0.0510999,-48.87422,1],"x5":[-0.01,0,0,0,0,0,0.01,0,0,0.01,0,0,0,-0.001259351,-3.45e-05,1],"q50":[-1,0,0,0,0,0,1,0,0,1,0,0,0.000174,-0.002013435,0.07179,1],"mazda3":[-0.01,0,0,0,0,0,0.01,0,0,0.01,0,0,0,0,-0.001315,1],"mustang":[-0.01,0,0,0,0,0,0.01,0,0,0.01,0,0,0,-8.979543e-06,0.00089,1],"gt43":[-1,0,0,0,0,0,1,0,0,1,0,0,0,-0.0004120297,-0.05,1],"cx5":[-1,0,0,0,0,0,1,0,0,1,0,0,-6.85e-05,0,-0.01940675,1]};
+var OPT_FIT = {"w202":[-100,0,0,0,0,-100,0,0,0,0,100,0,0.000104,-10.14174,0.0007617303,1],"mx5":[-100,0,0,0,0,-100,0,0,0,0,100,0,0.05383,-5.138998,0.002938567,1],"macan":[0,0,-3.846154,0,-3.846154,0,0,0,0,3.846154,0,0,-9.22705,0.0510999,-48.87422,1],"x5":[-0.01,0,0,0,0,0,0.01,0,0,0.01,0,0,0,-0.001259351,-3.45e-05,1],"q50":[-1,0,0,0,0,0,1,0,0,1,0,0,0.000174,-0.002013435,0.07179,1],"mazda3":[-0.01,0,0,0,0,0,0.01,0,0,0.01,0,0,0,0,-0.001315,1],"mustang":[-0.01,0,0,0,0,0,0.01,0,0,0.01,0,0,0,-8.979543e-06,0.00089,1],"gt43":[-1,0,0,0,0,0,1,0,0,1,0,0,0,-0.0004120297,-0.05,1],"cx5":[-0.01,0,0,0,0,0,0.01,0,0,0.01,0,0,0,0,-0.000194,1]};
 /* 每台車有哪些零件（build_manifest.py 產生，不要手改） */
-var OPT_PARTS = /*PARTS*/{"w202":["blade","wtrim","pano","rails","txt_door_R","txt_door_L","txt_side_R","txt_side_L","tailbar","proj_R","proj_L","off_clad","sd_skirt","off_skid","sd_diff","sd_lip","wing_s","wing_l","box","flap","tow","seat_cf","stitch_f","crest_f","sback","stitch_b","snet","seat_c","stitch","crest_r","sbase","liner","belts","wmark","gauge_l","gauge_rim","gauge_m","gauge_r","pod","pod_face","hud","mat_base","mat_edge","mat_txt","sill","sill_txt","pedals","cargo","cargo_st","extg","folio","keyp","armtxt","sside","grab","cam","phone","phone_scr","neck","neck1","neck2","neck3"],"mx5":["blade","wtrim","rails","txt_door_R","txt_door_L","txt_side_R","txt_side_L","tailbar","privacy","proj_R","proj_L","off_clad","sd_skirt","off_skid","sd_diff","sd_lip","fold","wing_s","wing_l","box","flap","tow","seat_cf","stitch_f","crest_f","sback","stitch_b","snet","sbase","liner","belts","wmark","stitch","gauge_l","gauge_rim","gauge_m","gauge_r","pod","pod_face","hud","deco","mat_base","mat_edge","mat_txt","sill","sill_txt","pedals","extg","folio","keyp","armtxt","sside","grab","cam","phone","phone_scr","neck","neck1","neck2","neck3"],"macan":["wtrim","pano","rails","txt_door_R","txt_door_L","txt_side_R","txt_side_L","proj_R","proj_L","off_clad","sd_skirt","off_skid","sd_diff","sd_lip","wing_s","wing_l","box","flap","tow","seat_cf","stitch_f","crest_f","sback","stitch_b","snet","seat_c","stitch","crest_r","sbase","liner","belts","wmark","gauge_l","gauge_rim","gauge_m","gauge_r","pod","pod_face","hud","deco","mat_base","mat_edge","mat_txt","sill","sill_txt","pedals","cargo","cargo_st","extg","folio","keyp","armtxt","sside","grab","cam","phone","phone_scr","neck","neck1","neck2","neck3","blind"],"x5":["blade","pano","txt_door_R","txt_door_L","txt_side_R","txt_side_L","tailbar","proj_R","proj_L","off_clad","sd_skirt","off_skid","sd_diff","sd_lip","wing_s","wing_l","box","flap","tow","seat_cf","stitch_f","crest_f","sback","stitch_b","snet","seat_c","stitch","crest_r","sbase","liner","belts","wmark","gauge_l","gauge_rim","gauge_r","pod","pod_face","hud","deco","mat_base","mat_edge","mat_txt","sill","sill_txt","pedals","cargo","cargo_st","extg","folio","keyp","armtxt","grab","cam","phone","phone_scr","neck1","neck2","neck3"],"q50":["blade","pano","rails","txt_door_R","txt_door_L","txt_side_R","txt_side_L","tailbar","proj_R","proj_L","off_clad","sd_skirt","off_skid","sd_diff","sd_lip","wing_s","wing_l","box","flap","tow","seat_cf","stitch_f","crest_f","sback","stitch_b","snet","seat_c","stitch","crest_r","sbase","liner","belts","wmark","gauge_l","gauge_rim","gauge_r","pod","pod_face","hud","deco","mat_base","mat_edge","mat_txt","sill","sill_txt","pedals","cargo","cargo_st","extg","folio","keyp","armtxt","cam","phone","phone_scr","neck","neck2","neck3","blind"],"mazda3":["blade","pano","rails","txt_door_R","txt_door_L","txt_side_R","txt_side_L","tailbar","proj_R","proj_L","off_clad","sd_skirt","off_skid","sd_diff","sd_lip","wing_s","wing_l","box","flap","tow","seat_cf","seat_c","crest_f","crest_r","sback","stitch_b","snet","neck","neck1","neck2","neck3","folio","wmark","gauge_l","gauge_m","gauge_r","pod","pod_face","hud","armtxt","keyp","mat_base","mat_edge","mat_txt","sill","sill_txt","extg","cargo","cargo_st","cam","phone","phone_scr","blind","belts"],"mustang":["blade","wtrim","pano","rails","txt_door_R","txt_door_L","txt_side_R","txt_side_L","tailbar","proj_R","proj_L","off_clad","sd_skirt","off_skid","sd_diff","sd_lip","wing_s","wing_l","box","flap","tow","seat_cf","stitch_f","crest_f","sback","stitch_b","snet","seat_c","stitch","crest_r","sbase","liner","belts","wmark","gauge_l","gauge_rim","gauge_r","pod","pod_face","hud","deco","mat_base","mat_edge","mat_txt","sill","sill_txt","pedals","cargo","cargo_st","extg","folio","keyp","armtxt","grab","cam","phone","phone_scr","neck","neck1","neck2","blind"],"gt43":["blade","wtrim","pano","rails","txt_door_R","txt_door_L","txt_side_R","txt_side_L","tailbar","proj_R","proj_L","off_clad","sd_skirt","off_skid","sd_diff","sd_lip","wing_l","box","flap","tow","seat_cf","stitch_f","crest_f","sback","stitch_b","snet","seat_c","stitch","crest_r","sbase","liner","belts","wmark","gauge_l","gauge_rim","gauge_r","pod","pod_face","hud","deco","mat_base","mat_edge","mat_txt","sill","sill_txt","pedals","cargo","cargo_st","extg","folio","keyp","armtxt","sside","grab","cam","phone","phone_scr","neck","neck1","neck3","blind"],"cx5":["blade","wtrim","pano","rails","txt_door_R","txt_door_L","txt_side_R","txt_side_L","tailbar","proj_R","proj_L","off_clad","sd_skirt","off_skid","sd_diff","sd_lip","wing_s","wing_l","box","flap","tow","seat_cf","stitch_f","crest_f","sback","stitch_b","snet","seat_c","stitch","crest_r","sbase","deco","mat_base","mat_edge","mat_txt","sill","sill_txt","pedals","extg","folio","keyp","armtxt","neck","neck1","neck2","neck3","liner","belts","cargo","cargo_st","grab","cam","blind","wmark","gauge_l","gauge_rim","gauge_m","gauge_r","pod","pod_face","hud","phone","phone_scr"]}/*END*/;
+var OPT_PARTS = /*PARTS*/{"w202":["blade","wtrim","pano","rails","txt_door_R","txt_door_L","txt_side_R","txt_side_L","tailbar","proj_R","proj_L","off_clad","sd_skirt","off_skid","sd_diff","sd_lip","wing_s","wing_l","box","flap","tow","seat_cf","stitch_f","crest_f","sback","stitch_b","snet","seat_c","stitch","crest_r","sbase","liner","belts","wmark","gauge_l","gauge_rim","gauge_m","gauge_r","pod","pod_face","hud","mat_base","mat_edge","mat_txt","sill","sill_txt","pedals","cargo","cargo_st","extg","folio","keyp","armtxt","sside","grab","cam","phone","phone_scr","neck","neck1","neck2","neck3"],"mx5":["blade","wtrim","rails","txt_door_R","txt_door_L","txt_side_R","txt_side_L","tailbar","privacy","proj_R","proj_L","off_clad","sd_skirt","off_skid","sd_diff","sd_lip","fold","wing_s","wing_l","box","flap","tow","seat_cf","stitch_f","crest_f","sback","stitch_b","snet","sbase","liner","belts","wmark","stitch","gauge_l","gauge_rim","gauge_m","gauge_r","pod","pod_face","hud","deco","mat_base","mat_edge","mat_txt","sill","sill_txt","pedals","extg","folio","keyp","armtxt","sside","grab","cam","phone","phone_scr","neck","neck1","neck2","neck3"],"macan":["wtrim","pano","rails","txt_door_R","txt_door_L","txt_side_R","txt_side_L","proj_R","proj_L","off_clad","sd_skirt","off_skid","sd_diff","sd_lip","wing_s","wing_l","box","flap","tow","seat_cf","stitch_f","crest_f","sback","stitch_b","snet","seat_c","stitch","crest_r","sbase","liner","belts","wmark","gauge_l","gauge_rim","gauge_m","gauge_r","pod","pod_face","hud","deco","mat_base","mat_edge","mat_txt","sill","sill_txt","pedals","cargo","cargo_st","extg","folio","keyp","armtxt","sside","grab","cam","phone","phone_scr","neck","neck1","neck2","neck3","blind"],"x5":["blade","pano","txt_door_R","txt_door_L","txt_side_R","txt_side_L","tailbar","proj_R","proj_L","off_clad","sd_skirt","off_skid","sd_diff","sd_lip","wing_s","wing_l","box","flap","tow","seat_cf","stitch_f","crest_f","sback","stitch_b","snet","seat_c","stitch","crest_r","sbase","liner","belts","wmark","gauge_l","gauge_rim","gauge_r","pod","pod_face","hud","deco","mat_base","mat_edge","mat_txt","sill","sill_txt","pedals","cargo","cargo_st","extg","folio","keyp","armtxt","grab","cam","phone","phone_scr","neck1","neck2","neck3"],"q50":["blade","pano","rails","txt_door_R","txt_door_L","txt_side_R","txt_side_L","tailbar","proj_R","proj_L","off_clad","sd_skirt","off_skid","sd_diff","sd_lip","wing_s","wing_l","box","flap","tow","seat_cf","stitch_f","crest_f","sback","stitch_b","snet","seat_c","stitch","crest_r","sbase","liner","belts","wmark","gauge_l","gauge_rim","gauge_r","pod","pod_face","hud","deco","mat_base","mat_edge","mat_txt","sill","sill_txt","pedals","cargo","cargo_st","extg","folio","keyp","armtxt","cam","phone","phone_scr","neck","neck2","neck3","blind"],"mazda3":["blade","pano","rails","txt_door_R","txt_door_L","txt_side_R","txt_side_L","tailbar","proj_R","proj_L","off_clad","sd_skirt","off_skid","sd_diff","sd_lip","wing_s","wing_l","box","flap","tow","seat_cf","seat_c","crest_f","crest_r","sback","stitch_b","snet","neck","neck1","neck2","neck3","folio","wmark","gauge_l","gauge_m","gauge_r","pod","pod_face","hud","armtxt","keyp","mat_base","mat_edge","mat_txt","sill","sill_txt","extg","cargo","cargo_st","cam","phone","phone_scr","blind","belts"],"mustang":["blade","wtrim","pano","rails","txt_door_R","txt_door_L","txt_side_R","txt_side_L","tailbar","proj_R","proj_L","off_clad","sd_skirt","off_skid","sd_diff","sd_lip","wing_s","wing_l","box","flap","tow","seat_cf","stitch_f","crest_f","sback","stitch_b","snet","seat_c","stitch","crest_r","sbase","liner","belts","wmark","gauge_l","gauge_rim","gauge_r","pod","pod_face","hud","deco","mat_base","mat_edge","mat_txt","sill","sill_txt","pedals","cargo","cargo_st","extg","folio","keyp","armtxt","grab","cam","phone","phone_scr","neck","neck1","neck2","blind"],"gt43":["blade","wtrim","pano","rails","txt_door_R","txt_door_L","txt_side_R","txt_side_L","tailbar","proj_R","proj_L","off_clad","sd_skirt","off_skid","sd_diff","sd_lip","wing_l","box","flap","tow","seat_cf","stitch_f","crest_f","sback","stitch_b","snet","seat_c","stitch","crest_r","sbase","liner","belts","wmark","gauge_l","gauge_rim","gauge_r","pod","pod_face","hud","deco","mat_base","mat_edge","mat_txt","sill","sill_txt","pedals","cargo","cargo_st","extg","folio","keyp","armtxt","sside","grab","cam","phone","phone_scr","neck","neck1","neck3","blind"],"cx5":["blade","pano","rails","txt_door_R","txt_door_L","txt_side_R","txt_side_L","tailbar","proj_R","proj_L","off_clad","sd_skirt","off_skid","sd_diff","sd_lip","wing_s","wing_l","box","flap","tow","seat_cf","seat_c","crest_f","crest_r","sback","stitch_b","snet","neck","neck1","neck2","neck3","folio","wmark","gauge_l","gauge_m","gauge_r","pod","pod_face","hud","armtxt","keyp","mat_base","mat_edge","mat_txt","sill","sill_txt","extg","cargo","cargo_st","cam","phone","phone_scr","blind","belts"]}/*END*/;
 /* 前座的位置：x、椅面椅背交界 y、椅面高 z、縮放（座椅互換用） */
 var OPT_SEAT = /*PLACE*/{"w202":[0.365,-0.245,0.546],"mx5":[0.365,-0.54,0.379,0.93],"macan":[0.365,-0.145,0.642],"x5":[0.375,-0.24,0.645],"q50":[0.4,-0.165,0.501],"mazda3":[0.38,-0.195,0.491],"mustang":[0.395,-0.31499999999999995,0.42,0.96],"gt43":[0.355,-0.19,0.499],"cx5":[0.38,-0.12,0.676]}/*END*/;
+var OWN_CAR = { mazda3:1, cx5:1 };   // 自己照實車照片整台重建的車：安全帶、踏板、頂篷、縫線是車上本來就有的零件，直接換材質；三款座椅也是自己做的（<車>-seats.glb）
 var OPT_TEXT = { w202:['C 220','C 220'], mx5:['MX-5','Roadster'], macan:['Macan','Macan'], x5:['X5','xDrive'], q50:['Q50','Red Sport 400'], mazda3:['MAZDA 3','Skyactiv'], mustang:['MUSTANG','GT 5.0'], gt43:['AMG GT','GT 63 S'], cx5:['CX-5','Skyactiv'] };
 
 (function(){
@@ -54,12 +55,12 @@ var OPT_TEXT = { w202:['C 220','C 220'], mx5:['MX-5','Roadster'], macan:['Macan'
     { k:'proj',  sec:'light', name:'車門迎賓投影燈', cam:'proj', avail:hasPart('proj_R'), v:[NONE, { n:'開啟', sw:'#e9e4d2' }] },
     { k:'priv',  sec:'light', name:'後座私密玻璃', cam:'rq', avail:function(){ return either('privacy','iv_ex_priv')() && !opened(); }, v:[OFF, { n:'深黑', sw:'#0b0c0e' }] },
 
-    // 座椅互換：三張椅子都是站上其他台車的原廠座椅（Q50、AMG GT、Mustang），跟輪圈互換同一套做法。X5 的椅子太簡陋，預設就換成舒適椅；CX-5 整個車內是 Mazda 3 的，椅子也是
+    // 座椅互換：三張椅子都是站上其他台車的原廠座椅（Q50、AMG GT、Mustang），跟輪圈互換同一套做法。X5 的椅子太簡陋，預設就換成舒適椅
     { k:'seat',  sec:'seat', name:'座椅造型', inside:'seat', avail:function(){ return !!OPT_SEAT[carKey()]; }, skip:function(i){ return i && i === { q50:1, x5:1, gt43:2, mustang:3 }[carKey()]; }, v:[OFF, { n:'舒適座椅' }, { n:'跑車座椅' }, { n:'桶形座椅' }] },
     { k:'center',sec:'seat', name:'中央椅面', ui:'sw', inside:'seat', avail:hasPart('belts'), v:[NONE, { n:'黑', sw:'#1b1b1e' }, { n:'蠟灰', sw:'#a7a9a8' }, { n:'灰杏', sw:'#b9a78a' }, { n:'酒紅', sw:'#5a1a24' }, { n:'暗梅紫', sw:'#4a2a44' }, { n:'暗夜綠', sw:'#1f3b30' }, { n:'龍膽藍', sw:'#22488e' }, { n:'嘉年華紅', sw:'#8e1219' }, { n:'石英白', sw:'#dedbd3' }, { n:'馬鞍棕', sw:'#6b4227' }, { n:'千鳥格布', sw:'pepita', f:'pepita' }, { n:'格紋布', sw:'tartan', f:'tartan' }, { n:'細條紋布', sw:'pin', f:'pin' }] },
     { k:'pat',   sec:'seat', name:'椅面樣式', inside:'seat', avail:function(){ return hasPart('belts')() && !BY.center.v[get('center')].f; }, need:'center', v:[{ n:'打孔', f:'perf' }, { n:'菱格', f:'quilt' }, { n:'麂皮', f:'suede' }] },
-    { k:'st',    sec:'seat', name:'對比色縫線', ui:'sw', inside:'seat', avail:function(){ return carKey() === 'mazda3' || hasPart('stitch')(); }, v:[NONE].concat(THREAD) },
-    { k:'belt',  sec:'seat', name:'安全帶顏色', ui:'sw', inside:'seat', look:function(){ return carKey() === 'mustang' && 'belt'; }, avail:function(){ return carKey() === 'mazda3' || hasPart('belts')(); }, v:[OFF, { n:'嘉年華紅', sw:'#a3161d' }, { n:'賽車黃', sw:'#d3a81d' }, { n:'灰杏', sw:'#b9a78a' }, { n:'石墨灰', sw:'#6d7175' }, { n:'龍膽藍', sw:'#22488e' }] },
+    { k:'st',    sec:'seat', name:'對比色縫線', ui:'sw', inside:'seat', avail:function(){ return OWN_CAR[carKey()] || hasPart('stitch')(); }, v:[NONE].concat(THREAD) },
+    { k:'belt',  sec:'seat', name:'安全帶顏色', ui:'sw', inside:'seat', look:function(){ return carKey() === 'mustang' && 'belt'; }, avail:function(){ return OWN_CAR[carKey()] || hasPart('belts')(); }, v:[OFF, { n:'嘉年華紅', sw:'#a3161d' }, { n:'賽車黃', sw:'#d3a81d' }, { n:'灰杏', sw:'#b9a78a' }, { n:'石墨灰', sw:'#6d7175' }, { n:'龍膽藍', sw:'#22488e' }] },
     { k:'crest', sec:'seat', name:'頭枕印記', inside:'seat', avail:hasPart('belts'), v:[NONE, { n:'前座壓印' }, { n:'全車壓印' }, { n:'前座自發光' }] },
     { k:'sback', sec:'seat', name:'椅背', inside:'back', look:function(){ return isMx5() && 'hoop'; }, avail:function(){ return hasPart('seat_c')() || hasPart('sback')(); }, skip:function(i){ return i === 2 && isMx5(); }, v:[OFF, { n:'真皮包覆', f:'leather' }, { n:'儲物網袋', f:'net' }] },
 
@@ -72,15 +73,15 @@ var OPT_TEXT = { w202:['C 220','C 220'], mx5:['MX-5','Roadster'], macan:['Macan'
     { k:'pod',   sec:'cock', name:'中控台上方', inside:'dash', avail:hasPart('pod_face'), v:[OFF, { n:'跑車計時碼表' }, { n:'羅盤' }] },
     { k:'hud',   sec:'cock', name:'抬頭顯示器', inside:'drv', avail:hasPart('hud'), v:[NONE, { n:'開啟' }] },
 
-    { k:'deco',  sec:'cab', name:'內裝飾板', inside:'dash', avail:function(){ return carKey() === 'w202' || carKey() === 'mazda3' || hasPart('deco')(); }, v:[OFF].concat(PAPERS) },
+    { k:'deco',  sec:'cab', name:'內裝飾板', inside:'dash', avail:function(){ return carKey() === 'w202' || OWN_CAR[carKey()] || hasPart('deco')(); }, v:[OFF].concat(PAPERS) },
     { k:'dash',  sec:'cab', name:'儀表板與門板真皮', ui:'sw', inside:'dash', avail:hasMat(/^iv_(dash|door)/), v:[OFF, { n:'黑', sw:'#1b1b1e' }, { n:'蠟灰', sw:'#8f9291' }, { n:'灰杏', sw:'#a8977b' }, { n:'酒紅', sw:'#4a1f24' }, { n:'暗夜綠', sw:'#1f3b30' }, { n:'暗梅紫', sw:'#3c2438' }, { n:'馬鞍棕', sw:'#5b3a24' }, { n:'龍膽藍', sw:'#1d3a72' }, { n:'石英白', sw:'#d3cfc4' }] },
     { k:'cons',  sec:'cab', name:'中控台側板', ui:'sw', inside:'cons', avail:hasMat(/^iv_cons/), v:[OFF, { n:'真皮 黑', sw:'#1b1b1e' }, { n:'真皮 蠟灰', sw:'#8f9291' }, { n:'真皮 灰杏', sw:'#a8977b' }, { n:'真皮 酒紅', sw:'#5a1a24' }, { n:'真皮 暗夜綠', sw:'#1f3b30' }, { n:'真皮 馬鞍棕', sw:'#5b3a24' }, { n:'麂皮 黑', sw:'#232326', f:'suede' }, { n:'麂皮 石墨灰', sw:'#55595e', f:'suede' }] },
-    { k:'liner', sec:'cab', name:'車頂內襯麂皮', ui:'sw', inside:'up', avail:function(){ return (carKey() === 'mazda3' || hasPart('liner')()) && !opened(); }, v:[OFF, { n:'黑', sw:'#1b1b1e' }, { n:'石墨灰', sw:'#55595e' }, { n:'灰杏', sw:'#b9a78a' }, { n:'酒紅', sw:'#5a1a24' }] },
+    { k:'liner', sec:'cab', name:'車頂內襯麂皮', ui:'sw', inside:'up', avail:function(){ return (OWN_CAR[carKey()] || hasPart('liner')()) && !opened(); }, v:[OFF, { n:'黑', sw:'#1b1b1e' }, { n:'石墨灰', sw:'#55595e' }, { n:'灰杏', sw:'#b9a78a' }, { n:'酒紅', sw:'#5a1a24' }] },
     { k:'grab',  sec:'cab', name:'車頂把手', inside:'grab', label:function(){ return isMx5() ? '副駕 A 柱把手' : '車頂把手'; }, avail:function(){ return hasPart('grab')() || hasMat(/^iv_grab/)(); }, v:[OFF, { n:'真皮', f:'leather' }, { n:'麂皮', f:'suede' }] },
     { k:'arm',   sec:'cab', name:'中央扶手字樣', inside:'console', avail:hasPart('armtxt'), v:[NONE, { n:'壓印' }, { n:'銀色' }] },
     { k:'mats',  sec:'cab', name:'腳踏墊', inside:'floor', avail:hasPart('mat_base'), v:[OFF, { n:'黑 灰杏滾邊', sw:'#b9a78a' }, { n:'黑 紅滾邊', sw:'#a3161d' }, { n:'黑 銀滾邊', sw:'#a7a9a8' }] },
     { k:'sill',  sec:'cab', name:'自發光門檻', inside:'sill', avail:hasPart('sill'), v:[OFF, { n:'碳纖', sw:'carbon', f:'carbon' }, { n:'髮絲鋁', sw:'alu', f:'alu' }, { n:'黑髮絲鋁', sw:'blackalu', f:'blackalu' }, F_FORGED, F_TITAN] },
-    { k:'pedal', sec:'cab', name:'不鏽鋼踏板', inside:'floor', avail:function(){ return carKey() === 'mazda3' || hasPart('pedals')(); }, v:[OFF, { n:'不鏽鋼', sw:'alu', f:'alu' }] },
+    { k:'pedal', sec:'cab', name:'不鏽鋼踏板', inside:'floor', avail:function(){ return OWN_CAR[carKey()] || hasPart('pedals')(); }, v:[OFF, { n:'不鏽鋼', sw:'alu', f:'alu' }] },
 
     { k:'cargo', sec:'acc', name:'行李廂遮板', cam:'rearwin', look:function(){ return isMx5() && 'deck'; }, label:function(){ return isMx5() ? '後置物平台' : '行李廂遮板'; }, zero:function(){ return isMx5() ? '原廠' : '無'; }, avail:function(){ return hasPart('cargo')() || (hasMat(/^iv_deck/)() && !opened()); }, v:[NONE, { n:'真皮', f:'leather' }, { n:'麂皮', f:'suede' }] },
     { k:'extg',  sec:'acc', name:'滅火器', inside:'floorR', avail:hasPart('extg'), v:[NONE, { n:'裝上', sw:'#b0151c' }] },
@@ -91,7 +92,7 @@ var OPT_TEXT = { w202:['C 220','C 220'], mx5:['MX-5','Roadster'], macan:['Macan'
     { k:'blind', sec:'acc', name:'後座遮陽簾', inside:'blind', avail:hasPart('blind'), v:[NONE, { n:'黑色網布', sw:'#1b1b1e' }] }
   ];
   var BASE_SEAT = { x5:1 };
-  var OWN_IN = { x5:1, cx5:1 };   // 坐進去時要先載內裝件的車：X5 是照實車照片重做的車室，坐進去換皮革；CX-5 只補頂棚（內裝是搬進來的 Mazda 3，2026-12-24）
+  var OWN_IN = { x5:1 };   // 坐進去時要先載內裝件的車：X5 是照實車照片重做的車室，坐進去換皮革
   var BY = Object.create(null); OPTS.forEach(function(o){ BY[o.k] = o; });
   window.OPTS = OPTS;
   /* 整套搭配：一次套好幾項（int＝內裝色的序號）；車上沒有的項目會自己略過 */
@@ -191,21 +192,6 @@ var OPT_TEXT = { w202:['C 220','C 220'], mx5:['MX-5','Roadster'], macan:['Macan'
 
   /* CX-5 的廠徽和字樣，陰影是烤在車漆的明暗貼圖裡，零件拿掉還會留一圈黑；刪除字樣時換一張把那四塊補平的 */
   var SHADE = [[126,53,154,68],[19,74,46,89],[233,76,256,88],[644,35,672,47]];
-  function badgeShade(host, del){
-    var seen = []; host.traverse(function(o){ if(!o.isMesh || (o.userData && o.userData.optPart)) return; var m = o.material; if(!m.aoMap || !/^(Paint_Color|stripe_paint)/.test(m.name || '') || seen.indexOf(m) >= 0) return; seen.push(m); });
-    seen.forEach(function(m){ var a0 = m.userData.ao0 || m.aoMap;
-      if(!del){ if(m.userData.ao0){ m.aoMap = a0; delete m.userData.ao0; } return; }
-      if(m.userData.ao0) return;
-      if(!a0.optFlat){ var im = a0.image, c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently:true }), k = im.width/1024; c.width = im.width; c.height = im.height; x.drawImage(im, 0, 0);
-        SHADE.forEach(function(r){ var X = Math.round(r[0]*k), Y = Math.round(r[1]*k), w = Math.round((r[2]-r[0])*k), h = Math.round((r[3]-r[1])*k), d = x.getImageData(X, Y, w, h), p = d.data, all = [], i, j;
-          for(i = 0; i < p.length; i += 4) if(p[i] > 150) all.push(p[i]); all.sort(function(a, b){ return a - b; }); var mid = all[all.length >> 1] || 200;
-          for(j = 0; j < h; j++){ var row = []; for(i = 0; i < w; i++) if(p[4*(j*w+i)] > 165) row.push(p[4*(j*w+i)]); row.sort(function(a, b){ return a - b; }); var q = row.length > w*.25 ? row[Math.floor(row.length*.6)] : mid; for(i = 0; i < w; i++){ var n = 4*(j*w+i); if(p[n] < q*.96){ p[n] = p[n+1] = p[n+2] = q; } } }
-          x.putImageData(d, X, Y); });
-        var t = a0.clone(); t.source = new a0.source.constructor(c); t.needsUpdate = true; a0.optFlat = t; }
-      m.userData.ao0 = a0; m.aoMap = a0.optFlat; });
-  }
-
-  /* ---------- 套用 ---------- */
   function hostOf(){ var sc = mvScene(), r = null; if(!sc || !sc._model) return null; sc._model.traverse(function(o){ if(!r && o.name === 'RIDE_BODY') r = o; }); return r || sc._model; }
   function groupOf(host, kind){ var g = null; host.children.forEach(function(c){ if(c.userData && c.userData.optKind === kind) g = c; }); return g; }
   function fitTo(M){ M.fromArray(OPT_FIT[carKey()]); if(!/^(w202|gt43)$/.test(carKey())){ var e = M.elements; e[12] += e[8]*.0016667; e[13] += e[9]*.0016667; e[14] += e[10]*.0016667; } }   // 量測檔讀到升降動畫第 1 格，車身低了 1.67 mm，掛上去時補回來
@@ -275,12 +261,12 @@ var OPT_TEXT = { w202:['C 220','C 220'], mx5:['MX-5','Roadster'], macan:['Macan'
     v = val('bpil'); swap(host, /^iv_ex_bpil/, v && (LIBM[v.f + 'fine'] ? mat('hoop', v.f + 'fine') : finish('bpil', v))); swap(host, /^iv_ex_priv/, get('priv') && mat('priv','privacy')); swap(host, /^Rb1Mtl$/, get('bar') && mat('bar','light')); v = val('wing'); swap(host, /^iv_ex_wing/, v && !v.big && finish('wing', v), !!v && (!!v.big || hasPart('wing_s')()));   // 原廠尾翼：選了別的就收起來；AMG 的原廠尾翼就是小尾翼，直接換材質
     v = val('tip'); swap(host, /^exhaust_tip/, v && finish('tip', v));
     v = val('top'); var op = !!get('open'); swap(host, /^soft_top/, v && tinted('top','canvas', v.sw), op); swap(host, /^soft_win/, null, op);
-    v = val('badge'); swap(host, /^rear_badge/, v && !v.del && finish('badge', v), v && v.del, true); swap(host, /^rear_ink/, null, v && v.del); if(carKey() === 'cx5') badgeShade(host, v && v.del);
+    v = val('badge'); swap(host, /^rear_badge/, v && !v.del && finish('badge', v), v && v.del, true); swap(host, /^rear_ink/, null, v && v.del);
     // 車內
     var plain = BASE_SEAT[carKey()] && inUse(), ih = state.intHex || (INTERIOR[state.int] || INTERIOR[0]).hex;   // X5 的車內貼圖太糊，坐進去時整個換成皮革
     v = val('whl'); var wh = v ? mat('whl', v.f) : plain && lifted('ivW','leather', '#141416'); swap(host, /^iv_wheel\|/, wh); swap(host, /^iv_wheel2/, v && v.c ? mat('whlC','carbon') : wh);
     swap(host, /^iv_clock/, null, !!get('pod')); v = val('grab'); swap(host, /^iv_grab/, v && tinted('grab', v.f, '#1b1b1e'));   // Macan 的原廠時鐘換成碼錶；Q50、Mazda 3 本來就有車頂把手，直接包皮
-    if(carKey() === 'mazda3'){ swap(host, /^iv_pedal\|cab_rub/, get('pedal') && mat('pedal','alu')); v = val('liner'); swap(host, /^iv_liner/, v && tinted('liner','headliner', v.sw)); } else swap(host, /^iv_pedal/, null, !!get('pedal'));   // X5 重做的車室有自己的踏板，選了不鏽鋼踏板就換掉
+    if(OWN_CAR[carKey()]){ swap(host, /^iv_pedal\|cab_rub/, get('pedal') && mat('pedal','alu')); v = val('liner'); swap(host, /^iv_liner/, v && tinted('liner','headliner', v.sw)); } else swap(host, /^iv_pedal/, null, !!get('pedal'));   // X5 重做的車室有自己的踏板，選了不鏽鋼踏板就換掉
     v = val('cons'); swap(host, /^iv_cons/, v ? tinted('cons', v.f || 'leather', v.sw) : plain && lifted('ivC','leather', '#1b1c1f'));
     v = val('span'); var sp = v && tinted('span', v.f, v.sw);
     v = val('bpil'); swap(host, /^iv_hoop/, v && (LIBM[v.f + 'fine'] ? mat('hoop', v.f + 'fine') : finish('bpil', v))); v = val('cargo'); swap(host, /^iv_deck/, v && tinted('cargo', v.f, '#1b1b1e'));
@@ -288,21 +274,20 @@ var OPT_TEXT = { w202:['C 220','C 220'], mx5:['MX-5','Roadster'], macan:['Macan'
     v = val('dash'); swap(host, /^iv_(dash|door)/, v ? tinted('dash','leather', v.sw) : plain && lifted('ivD','leather', ih));
     var duo = (typeof INTERIOR !== 'undefined' && !state.intHex && INTERIOR[state.int] && INTERIOR[state.int].seat) ? INTERIOR[state.int].seat : null, key = carKey(), sw = seatNow(), hideF = sw > 0;
     swap(host, /^iv_seat_f\|/, duo && !hideF && tinted('seat','leather', duo), hideF); swap(host, /^iv_seat_fp/, !hideF && sp, hideF); swap(host, /^iv_seat_x/, null, hideF);
-    swap(host, /^iv_void/, null, key === 'cx5' && inUse()); swap(host, /^iv_in/, key === 'cx5' && inUse() && tinted('ivIn','satin', '#0c0c0e'));
     v = val('belt'); swap(host, /^iv_belt/, v && tinted('belt','belt', v.sw));
     swap(host, /^iv_seat_r/, (duo || plain || hideF) && lifted('seat','leather', seatHex()));
     v = val('st'); if(v){ swap(host, PIPE_O, tinted('pipe','plain', v.sw)); swap(host, PIPE_F, tinted('pipe','plain', v.sw), hideF); }
   }
   function inUse(){ return (typeof interiorView !== 'undefined' && interiorView) || INT.some(get); }
   function seatNow(){ return get('seat') || (inUse() ? BASE_SEAT[carKey()] || 0 : 0); }   // 現在前座是哪一張：0＝模型原本的
-  window.optSeatFrom = function(){ return carKey() === 'mazda3' ? '' : ['', 'q50', 'gt43', 'mustang'][get('seat') || BASE_SEAT[carKey()] || 0]; };   // 現在的座椅是哪台車的（署名用）
+  window.optSeatFrom = function(){ return OWN_CAR[carKey()] ? '' : ['', 'q50', 'gt43', 'mustang'][get('seat') || BASE_SEAT[carKey()] || 0]; };   // 現在的座椅是哪台車的（署名用）
   function seatHex(){ var it = INTERIOR[state.int] || INTERIOR[0]; return state.intHex || it.seat || it.hex; }
 
   function applyIntParts(g, gs){
     var sw = seatNow(), v = val('span'), sp = v ? tinted('span', v.f, v.sw) : mat('spD','satin'); v = val('center'); var pat = BY.pat.v[get('pat')] || BY.pat.v[0], cm = v && (v.f ? mat('center', v.f) : tinted('center', pat.f, v.sw));   // 布料有自己的花色，不染色、也不套車縫
     show(g, 'seat_c', cm); show(g, 'seat_cf', !sw && cm);
     v = val('st'); var th = v && tinted('thread','thread', v.sw); show(g, 'stitch', th); show(g, 'stitch_f', !sw && th);
-    v = !/^(macan|q50|mazda3|mustang|gt43)$/.test(carKey()) && val('belt'); show(g, 'belts', v && {   // 這五台模型自己就有安全帶，直接換色
+    v = !/^(macan|q50|mazda3|mustang|gt43|cx5)$/.test(carKey()) && val('belt'); show(g, 'belts', v && {   // 這幾台模型自己就有安全帶，直接換色
       opt_belt:tinted('belt','belt', v.sw), opt_dark:mat('beltD','satin'), opt_silver:mat('extS','silver'), opt_red:tinted('beltR','plain', '#8e1219') });
     var c = get('crest'), ct = c && canvasTex('cr'+carKey(), 512, 128, drawWord(word(0), 1.25, false)), em = c && c < 3 && decal('crest', ct, '#050506', 0);
     if(em){ em.roughness = .75; em.opacity = .9; } if(c === 3) em = glow('crestG', ct, '#ffe9c4', 1.8);
@@ -314,7 +299,7 @@ var OPT_TEXT = { w202:['C 220','C 220'], mx5:['MX-5','Roadster'], macan:['Macan'
       show(gs, S+'_c', on && cm); show(gs, S+'_st', on && th); show(gs, S+'_cr', on && em); show(gs, S+'_bk', on && bk); show(gs, S+'_bs', on && bk && th); show(gs, S+'_nt', on && nt); }
     show(g, 'tub_con', null);
     v = val('liner'); show(g, 'liner', v ? tinted('liner','headliner', v.sw) : OWN_IN[carKey()] && inUse() && tinted('liner','headliner', '#3c3d40')); v = val('grab'); show(g, 'grab', v && { opt_leather:tinted('grab', v.f, '#1b1b1e'), opt_dark:mat('spD','satin') });
-    v = get('arm'); show(g, 'armtxt', v && decal('arm', canvasTex('cr'+carKey(), 512, 128, drawWord(word(0), 1.25, false)), v === 2 ? '#b9bcc0' : '#2b2c2f', v === 2 ? .85 : 0));
+    v = get('arm'); show(g, 'armtxt', v && decal('arm', canvasTex('cr'+carKey(), 512, 128, drawWord(word(0), 1.25, false)), v === 2 ? '#b9bcc0' : carKey() === 'cx5' ? '#3b3c40' : '#2b2c2f', v === 2 ? .85 : 0));
     v = val('mark'); show(g, 'wmark', v && tinted('mark','plain', v.sw));
     v = val('gauge') || (carKey() === 'macan' && inUse() && { sw:'#1a1b1d' }); var gk = { w202:[4,1,0], mx5:[4,0,1], macan:[1,0,4], mazda3:[0,1,4], cx5:[0,1,4] }[carKey()] || [0,-1,1];   // 每台原廠錶的排法：左、中、右各是哪一種
     ['gauge_l','gauge_m','gauge_r'].forEach(function(n, i){ show(g, n, v && gk[i] >= 0 && dial('g'+n.slice(-1)+get('gauge'), v.sw, gk[i])); }); show(g, 'gauge_rim', v && mat('spD','satin'));
@@ -390,7 +375,7 @@ var OPT_TEXT = { w202:['C 220','C 220'], mx5:['MX-5','Roadster'], macan:['Macan'
     host.userData.optTouched = true;
     var needE = EXT.some(get), needI = (inUse() && (INT.some(get) || OWN_IN[key])) || (hasPart('sside')() && get('span')), needS = !!seatNow();
     var bad = 0, soft = function(p){ return p && p.catch(function(){ bad++; return null; }); };
-    var js = [loadMats(), (needE || groupOf(host,'ext')) ? loadGLB(key + '-ext') : null, (needI || groupOf(host,'int')) ? loadGLB(key + '-int') : null, (needS || groupOf(host,'seats')) ? loadGLB(key === 'mazda3' ? 'mazda3-seats' : 'seats-int') : null];
+    var js = [loadMats(), (needE || groupOf(host,'ext')) ? loadGLB(key + '-ext') : null, (needI || groupOf(host,'int')) ? loadGLB(key + '-int') : null, (needS || groupOf(host,'seats')) ? loadGLB(OWN_CAR[key] ? key + '-seats' : 'seats-int') : null];
     return Promise.all([js[0]].concat(js.slice(1).map(soft))).then(function(r){
       if(tok !== _tok || mv.model !== model) return;
       applyMainSwaps(sc._model);
@@ -400,7 +385,7 @@ var OPT_TEXT = { w202:['C 220','C 220'], mx5:['MX-5','Roadster'], macan:['Macan'
     }, fail);
     function fail(){ if(tok === _tok && typeof toast === 'function') toast('有零件沒載到，請再點一次'); }
   };
-  /* X5、CX-5 坐進車內要換上內裝件，不先載好會看到一片黑：車載完、閒下來就先抓（省流量模式不抓） */
+  /* X5 坐進車內要換上內裝件，不先載好會看到一片黑：車載完、閒下來就先抓（省流量模式不抓） */
   var _pre = {};
   function preload(){ var k = carKey(); if(!OWN_IN[k] || _pre[k] || (navigator.connection && navigator.connection.saveData)) return; Promise.all([loadMats(), loadGLB(k + '-int'), BASE_SEAT[k] ? loadGLB('seats-int') : null]).then(function(){ _pre[k] = true; }, function(){}); }
   mv.addEventListener('load', function(){ setTimeout(preload, 1500); });
@@ -507,7 +492,7 @@ var OPT_TEXT = { w202:['C 220','C 220'], mx5:['MX-5','Roadster'], macan:['Macan'
   };   // hoop、deck 是 MX-5 的防滾拱和後置物平台
   // 有幾台的座椅、車室後牆位置不同，套共用角度鏡頭會卡進零件裡
   // aim＝零件名稱：鏡頭對準剛裝上的那個零件，不然小東西會掉在畫面外或被下面的工具列蓋住（MX-5、手機版）
-  var LOOK_CAR = { mazda3:{ seat:{ at:[-.02,.60,.64], yaw:158, phi:66 } }, mx5:{ dash:{ at:[-.02,-.16,.66], yaw:14, phi:70 } }, macan:{ console:{ at:[.02,.02,.62], yaw:-6, phi:44 } }, gt43:{ console:{ at:[.02,.02,.62], yaw:-6, phi:44 } } };
+  var LOOK_CAR = { cx5:{ console:{ at:[.02,-.16,.62], yaw:-6, phi:40 } }, mazda3:{ seat:{ at:[-.02,.60,.64], yaw:158, phi:66 } }, mx5:{ dash:{ at:[-.02,-.16,.66], yaw:14, phi:70 } }, macan:{ console:{ at:[.02,.02,.62], yaw:-6, phi:44 } }, gt43:{ console:{ at:[.02,.02,.62], yaw:-6, phi:44 } } };
   function partCentre(name){   // 零件外框的中心（世界座標）
     var h = hostOf(), g = h && groupOf(h, 'int'), b = null; if(!g) return null;
     g.children.forEach(function(o){ if(o.userData.optPart !== name || !o.visible) return; o.updateWorldMatrix(true, true); o.traverse(function(q){ if(!q.isMesh) return; q.geometry.computeBoundingBox(); var c = q.geometry.boundingBox.clone().applyMatrix4(q.matrixWorld); if(b) b.union(c); else b = c; }); });
