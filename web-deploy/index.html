@@ -363,8 +363,8 @@ var CARS = [
     body:/carpaint/i, paint:'#aeb4bb', accent:'#d4363c',
     credit:{ t:'2021 Infiniti Q50 Red Sport 400 by Ddiaz Design', u:'https://sketchfab.com/3d-models/2021-infiniti-q50-red-sport-400-inaccurate-e91aeee80d1b4dd2b385ca2b951ca5e2', l:'CC BY 4.0', lu:'https://creativecommons.org/licenses/by/4.0/' } },
   { file:'mazda3.glb',  short:'Mazda 3', name:'2020 Mazda 3 掀背', pitch:0, env:'studio',
-    body:'Mazda_3MI_1218030001_089', paint:'#62686e', accent:'#c9cdd2',
-    credit:{ t:'2020 Mazda 3 Hatchback by Ddiaz Design', u:'https://sketchfab.com/3d-models/2020-mazda-3-hatchback-a72de3f3c1604409a7e6fc6be9854c9d', l:'CC BY-NC-SA 4.0', lu:'https://creativecommons.org/licenses/by-nc-sa/4.0/' } },
+    body:'body_paint', paint:'#62686e', accent:'#c9cdd2',
+    credit:{ t:'自己重建，形狀照實車照片量', u:'sources.html' } },
   { file:'mustang.glb', short:'Mustang', name:'2024 Ford Mustang GT', pitch:0, env:'night',
     body:/2024PaintA_Material/, paint:'#1666c0', accent:'#4d94e8',
     credit:{ t:'2024 Ford Mustang GT by Ddiaz Design', u:'https://sketchfab.com/3d-models/2024-ford-mustang-gt-16f0753d26a04a089223f2d9107a777f', l:'CC BY-NC-SA 4.0', lu:'https://creativecommons.org/licenses/by-nc-sa/4.0/' } },
@@ -440,7 +440,8 @@ if(location.protocol==='file:'){ loader.classList.add('done'); fallback.style.di
 
 /* ---------- 版權 ---------- */
 document.getElementById('credits').innerHTML =
-  '3D 模型來源（皆經修改：重新上色、壓縮、遮蔽車牌）：' + CARS.map(function(c){
+  '3D 模型來源（下載的模型皆經修改：重新上色、壓縮、遮蔽車牌）：' + CARS.map(function(c){
+    if(!c.credit.l) return '<a href="'+c.credit.u+'">'+c.short+'：'+c.credit.t+'</a>';
     return '<a href="'+c.credit.u+'" target="_blank" rel="noopener">'+c.credit.t+'</a>（<a href="'+c.credit.lu+'" target="_blank" rel="noopener">'+c.credit.l+'</a>）';
   }).join(' · ') + '。標示 CC BY-NC-SA 的模型，修改後的版本同樣以 CC BY-NC-SA 4.0 提供，僅限非商業使用。<a href="sources.html">完整來源與修改紀錄</a>';
 
@@ -449,7 +450,7 @@ var dotsBox = document.getElementById('dots');
 CARS.forEach(function(c,i){
   var b=document.createElement('button');
   b.setAttribute('aria-label', c.name);
-  b.innerHTML='<img fetchpriority="low" src="thumb-'+c.file.replace('.glb','')+'.webp?v=2" alt=""><span class="lb">'+c.short+'</span>';
+  b.innerHTML='<img fetchpriority="low" src="thumb-'+c.file.replace('.glb','')+'.webp?v=3" alt=""><span class="lb">'+c.short+'</span>';
   b.onclick=function(){ goTo(i); };
   dotsBox.appendChild(b);
 });
@@ -470,7 +471,7 @@ var dots = dotsBox.children;
    前後一台只載 0、1 層（夠它順順地進場），輪到它才補 2、3 層。第 4 層（約 60 張：1280 那份 1.3–1.8 MB，2560 那份 2.6–3.5 MB）等使用者真的動手拖了才載，
    沒拖過的人不用多付這些流量。畫的時候挑離目標角度最近、已經載好的那張。 */
 var SLOT_N = 3, FR = 144, ARC = 24;            // ARC：進場掃過的格數（24 × 2.5° = 60°）
-var TT_VER = '146';                           // 影格重渲染時改這個，讓瀏覽器重抓
+var TT_VER = '147';                           // 影格重渲染時改這個，讓瀏覽器重抓
 var viewerBox = document.getElementById('viewers');
 var slots = [];
 var _conn = navigator.connection || {};

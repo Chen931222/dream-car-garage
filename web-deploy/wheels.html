@@ -118,7 +118,7 @@
           environment-image="env-studio.hdr" exposure="0.85" tone-mapping="neutral" shadow-intensity="0"
           camera-orbit="58deg 80deg 150%" field-of-view="26deg" disable-zoom disable-pan touch-action="pan-y"
           alt="輪圈的 3D 模型"></model-viewer>
-        <img class="poster" id="poster" src="wheels/card-bbs-lm.webp?v=3" alt="" width="720" height="540" decoding="async">
+        <img class="poster" id="poster" src="wheels/card-bbs-lm.webp?v=4" alt="" width="720" height="540" decoding="async">
         <p class="hint">拖曳旋轉</p>
       </div>
       <div class="info">
@@ -148,7 +148,7 @@
     </div>
     <ul class="grid" id="grid"></ul>
 
-    <p class="note">這些輪圈的 3D 模型都不是我建的。我做的是把每一顆轉成同一套座標、去掉輪胎和展示台、壓縮，讓它能裝到九台不同的車上。照片是我用 Blender 在同一個暗棚裡拍的。</p>
+    <p class="note">除了 Mazda 3 原廠圈，這些輪圈的 3D 模型都不是我建的。我做的是把每一顆轉成同一套座標、去掉輪胎和展示台、壓縮，讓它能裝到九台不同的車上。照片是我用 Blender 在同一個暗棚裡拍的。</p>
     <p class="note">模型的大小不代表實際的吋數：裝上車時一律縮放成那台車原廠輪圈的大小。每顆的作者和授權也列在<a href="sources.html">來源與修改紀錄</a>。</p>
   </main>
 
@@ -202,7 +202,7 @@ var WHEELS = [
   { key:'oem-macan',   name:'Macan 原廠',    car:'macan',    kb:29 },
   { key:'oem-x5',      name:'BMW X5 原廠',   car:'x5',       kb:55 },
   { key:'oem-q50',     name:'Q50 原廠',      car:'q50',      kb:160 },
-  { key:'oem-mazda3',  name:'Mazda 3 原廠',  car:'mazda3',   kb:62 },
+  { key:'oem-mazda3',  name:'Mazda 3 原廠',  car:'mazda3',   kb:21, mine:1, shape:'十根細輻條。跟車庫那台 Mazda 3 一起照實車照片重建的，中心蓋沒有廠徽。' },
   { key:'oem-mustang', name:'Mustang 原廠',  car:'mustang',  kb:81 },
   { key:'oem-gt43',    name:'AMG GT 原廠',   car:'amg-gt63', kb:23 },
   { key:'oem-cx5',     name:'CX-5 原廠',     car:'cx5',      kb:1115 }
@@ -218,7 +218,7 @@ function link(href, text){ var a=document.createElement('a'); a.href=href; a.tex
 WHEELS.forEach(function(w){
   var li = document.createElement('li'); li.dataset.kind = isOem(w) ? 'oem' : 'mod';
   var b = document.createElement('button'); b.type='button'; b.className='plate'; b.dataset.key = w.key;
-  b.innerHTML = '<span class="ph"><img src="wheels/card-' + w.key + '.webp?v=3" alt="" width="720" height="540" loading="lazy" decoding="async"></span><span class="nm"></span><span class="by"></span>';
+  b.innerHTML = '<span class="ph"><img src="wheels/card-' + w.key + '.webp?v=4" alt="" width="720" height="540" loading="lazy" decoding="async"></span><span class="nm"></span><span class="by"></span>';
   b.querySelector('.nm').textContent = w.name;
   b.querySelector('.by').textContent = isOem(w) ? '原廠' : '改裝';
   b.addEventListener('click', function(){ show(w.key, true); });
@@ -232,12 +232,13 @@ function show(key, fromClick){
   var w = find(key) || WHEELS[0]; cur = w;
   $('kind').textContent = isOem(w) ? '原廠輪圈' : '改裝輪圈';
   $('name').textContent = w.name;
-  $('shape').textContent = isOem(w) ? '從車庫裡那台車的模型抽出來的原廠輪圈，中心蓋和廠徽照原樣。' : w.shape;
+  $('shape').textContent = w.shape || '從車庫裡那台車的模型抽出來的原廠輪圈，中心蓋和廠徽照原樣。';
   var au = $('author'); au.textContent = '';
-  if(isOem(w)){ au.appendChild(document.createTextNode('跟那台車的模型同一位，見')); au.appendChild(link('sources.html', '來源頁')); }
+  if(w.mine){ au.appendChild(document.createTextNode('我自己做的，見')); au.appendChild(link('sources.html', '來源頁')); }
+  else if(isOem(w)){ au.appendChild(document.createTextNode('跟那台車的模型同一位，見')); au.appendChild(link('sources.html', '來源頁')); }
   else { au.appendChild(link('https://sketchfab.com/3d-models/' + w.uid, w.author)); au.appendChild(document.createTextNode('（Sketchfab）')); }
   var lc = $('lic'); lc.textContent = '';
-  if(isOem(w)) lc.appendChild(document.createTextNode('跟那台車的模型相同')); else lc.appendChild(link(CC, 'CC BY 4.0'));
+  if(w.mine) lc.appendChild(document.createTextNode('沒有用到別人的模型')); else if(isOem(w)) lc.appendChild(document.createTextNode('跟那台車的模型相同')); else lc.appendChild(link(CC, 'CC BY 4.0'));
   $('size').textContent = w.kb >= 1000 ? (w.kb/1024).toFixed(1) + ' MB' : w.kb + ' KB';
   var ul = $('fit'); ul.textContent = '';
   CARS.forEach(function(c){
@@ -249,12 +250,12 @@ function show(key, fromClick){
     li.appendChild(a); ul.appendChild(li);
   });
   Array.prototype.forEach.call(grid.querySelectorAll('.plate'), function(b){ if(b.dataset.key===w.key) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
-  $('poster').src = 'wheels/card-' + w.key + '.webp?v=3';
+  $('poster').src = 'wheels/card-' + w.key + '.webp?v=4';
   viewer.classList.add('loading');
   document.querySelector('.hint').textContent = '拖曳旋轉';
   mv.setAttribute('alt', w.name + ' 的 3D 模型');
   mv.setAttribute('exposure', w.ev || 0.85);   // 白色輪圈光調暗，不然輻條全糊成一片白
-  mv.setAttribute('src', 'wheels/' + w.key + '.glb?v=3');
+  mv.setAttribute('src', 'wheels/' + w.key + '.glb?v=4');
   document.title = w.name + ' · 輪圈圖鑑 · 我的夢想車庫';
   if(fromClick){
     if(location.hash.slice(1) !== w.key) history.replaceState(null, '', '#' + w.key);

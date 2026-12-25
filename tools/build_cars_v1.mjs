@@ -4,7 +4,7 @@
 // 改了 garage.html 或 index.html 的車款資料要重跑；--check 只比對、不寫檔，有過期的就列出來並回傳 1。
 import fs from 'fs'; import path from 'path'; import vm from 'vm'; import { fileURLToPath } from 'url';
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url))), WEB = path.join(ROOT, 'web-deploy'), CHECK = process.argv.includes('--check');
-const SITE = 'https://dream-car-garage.chenchen931222.workers.dev', V = '4';       // V：圖、樣式重做時加一，瀏覽器才會重抓
+const SITE = 'https://dream-car-garage.chenchen931222.workers.dev', V = '5';       // V：圖、樣式重做時加一，瀏覽器才會重抓
 const rd = f => fs.readFileSync(path.join(WEB, f), 'utf8').replace(/\r\n/g, '\n'), G = rd('garage.html'), H = rd('index.html'), J = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', f), 'utf8'));
 // 進配置器時開在同一間車庫（跟這頁的主照片接得上，2026-12-23）；Macan 照片裡是模型原本的紅內裝，配置器預設是黑的，一起帶過去
 const LOOK = c => (c.id === 'macan' ? '&amp;int=10' : '') + '&amp;scene=4';
@@ -123,7 +123,7 @@ ${c.inside ? `<section class="inside"><figure>${im(`${c.key}-in`, 1600, 1000, `$
   <div class="wv"><svg viewBox="0 0 ${W.w.length * 6 - 3} 100" preserveAspectRatio="none" aria-hidden="true"><g class="base">${bars}</g><g class="on" id="wv-on">${bars}</g></svg></div>
   <div class="cap"><h2>聽引擎聲</h2><p>${W.sec} 秒。${c.snd}。</p></div></section>
 
-<section class="specs wrap" id="specs"><h2>規格</h2>${dims(c)}<dl>${[...c.specs, ['車型', c.body], ['底盤代號', c.code]].map(s => `<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}<div><dt>3D 模型</dt><dd><a href="${c.credit.u}" target="_blank" rel="noopener">${esc(c.credit.t)}</a>，<a href="${c.credit.lu}" target="_blank" rel="noopener license">${c.credit.l}</a>。我改過顏色、材質和部分零件，<a href="../sources.html">改了什麼</a>。${NOTE[c.id] ? `<br>${NOTE[c.id]}` : ''}</dd></div></dl>
+<section class="specs wrap" id="specs"><h2>規格</h2>${dims(c)}<dl>${[...c.specs, ['車型', c.body], ['底盤代號', c.code]].map(s => `<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}<div><dt>3D 模型</dt><dd>${c.credit.l ? `<a href="${c.credit.u}" target="_blank" rel="noopener">${esc(c.credit.t)}</a>，<a href="${c.credit.lu}" target="_blank" rel="noopener license">${c.credit.l}</a>。我改過顏色、材質和部分零件，<a href="../sources.html">改了什麼</a>。` : `我自己重建的，形狀照實車照片量。<a href="../sources.html">怎麼做的</a>。`}${NOTE[c.id] ? `<br>${NOTE[c.id]}` : ''}</dd></div></dl>
   <a class="lk" href="./?vs=${c.id}#compare">跟別台比${I.arrow}</a></section>
 
 <section class="more wrap"><h2>另外八台</h2><ul>${D.filter(o => o !== c).map(o => `<li><a href="${o.id}.html"><img src="img/${o.key}-side-sm.webp?v=${V}" width="840" height="350" alt="" loading="lazy" style="view-transition-name:car-${o.id}"><span class="n">${o.full}</span><span class="t">${o.st.title}</span></a></li>`).join('')}</ul></section>

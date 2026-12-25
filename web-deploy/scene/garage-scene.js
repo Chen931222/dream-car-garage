@@ -4,7 +4,7 @@
    - 地板倒影：鏡頭對地板鏡射再畫一次（手機不畫）。
    用到 garage.html 的 mv、CARS、activeCar、mvScene、rerender、loadRimLib、toast。 */
 (function(){
-  var VER = '1', LAYER = 5, X = 6.5, Y = 6.2, LAMP = 3.3, on = false, room = null, loading = null, part = {}, refl = null, inRefl = false, base = 0, nf = null;
+  var VER = '2', LAYER = 5, X = 6.5, Y = 6.2, LAMP = 3.3, on = false, room = null, loading = null, part = {}, refl = null, inRefl = false, base = 0, nf = null;
   var coarse = window.matchMedia && matchMedia('(pointer:coarse)').matches;
 
   function load(){

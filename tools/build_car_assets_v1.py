@@ -3,7 +3,7 @@
 import sys, os, json, subprocess, numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
-OUT = 'G:/Projects/dream-garage-studio/carpage/out'; CAP = os.environ.get('CAP', 'G:/Projects/dream-garage-studio/carpage/cap')
+OUT = os.environ.get('OUT', 'G:/Projects/dream-garage-studio/carpage/out'); CAP = os.environ.get('CAP', 'G:/Projects/dream-garage-studio/carpage/cap')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); DST = ROOT+'/web-deploy/cars/img'; os.makedirs(DST, exist_ok=True)
 KEYS = 'w202 mx5 macan x5 q50 mazda3 mustang gt43 cx5'.split(); want = sys.argv[1].split(',') if len(sys.argv) > 1 else KEYS
 HL = json.load(open(ROOT+'/tools/car_highlights.json', encoding='utf8'))
